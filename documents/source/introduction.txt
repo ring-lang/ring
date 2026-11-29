@@ -202,6 +202,8 @@ Ring 1.27 is released on May 28, 2026
 
 Ring 1.28 is released on November 15, 2026
 
+This is Ring 1.29 documentation!
+
 .. index:: 
 	pair: Introduction; Features
 
@@ -349,7 +351,7 @@ License
 
 The Ring Programming Language
 
-Version 1.28.0
+Version 1.29.0
 
 The MIT License (MIT)
 
