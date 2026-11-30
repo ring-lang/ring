@@ -13,7 +13,7 @@
 				  </tr>
 				</thead>
 				<tbody>
-				<% for x in aPackagesRegistry %>
+				<% aPackagesRegistry = reverse(aPackagesRegistry) for x in aPackagesRegistry %>
 				  <tr>
 					<td><%= '<a href="https://github.com/'+x[:providerusername]+'/'+lower(x[:name])+'">' + lower(x[:name]) + '</a>'%></td>
 					<td><%= x[:description] %></td>
