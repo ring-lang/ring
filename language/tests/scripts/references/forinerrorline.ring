@@ -5,8 +5,15 @@
 # Starting from Ring 1.29 using a better (For-In) implementation 
 # Ring terminates the loop (As expected) instead of producing an error
 
+? :start
+
 a = [ref(a),2,3]
 
-for e in a[1]
+? :before
+for e in a[1]    
         a = NULL
 next
+? :after
+
+if isNULL(a) raise("Expected Error!") ok
+

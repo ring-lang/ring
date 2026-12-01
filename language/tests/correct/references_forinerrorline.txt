@@ -1,0 +1,6 @@
+start
+before
+after
+
+Line 18 Expected Error! 
+In raise() in file references/forinerrorline.ring 
