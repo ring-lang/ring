@@ -1,6 +1,9 @@
 # Author: Ilir Librun
-# We expect a runtime error in this sample
-# We must get the error at line 7 not 9
+# Revised by Fayed
+
+# In previous Ring versions, Ring VM produced a runtime error in this sample
+# Starting from Ring 1.29 using a better (For-In) implementation 
+# Ring terminates the loop (As expected) instead of producing an error
 
 a = [ref(a),2,3]
 
