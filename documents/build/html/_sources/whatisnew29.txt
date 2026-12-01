@@ -17,11 +17,13 @@ Ring 1.29 comes with the next features!
 
 * More Improvements
 
-
 .. index::
 	pair: What is new in Ring 1.29; More Improvements
 
 More Improvements
 =================
 
+* Ring Compiler - For-In loop - Better implementation (Cache expression before the loop)
 * Ring Compiler - stmt.c - Better Code (Order of statements and expression usage)
+* Ring VM - ring_vm_freetemplists() function - Better Code
+
