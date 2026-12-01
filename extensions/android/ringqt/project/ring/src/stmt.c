@@ -252,6 +252,7 @@ int ring_parser_stmt(Parser *pParser) {
 	String *pString;
 	List *pMark, *pMark2, *pMark3, *pMark4, *pList2, *pList3;
 	char cStr[RING_MEDIUMBUF];
+	char cStr2[RING_MEDIUMBUF];
 	char cFileName[RING_PATHSIZE];
 	char cCurrentDir[RING_PATHSIZE];
 	nLoadPackage = 0;
@@ -575,6 +576,7 @@ int ring_parser_stmt(Parser *pParser) {
 				ring_parser_icg_newoperandint(pParser, RING_TRUE);
 				/* Generate Code */
 				sprintf(cStr, "n_sys_var_%d", ring_parser_icg_instructionscount(pParser));
+				sprintf(cStr2, "n_sys_list_%d", ring_parser_icg_instructionscount(pParser));
 				/* Mark for Exit command to go to outside the loop */
 				ring_parser_icg_newoperation(pParser, ICO_EXITMARK);
 				pMark3 = ring_parser_icg_getactiveoperation(pParser);
@@ -586,9 +588,9 @@ int ring_parser_stmt(Parser *pParser) {
 				/* Generate Code */
 				nLine2 = pParser->nLineNumber;
 				ring_parser_icg_newline(pParser, pParser->nLineNumber);
-				nMark1 = ring_parser_icg_newlabel(pParser);
-				ring_parser_icg_newoperation(pParser, ICO_LOADAPUSHV);
-				ring_parser_icg_newoperand(pParser, cStr);
+				/* Eval. the Expr. one time */
+				ring_parser_icg_newoperation(pParser, ICO_LOADAFIRST);
+				ring_parser_icg_newoperand(pParser, cStr2);
 				nStart = ring_parser_icg_instructionslistsize(pParser) + 1;
 				ring_parser_nexttoken(pParser);
 				RING_PARSER_IGNORENEWLINE;
@@ -598,6 +600,11 @@ int ring_parser_stmt(Parser *pParser) {
 					pParser->lAssignmentFlag = 1;
 					/* Generate Code */
 					nEnd = ring_parser_icg_instructionslistsize(pParser);
+					ring_parser_icg_newoperation(pParser, ICO_SETREFERENCE);
+					/* Preapre loop variable */
+					nMark1 = ring_parser_icg_newlabel(pParser);
+					ring_parser_icg_newoperation(pParser, ICO_LOADAPUSHV);
+					ring_parser_icg_newoperand(pParser, cStr);
 					/* Check if we can avoid pushing the Variable to the Stack and avoid string copy
 					 */
 					nDiff = nEnd - nStart;
@@ -624,6 +631,9 @@ int ring_parser_stmt(Parser *pParser) {
 						}
 						break;
 					}
+					/* Load List */
+					ring_parser_icg_newoperation(pParser, ICO_LOADADDRESS);
+					ring_parser_icg_newoperand(pParser, cStr2);
 					/* Generate ICO_LEN */
 					ring_parser_icg_newline(pParser, nLine);
 					ring_parser_icg_newoperation(pParser, ICO_LEN);
@@ -635,7 +645,9 @@ int ring_parser_stmt(Parser *pParser) {
 					pMark = ring_parser_icg_getactiveoperation(pParser);
 					ring_parser_icg_newoperation(pParser, ICO_LOADAFIRST);
 					ring_parser_icg_newoperand(pParser, ring_string_get(pString));
-					ring_parser_icg_duplicate(pParser, nStart, nEnd);
+					/* Load List */
+					ring_parser_icg_newoperation(pParser, ICO_LOADADDRESS);
+					ring_parser_icg_newoperand(pParser, cStr2);
 					ring_parser_icg_newoperation(pParser, ICO_LOADAPUSHV);
 					ring_parser_icg_newoperand(pParser, cStr);
 					ring_parser_icg_newoperation(pParser, ICO_LOADINDEXADDRESS);
