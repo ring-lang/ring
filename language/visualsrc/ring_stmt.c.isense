@@ -17,6 +17,7 @@ pString
 Type: List *
 pMark,*pMark2,*pMark3,*pMark4,*pList2,*pList3
 cStr
+cStr2
 Type: char
 cFileName[RING_PATHSIZE]
 Type: char
