@@ -674,7 +674,7 @@ void ring_vm_createtemplist(VM *pVM) {
 	**  Get the Parent List
 	**  Create the list in the TempMem related to the function
 	**  The advantage of TempMem over Scope is that TempMem out of search domain (Var Name is not important)
-	**  Variable name in TemMem is not important, we use it for storage (no search)
+	**  Variable name in TempMem is not important, we use it for storage (no search)
 	*/
 	pList = ring_vm_prevtempmem(pVM);
 	/*
@@ -836,8 +836,8 @@ void ring_vm_freetemplists(VM *pVM) {
 		**  So when this code is executed from f1() we have to avoid deleting this list
 		**  Because if we deleted it, the function code may access it which means ---> Usage after delete
 		*/
-		for (x = nStart; x <= ring_list_getsize(pTempMem); x++) {
-			ring_list_deleteitem_gc(pVM->pRingState, pTempMem, nStart);
+		while (ring_list_getsize(pTempMem) >= nStart) {
+			ring_list_deleteitem_gc(pVM->pRingState, pTempMem, ring_list_getsize(pTempMem));
 		}
 		lListsDeleted = 1;
 	}
