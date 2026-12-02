@@ -689,13 +689,19 @@ void ring_vm_assignmentpointer(VM *pVM) {
 		**  We will accept this option only when we have the setter method
 		*/
 		if (pVM->nNoSetterMethod == RING_NOSETTERMETHOD_DEFAULT) {
-			pVM->lNoAssignment = 1;
+			pVM->lNoAssignment = RING_TRUE;
 		} else {
 			/* Tell the ICO_SETPROPERTY instruction to be disabled */
 			pVM->nNoSetterMethod = RING_NOSETTERMETHOD_IGNORESETPROPERTY;
 		}
+	} else if (RING_VM_IR_READI == 2) {
+		/*
+		**  Used for new Object().Method()  (i.e. classing a method after calling init() method)
+		**  In this case we don't change pVM->nNoSetterMethod
+		*/
+		pVM->lNoAssignment = RING_TRUE;
 	}
-	if (pVM->lNoAssignment == 0) {
+	if (pVM->lNoAssignment == RING_FALSE) {
 		pVM->pAssignment = RING_VM_STACK_READP;
 		RING_VM_STACK_ASSIGNMENTFLAG = RING_TRUE;
 		/* Check trying to change the self pointer */
@@ -730,7 +736,7 @@ void ring_vm_assignmentpointer(VM *pVM) {
 			}
 		}
 	} else {
-		pVM->lNoAssignment = 0;
+		pVM->lNoAssignment = RING_FALSE;
 	}
 }
 

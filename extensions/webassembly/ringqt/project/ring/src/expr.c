@@ -538,8 +538,14 @@ int ring_parser_factor(Parser *pParser, int *nFlag) {
 				}
 				/*
 				**  Before Equal
-				**  Generate Code
+				**  Take in mind using new object().method() where we call a method after calling object
+				*init()
 				*/
+				if (lNewAfterEqual && (pAssignmentPointerPos != NULL)) {
+					ring_parser_icg_setoperandint(pParser, pAssignmentPointerPos,
+								      RING_PARSER_ICG_ASSIGNPTRENABLEPOS, 2);
+				}
+				/* Generate Code */
 				ring_parser_icg_beforeequal(pParser, nBeforeEqual);
 				if ((pDupPos != NULL) && (nBeforeEqual > OP_EQUAL) && (lSetProperty || (nNOOP == 0))) {
 					ring_parser_icg_deletelastoperation(pParser);
