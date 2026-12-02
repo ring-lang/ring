@@ -1,0 +1,20 @@
+From Twice() function: 4
+From SetX() function - Setter
+From Twice() function: 8
+From SetX() function - Setter
+after new B().twice(4): x = [start]  stored = 8
+From Twice() function: 16
+From SetX() function - Setter
+after new B().twice(8): x = [start]  stored = 16
+From SetX() function - Setter
+method returning nothing: x = [start]  stored = 
+From SetX() function - Setter
+plain call twice(5):      x = [start]  stored = 10
+From SetX() function - Setter
+From SetX() function - Setter
+From Twice() function: 4
+From SetX() function - Setter
+
+From Twice() function: 6
+From SetX() function - Setter
+6
