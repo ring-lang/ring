@@ -1,0 +1,17 @@
+x: 10
+y: 20
+z: 30
+
+x: 100
+y: 200
+z: 300
+
+Hello from test() method
+Hello from SetValue() method - Setter
+Type Before: STRING
+Value: Welcome
+Type After: STRING
+Value: Message from test() method
+After assignment and setter
+STRING
+Message from test() method
