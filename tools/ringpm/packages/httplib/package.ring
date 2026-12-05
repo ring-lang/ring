@@ -5,15 +5,20 @@ aPackageInfo = [
 	:developer = "",
 	:email = "",
 	:license = "MIT License",
-	:version = "1.0.14",
+	:version = "1.0.15",
 	:ringversion = "1.21",
 	:versions = 	[
 		[
-			:version = "1.0.14",
+			:version = "1.0.15",
 			:branch = "master"
 		]
 	],
 	:libs = 	[
+		[
+			:name = "ringzip",
+			:version = "1.0",
+			:providerusername = ""
+		],
 		[
 			:name = "weblib",
 			:version = "1.0",
