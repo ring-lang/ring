@@ -1138,5 +1138,9 @@ aPackagesRegistry = [
 	[ :name = "ringjava",
 	  :description = "Use Java classes and methods directly from the Ring programming language",
 	  :ProviderUserName = "ringpackages"
+	],
+	[ :name = "reportlib",
+	  :description = "A report engine and a visual report designer developed using RingQt",
+	  :ProviderUserName = "ringpackages"
 	]
 ]
