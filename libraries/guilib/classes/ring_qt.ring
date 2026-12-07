@@ -29725,6 +29725,11 @@ Class QPrinter
 	Func outputFormat 
 		return QPrinter_outputFormat(pObject)
 
+	Func pageLayout 
+		pTempObj = new QPageLayout
+		pTempObj.pObject = QPrinter_pageLayout(pObject)
+		return pTempObj
+
 	Func pageOrder 
 		return QPrinter_pageOrder(pObject)
 
@@ -29795,8 +29800,20 @@ Class QPrinter
 	Func setOutputFormat P1
 		return QPrinter_setOutputFormat(pObject,P1)
 
+	Func setPageLayout P1
+		return QPrinter_setPageLayout(pObject,GetObjectPointerFromRingObject(P1))
+
+	Func setPageMargins P1,P2
+		return QPrinter_setPageMargins(pObject,GetObjectPointerFromRingObject(P1),P2)
+
 	Func setPageOrder P1
 		return QPrinter_setPageOrder(pObject,P1)
+
+	Func setPageOrientation P1
+		return QPrinter_setPageOrientation(pObject,P1)
+
+	Func setPageSize P1
+		return QPrinter_setPageSize(pObject,GetObjectPointerFromRingObject(P1))
 
 	Func setPaperSource P1
 		return QPrinter_setPaperSource(pObject,P1)
