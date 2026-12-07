@@ -2,14 +2,14 @@ aLockInfo = [
 	[
 		:name = "ringqtruntime",
 		:branch = "master",
-		:version = "1.0.34",
+		:version = "1.0.36",
 		:providerusername = "ringpackages",
 		:providerwebsite = ""
 	],
 	[
 		:name = "guilib",
 		:branch = "master",
-		:version = "1.0.30",
+		:version = "1.0.31",
 		:providerusername = "ringpackages",
 		:providerwebsite = ""
 	],

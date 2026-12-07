@@ -2,7 +2,7 @@ aLockInfo = [
 	[
 		:name = "guilib",
 		:branch = "master",
-		:version = "1.0.30",
+		:version = "1.0.31",
 		:providerusername = "ringpackages",
 		:providerwebsite = ""
 	],
