@@ -143307,6 +143307,28 @@ RING_FUNC(ring_QPrinter_outputFormat)
 }
 
 
+RING_FUNC(ring_QPrinter_pageLayout)
+{
+	QPrinter *pObject ;
+	if ( RING_API_PARACOUNT != 1 ) {
+		RING_API_ERROR(RING_API_MISS1PARA);
+		return ;
+	}
+	RING_API_IGNORECPOINTERTYPE ;
+	if ( ! RING_API_ISCPOINTER(1) ) {
+		RING_API_ERROR(RING_API_BADPARATYPE);
+		return ;
+	}
+	pObject = (QPrinter *) RING_API_GETCPOINTER(1,"QPrinter");
+	{
+		QPageLayout *pValue ; 
+		pValue = new QPageLayout() ;
+		*pValue = pObject->pageLayout();
+		RING_API_RETMANAGEDCPOINTER(pValue,"QPageLayout",ring_QPageLayout_freefunc);
+	}
+}
+
+
 RING_FUNC(ring_QPrinter_pageOrder)
 {
 	QPrinter *pObject ;
@@ -143747,6 +143769,48 @@ RING_FUNC(ring_QPrinter_setOutputFormat)
 }
 
 
+RING_FUNC(ring_QPrinter_setPageLayout)
+{
+	QPrinter *pObject ;
+	if ( RING_API_PARACOUNT != 2 ) {
+		RING_API_ERROR(RING_API_MISS2PARA);
+		return ;
+	}
+	RING_API_IGNORECPOINTERTYPE ;
+	if ( ! RING_API_ISCPOINTER(1) ) {
+		RING_API_ERROR(RING_API_BADPARATYPE);
+		return ;
+	}
+	pObject = (QPrinter *) RING_API_GETCPOINTER(1,"QPrinter");
+	RING_API_RETNUMBER(pObject->setPageLayout(* (QPageLayout *) RING_API_GETCPOINTER(2,"QPageLayout")));
+	if (RING_API_ISCPOINTERNOTASSIGNED(2))
+		RING_API_FREE(RING_API_GETCPOINTER(2,"QPageLayout"));
+}
+
+
+RING_FUNC(ring_QPrinter_setPageMargins)
+{
+	QPrinter *pObject ;
+	if ( RING_API_PARACOUNT != 3 ) {
+		RING_API_ERROR(RING_API_MISS3PARA);
+		return ;
+	}
+	RING_API_IGNORECPOINTERTYPE ;
+	if ( ! RING_API_ISCPOINTER(1) ) {
+		RING_API_ERROR(RING_API_BADPARATYPE);
+		return ;
+	}
+	pObject = (QPrinter *) RING_API_GETCPOINTER(1,"QPrinter");
+	if ( ! RING_API_ISNUMBER(3) ) {
+		RING_API_ERROR(RING_API_BADPARATYPE);
+		return ;
+	}
+	RING_API_RETNUMBER(pObject->setPageMargins(* (QMarginsF *) RING_API_GETCPOINTER(2,"QMarginsF"), (QPageLayout::Unit )  (int) RING_API_GETNUMBER(3)));
+	if (RING_API_ISCPOINTERNOTASSIGNED(2))
+		RING_API_FREE(RING_API_GETCPOINTER(2,"QMarginsF"));
+}
+
+
 RING_FUNC(ring_QPrinter_setPageOrder)
 {
 	QPrinter *pObject ;
@@ -143765,6 +143829,46 @@ RING_FUNC(ring_QPrinter_setPageOrder)
 		return ;
 	}
 	pObject->setPageOrder( (QPrinter::PageOrder )  (int) RING_API_GETNUMBER(2));
+}
+
+
+RING_FUNC(ring_QPrinter_setPageOrientation)
+{
+	QPrinter *pObject ;
+	if ( RING_API_PARACOUNT != 2 ) {
+		RING_API_ERROR(RING_API_MISS2PARA);
+		return ;
+	}
+	RING_API_IGNORECPOINTERTYPE ;
+	if ( ! RING_API_ISCPOINTER(1) ) {
+		RING_API_ERROR(RING_API_BADPARATYPE);
+		return ;
+	}
+	pObject = (QPrinter *) RING_API_GETCPOINTER(1,"QPrinter");
+	if ( ! RING_API_ISNUMBER(2) ) {
+		RING_API_ERROR(RING_API_BADPARATYPE);
+		return ;
+	}
+	RING_API_RETNUMBER(pObject->setPageOrientation( (QPageLayout::Orientation )  (int) RING_API_GETNUMBER(2)));
+}
+
+
+RING_FUNC(ring_QPrinter_setPageSize)
+{
+	QPrinter *pObject ;
+	if ( RING_API_PARACOUNT != 2 ) {
+		RING_API_ERROR(RING_API_MISS2PARA);
+		return ;
+	}
+	RING_API_IGNORECPOINTERTYPE ;
+	if ( ! RING_API_ISCPOINTER(1) ) {
+		RING_API_ERROR(RING_API_BADPARATYPE);
+		return ;
+	}
+	pObject = (QPrinter *) RING_API_GETCPOINTER(1,"QPrinter");
+	RING_API_RETNUMBER(pObject->setPageSize(* (QPageSize *) RING_API_GETCPOINTER(2,"QPageSize")));
+	if (RING_API_ISCPOINTERNOTASSIGNED(2))
+		RING_API_FREE(RING_API_GETCPOINTER(2,"QPageSize"));
 }
 
 
@@ -216136,6 +216240,7 @@ RING_API void ring_qt_start(RingState *pRingState)
 	RING_API_REGISTER("qprinter_isvalid",ring_QPrinter_isValid);
 	RING_API_REGISTER("qprinter_outputfilename",ring_QPrinter_outputFileName);
 	RING_API_REGISTER("qprinter_outputformat",ring_QPrinter_outputFormat);
+	RING_API_REGISTER("qprinter_pagelayout",ring_QPrinter_pageLayout);
 	RING_API_REGISTER("qprinter_pageorder",ring_QPrinter_pageOrder);
 	RING_API_REGISTER("qprinter_pagerect",ring_QPrinter_pageRect);
 	RING_API_REGISTER("qprinter_paperrect",ring_QPrinter_paperRect);
@@ -216158,7 +216263,11 @@ RING_API void ring_qt_start(RingState *pRingState)
 	RING_API_REGISTER("qprinter_setfullpage",ring_QPrinter_setFullPage);
 	RING_API_REGISTER("qprinter_setoutputfilename",ring_QPrinter_setOutputFileName);
 	RING_API_REGISTER("qprinter_setoutputformat",ring_QPrinter_setOutputFormat);
+	RING_API_REGISTER("qprinter_setpagelayout",ring_QPrinter_setPageLayout);
+	RING_API_REGISTER("qprinter_setpagemargins",ring_QPrinter_setPageMargins);
 	RING_API_REGISTER("qprinter_setpageorder",ring_QPrinter_setPageOrder);
+	RING_API_REGISTER("qprinter_setpageorientation",ring_QPrinter_setPageOrientation);
+	RING_API_REGISTER("qprinter_setpagesize",ring_QPrinter_setPageSize);
 	RING_API_REGISTER("qprinter_setpapersource",ring_QPrinter_setPaperSource);
 	RING_API_REGISTER("qprinter_setprintprogram",ring_QPrinter_setPrintProgram);
 	RING_API_REGISTER("qprinter_setprintrange",ring_QPrinter_setPrintRange);
