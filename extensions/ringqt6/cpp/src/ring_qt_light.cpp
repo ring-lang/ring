@@ -98,10 +98,6 @@ QVariantString(const char *s) : QVariant(QString::fromUtf8(s)) {}
 
 
 
-
-
-
-
 #include <QTest>
 
 
@@ -124,7 +120,6 @@ QVariantString(const char *s) : QVariant(QString::fromUtf8(s)) {}
 #include <QOpenGLShader>
 #include <QOpenGLTexture>
 #include <QOpenGLVersionFunctionsFactory>
-
 
 
 
