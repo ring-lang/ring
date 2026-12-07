@@ -447,6 +447,7 @@ extern "C" {
 	void ring_QPolygonF_freefunc(void *pState,void *pPointer);
 	void ring_QStaticText_freefunc(void *pState,void *pPointer);
 	void ring_QPageSize_freefunc(void *pState,void *pPointer);
+	void ring_QPageSize2_freefunc(void *pState,void *pPointer);
 	void ring_QPageLayout_freefunc(void *pState,void *pPointer);
 	void ring_QOpenGLFunctions_freefunc(void *pState,void *pPointer);
 	void ring_QOpenGLContext_freefunc(void *pState,void *pPointer);
@@ -215315,6 +215316,21 @@ RING_FUNC(ring_QPageSize_new)
 	RING_API_RETMANAGEDCPOINTER(pObject,"QPageSize",ring_QPageSize_freefunc);
 }
 
+RING_FUNC(ring_QPageSize2_new)
+{
+	RING_API_IGNORECPOINTERTYPE ;
+	if ( RING_API_PARACOUNT != 2 ) {
+		RING_API_ERROR(RING_API_MISS2PARA);
+		return ;
+	}
+	if ( ! RING_API_ISNUMBER(2) ) {
+		RING_API_ERROR(RING_API_BADPARATYPE);
+		return ;
+	}
+	QPageSize *pObject = new QPageSize(* (const QSizeF  *) RING_API_GETCPOINTER(1,"const QSizeF"), (QPageSize::Unit)  (int) RING_API_GETNUMBER(2));
+	RING_API_RETCPOINTER(pObject,"QPageSize2");
+}
+
 RING_FUNC(ring_QPageLayout_new)
 {
 	RING_API_IGNORECPOINTERTYPE ;
@@ -221591,6 +221607,23 @@ RING_FUNC(ring_QPageSize_delete)
 	}
 }
 
+RING_FUNC(ring_QPageSize2_delete)
+{
+	QPageSize *pObject ; 
+	RING_API_IGNORECPOINTERTYPE ;
+	if ( RING_API_PARACOUNT != 1 )
+	{
+		RING_API_ERROR(RING_API_MISS1PARA);
+		return ;
+	}
+	if ( RING_API_ISCPOINTER(1) )
+	{
+		pObject = (QPageSize *) RING_API_GETCPOINTER(1,"QPageSize");
+		delete pObject ;
+		RING_API_SETNULLPOINTER(1);
+	}
+}
+
 RING_FUNC(ring_QPageLayout_delete)
 {
 	QPageLayout *pObject ; 
@@ -227217,6 +227250,13 @@ void ring_QStaticText_freefunc(void *pState,void *pPointer)
 }
 
 void ring_QPageSize_freefunc(void *pState,void *pPointer)
+{
+	QPageSize *pObject ; 
+	pObject = (QPageSize *) pPointer;
+	delete pObject ;
+}
+
+void ring_QPageSize2_freefunc(void *pState,void *pPointer)
 {
 	QPageSize *pObject ; 
 	pObject = (QPageSize *) pPointer;
@@ -239554,6 +239594,7 @@ RING_API void ring_qt_start(RingState *pRingState)
 	RING_API_REGISTER("qpolygonf_new",ring_QPolygonF_new);
 	RING_API_REGISTER("qstatictext_new",ring_QStaticText_new);
 	RING_API_REGISTER("qpagesize_new",ring_QPageSize_new);
+	RING_API_REGISTER("qpagesize2_new",ring_QPageSize2_new);
 	RING_API_REGISTER("qpagelayout_new",ring_QPageLayout_new);
 	RING_API_REGISTER("qopenglfunctions_new",ring_QOpenGLFunctions_new);
 	RING_API_REGISTER("qopenglcontext_new",ring_QOpenGLContext_new);
@@ -239960,6 +240001,7 @@ RING_API void ring_qt_start(RingState *pRingState)
 	RING_API_REGISTER("qpolygonf_delete",ring_QPolygonF_delete);
 	RING_API_REGISTER("qstatictext_delete",ring_QStaticText_delete);
 	RING_API_REGISTER("qpagesize_delete",ring_QPageSize_delete);
+	RING_API_REGISTER("qpagesize2_delete",ring_QPageSize2_delete);
 	RING_API_REGISTER("qpagelayout_delete",ring_QPageLayout_delete);
 	RING_API_REGISTER("qopenglfunctions_delete",ring_QOpenGLFunctions_delete);
 	RING_API_REGISTER("qopenglcontext_delete",ring_QOpenGLContext_delete);

@@ -46,11 +46,6 @@ QVariantString(const char *s) : QVariant(QString::fromUtf8(s)) {}
 
 
 
-
-
-
-
-
 extern "C" {
 
 	RING_API void ring_qt_start(RingState *pRingState);
