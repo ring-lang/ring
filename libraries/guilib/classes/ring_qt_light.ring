@@ -28615,6 +28615,20 @@ Class QDragLeaveEvent from QEvent
 	Func ObjectPointer
 		return pObject
 
+Class QPageSize2 from QPageSize
+
+	pObject
+
+	Func init P1,P2
+		pObject = QPageSize2_new(GetObjectPointerFromRingObject(P1),P2)
+		return self
+
+	Func delete
+		pObject = QPageSize2_delete(pObject)
+
+	Func ObjectPointer
+		return pObject
+
 Class QTransform3 from QTransform2
 
 	pObject

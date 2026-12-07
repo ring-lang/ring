@@ -16,3 +16,10 @@ QSize sizePixels(int resolution)
 QSizeF size(QPageSize::Unit units)
 QSize sizePoints(void)
 int windowsId(void)
+
+<class>
+name: QPageSize2
+para: const QSizeF &, QPageSize::Unit 
+parent: QPageSize
+codename: QPageSize
+</class>
