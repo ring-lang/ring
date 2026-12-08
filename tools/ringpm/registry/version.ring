@@ -1,3 +1,3 @@
-nRegistryRev			= 273
-cRegistryLastUpdate		= "2026/12/06"
-nPackagesCount			= 286
+nRegistryRev			= 274
+cRegistryLastUpdate		= "2026/12/08"
+nPackagesCount			= 287
