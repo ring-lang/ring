@@ -1142,5 +1142,9 @@ aPackagesRegistry = [
 	[ :name = "reportlib",
 	  :description = "A report engine and a visual report designer developed using RingQt",
 	  :ProviderUserName = "ringpackages"
+	],
+	[ :name = "criticalnodes",
+	  :description = "An application that finds the nodes whose removal splits the network (Critical Nodes)",
+	  :ProviderUserName = "ringpackages"
 	]
 ]
