@@ -1146,5 +1146,9 @@ aPackagesRegistry = [
 	[ :name = "criticalnodes",
 	  :description = "An application that finds the nodes whose removal splits the network (Critical Nodes)",
 	  :ProviderUserName = "ringpackages"
+	],
+	[ :name = "resourceallocation",
+	  :description = "A cloud resource allocation application (Simulation written in the Ring programming language)",
+	  :ProviderUserName = "ringpackages"
 	]
 ]
