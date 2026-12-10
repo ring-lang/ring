@@ -15,9 +15,51 @@ List of changes and new features
 
 Ring 1.29 comes with the next features!
 
+* RingDotNet Package
+* RingJava Package
+* RingDoc Package
+* ReportLib Package
+* CriticalNodes Package
+* ResourceAllocation Package
 * Faster For-In
 * Better RingQt
 * More Improvements
+
+.. index::
+	pair: What is new in Ring 1.29; RingDotNet Package
+
+RingDotNet Package
+==================
+
+.. index::
+	pair: What is new in Ring 1.29; RingJava Package
+
+RingJava Package
+================
+
+.. index::
+	pair: What is new in Ring 1.29; RingDoc Package
+
+RingDoc Package
+===============
+
+.. index::
+	pair: What is new in Ring 1.29; ReportLib Package
+
+ReportLib Package
+=================
+
+.. index::
+	pair: What is new in Ring 1.29; CriticalNodes Package
+
+CriticalNodes Package
+=====================
+
+.. index::
+	pair: What is new in Ring 1.29; ResourceAllocation Package
+
+ResourceAllocation Package
+==========================
 
 .. index::
 	pair: What is new in Ring 1.29; Faster For-In
