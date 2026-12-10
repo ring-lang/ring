@@ -31,7 +31,9 @@ Ring 1.29 comes with the next features!
 RingDotNet Package
 ==================
 
-Call any .NET class from Ring using simple and intuitive syntax. Create Windows Forms and WPF applications, ASP.NET Core web servers, and Entity Framework database solutions.
+Call any .NET class from Ring using simple and intuitive syntax. 
+
+Create Windows Forms and WPF applications, ASP.NET Core web servers, and Entity Framework database solutions.
 
 URL: https://ringpackages.github.io/ringdotnet/
 
@@ -59,6 +61,14 @@ Example:
 
 	? new Math().Max(3,9)              # 9
 	? new Math().Sqrt(144)             # 12
+
+.. image:: ringdotnet.png
+	:alt: RingDotNetShot
+
+.. note:: RingDotNet includes over one million lines of generated Ring code, more than 7,000 pages of documentation.
+
+.. tip:: The package hosts the .NET runtime inside the Ring process and talks to it through a small managed bridge. 
+
 
 .. index::
 	pair: What is new in Ring 1.29; RingJava Package
