@@ -245,8 +245,27 @@
 </section>
 <section id="ringdotnet-package">
 <span id="index-2"></span><h2>RingDotNet Package<a class="headerlink" href="#ringdotnet-package" title="Permalink to this heading"></a></h2>
+<p>Call any .NET class from Ring using simple and intuitive syntax. Create Windows Forms and WPF applications, ASP.NET Core web servers, and Entity Framework database solutions.</p>
+<p>URL: <a class="reference external" href="https://ringpackages.github.io/ringdotnet/">https://ringpackages.github.io/ringdotnet/</a></p>
 <p>Install:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>ringpm install ringdotnet
+</pre></div>
+</div>
+<p>Example:</p>
+<div class="highlight-ring notranslate"><div class="highlight"><pre><span></span><span class="kn">load</span> <span class="s2">&quot;dotnet.ring&quot;</span>
+
+<span class="n">using</span> <span class="p">{</span>
+        <span class="s2">&quot;System&quot;</span>
+        <span class="s2">&quot;System.Text&quot;</span>
+<span class="p">}</span>
+
+<span class="n">oSB</span> <span class="o">=</span> <span class="kp">new</span> <span class="nc">StringBuilder</span><span class="p">(</span><span class="s2">&quot;Hello&quot;</span><span class="p">)</span>
+<span class="n">oSB</span><span class="o">.</span><span class="nf">Append</span><span class="p">(</span><span class="s2">&quot;, &quot;</span><span class="p">)</span><span class="o">.</span><span class="nf">Append</span><span class="p">(</span><span class="s2">&quot;Ring!&quot;</span><span class="p">)</span>
+<span class="o">?</span> <span class="n">oSB</span><span class="o">.</span><span class="nf">ToString</span><span class="p">()</span>                   <span class="c1"># Hello, Ring!</span>
+<span class="o">?</span> <span class="n">oSB</span><span class="o">.</span><span class="n">Length</span>                       <span class="c1"># 12</span>
+
+<span class="o">?</span> <span class="kp">new</span> <span class="nc">Math</span><span class="p">()</span><span class="o">.</span><span class="nb">Max</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">9</span><span class="p">)</span>              <span class="c1"># 9</span>
+<span class="o">?</span> <span class="kp">new</span> <span class="nc">Math</span><span class="p">()</span><span class="o">.</span><span class="nb">Sqrt</span><span class="p">(</span><span class="mi">144</span><span class="p">)</span>             <span class="c1"># 12</span>
 </pre></div>
 </div>
 </section>
