@@ -21,6 +21,7 @@ Ring 1.29 comes with the next features!
 * RingDotNet Package
 * RingJava Package
 * RingDoc Package
+* ChessEndGame Application
 * Faster For-In
 * Better RingQt
 * More Improvements
@@ -209,6 +210,24 @@ Some of the packages that are documented using this tool:
 * RingUTF8Proc: https://ringpackages.github.io/ringutf8proc/
 
 * RingNAPPGUI: https://ringpackages.github.io/ringnappgui/
+
+.. index::
+	pair: What is new in Ring 1.29; ChessEndGame Application
+
+ChessEndGame Application
+========================
+
+During RingDotNet development we added huge number of tests for many NuGet packages.
+
+Also, we ported the Chess End Game application from (RingQt & Microsoft Azure ML) to (RingDotNet and Microsoft ML).
+
+Application folder (After installing RingDotNet): ring/samples/UsingDotNet/tests/packages/ChessEndgame
+
+.. image:: chessendgamedotnet1.png
+	:alt: ChessEndGameShot1
+
+.. image:: chessendgamedotnet2.png
+	:alt: ChessEndGameShot2
 
 
 .. index::
