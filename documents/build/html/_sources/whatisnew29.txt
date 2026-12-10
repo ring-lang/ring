@@ -42,9 +42,6 @@ Install:
 .. image:: criticalnodes.png
 	:alt: CriticalNodesShot
 
-.. image:: criticalnodes2.png
-	:alt: CriticalNodesShot2
-
 .. index::
 	pair: What is new in Ring 1.29; ResourceAllocation Package
 
@@ -63,9 +60,6 @@ Install:
 
 .. image:: resourceallocation.png
 	:alt: ResourceAllocation
-
-.. image:: resourceallocation2.png
-	:alt: ResourceAllocation2
 
 .. index::
 	pair: What is new in Ring 1.29; ReportLib Package
@@ -90,10 +84,6 @@ Install:
 
 .. image:: reportlibshot3.png
 	:alt: ReportLibShot3
-
-.. image:: reportlibshot2.png
-	:alt: ReportLibShot2
-
 
 .. index::
 	pair: What is new in Ring 1.29; RingDotNet Package
@@ -175,9 +165,6 @@ Example:
 	Collections = new Collections
 	Collections.sort(oList)
 	? oList.toString()                 # [apple, pear]
-
-.. image:: ringjava.png
-	:alt: RingJavaShot
 
 .. index::
 	pair: What is new in Ring 1.29; RingDoc Package
