@@ -35,7 +35,7 @@ Call any .NET class from Ring using simple and intuitive syntax.
 
 Create Windows Forms and WPF applications, ASP.NET Core web servers, and Entity Framework database solutions.
 
-URL: https://ringpackages.github.io/ringdotnet/
+URL: https://ringpackages.github.io/ringdotnet
 
 Install:
 
@@ -76,11 +76,38 @@ Example:
 RingJava Package
 ================
 
+Call any Java class from Ring with simple syntax.
+
+Use the Java class library, your own jars and the packages of Maven Central. 
+
+URL: https://ringpackages.github.io/ringjava
+
 Install:
 
 .. code-block:: none
 
 	ringpm install ringjava
+
+Example:
+
+.. code-block:: ring
+
+	load "java.ring"
+
+	using {
+		"java.lang"
+		"java.util"
+	}
+
+	oList = new ArrayList
+	oList.add("pear")
+	oList.add("apple")
+	Collections = new Collections
+	Collections.sort(oList)
+	? oList.toString()                 # [apple, pear]
+
+.. image:: ringjava.png
+	:alt: RingJavaShot
 
 .. index::
 	pair: What is new in Ring 1.29; RingDoc Package

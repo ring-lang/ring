@@ -247,7 +247,7 @@
 <span id="index-2"></span><h2>RingDotNet Package<a class="headerlink" href="#ringdotnet-package" title="Permalink to this heading"></a></h2>
 <p>Call any .NET class from Ring using simple and intuitive syntax.</p>
 <p>Create Windows Forms and WPF applications, ASP.NET Core web servers, and Entity Framework database solutions.</p>
-<p>URL: <a class="reference external" href="https://ringpackages.github.io/ringdotnet/">https://ringpackages.github.io/ringdotnet/</a></p>
+<p>URL: <a class="reference external" href="https://ringpackages.github.io/ringdotnet">https://ringpackages.github.io/ringdotnet</a></p>
 <p>Install:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>ringpm install ringdotnet
 </pre></div>
@@ -281,10 +281,30 @@
 </section>
 <section id="ringjava-package">
 <span id="index-3"></span><h2>RingJava Package<a class="headerlink" href="#ringjava-package" title="Permalink to this heading"></a></h2>
+<p>Call any Java class from Ring with simple syntax.</p>
+<p>Use the Java class library, your own jars and the packages of Maven Central.</p>
+<p>URL: <a class="reference external" href="https://ringpackages.github.io/ringjava">https://ringpackages.github.io/ringjava</a></p>
 <p>Install:</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>ringpm install ringjava
 </pre></div>
 </div>
+<p>Example:</p>
+<div class="highlight-ring notranslate"><div class="highlight"><pre><span></span><span class="kn">load</span> <span class="s2">&quot;java.ring&quot;</span>
+
+<span class="n">using</span> <span class="p">{</span>
+        <span class="s2">&quot;java.lang&quot;</span>
+        <span class="s2">&quot;java.util&quot;</span>
+<span class="p">}</span>
+
+<span class="n">oList</span> <span class="o">=</span> <span class="kp">new</span> <span class="nc">ArrayList</span>
+<span class="n">oList</span><span class="o">.</span><span class="nb">add</span><span class="p">(</span><span class="s2">&quot;pear&quot;</span><span class="p">)</span>
+<span class="n">oList</span><span class="o">.</span><span class="nb">add</span><span class="p">(</span><span class="s2">&quot;apple&quot;</span><span class="p">)</span>
+<span class="n">Collections</span> <span class="o">=</span> <span class="kp">new</span> <span class="nc">Collections</span>
+<span class="n">Collections</span><span class="o">.</span><span class="nb">sort</span><span class="p">(</span><span class="n">oList</span><span class="p">)</span>
+<span class="o">?</span> <span class="n">oList</span><span class="o">.</span><span class="nf">toString</span><span class="p">()</span>                 <span class="c1"># [apple, pear]</span>
+</pre></div>
+</div>
+<img alt="RingJavaShot" src="_images/ringjava.png" />
 </section>
 <section id="ringdoc-package">
 <span id="index-4"></span><h2>RingDoc Package<a class="headerlink" href="#ringdoc-package" title="Permalink to this heading"></a></h2>
