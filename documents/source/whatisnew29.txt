@@ -44,6 +44,8 @@ Time using Ring 1.29: 0.39 second
 Time using Ring 1.28: 2.78 seconds
 
 
+.. note:: Ring 1.29 delivers 7x better performance than Ring 1.28 in this benchmark
+
 .. index::
 	pair: What is new in Ring 1.29; Better RingQt
 
