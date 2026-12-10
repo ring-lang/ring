@@ -15,7 +15,32 @@ List of changes and new features
 
 Ring 1.29 comes with the next features!
 
+* Faster (For-In) Loop
 * More Improvements
+
+.. index::
+	pair: What is new in Ring 1.29; Faster (For-In) Loop
+
+Faster (For-In) Loop
+====================
+
+The (For-In) Loop implementation is revised in Ring 1.29 (It's faster than Ring 1.28)
+
+Example:
+
+.. code-block:: ring
+
+	t1 = clock()
+	for t=1 to 100_000
+		for m in [1:10,1:50,1:100]
+		next
+	next
+	t2 = clock()
+	? (t2-t1)/clocksPerSecond()
+
+Time using Ring 1.29: 0.39 second
+
+Time using Ring 1.28: 2.78 seconds
 
 .. index::
 	pair: What is new in Ring 1.29; More Improvements

@@ -183,6 +183,7 @@
 <li class="toctree-l1"><a class="reference internal" href="whatisnew28.html">Release Notes: Version 1.28</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Release Notes: Version 1.29</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#list-of-changes-and-new-features">List of changes and new features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#faster-for-in-loop">Faster (For-In) Loop</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#more-improvements">More Improvements</a></li>
 </ul>
 </li>
@@ -224,11 +225,28 @@
 <span id="index-1"></span><h2>List of changes and new features<a class="headerlink" href="#list-of-changes-and-new-features" title="Permalink to this heading"></a></h2>
 <p>Ring 1.29 comes with the next features!</p>
 <ul class="simple">
+<li><p>Faster (For-In) Loop</p></li>
 <li><p>More Improvements</p></li>
 </ul>
 </section>
+<section id="faster-for-in-loop">
+<span id="index-2"></span><h2>Faster (For-In) Loop<a class="headerlink" href="#faster-for-in-loop" title="Permalink to this heading"></a></h2>
+<p>The (For-In) Loop implementation is revised in Ring 1.29 (It’s faster than Ring 1.28)</p>
+<p>Example:</p>
+<div class="highlight-ring notranslate"><div class="highlight"><pre><span></span><span class="n">t1</span> <span class="o">=</span> <span class="nb">clock</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">t</span><span class="o">=</span><span class="mi">1</span> <span class="k">to</span> <span class="mi">100_000</span>
+        <span class="k">for</span> <span class="n">m</span> <span class="k">in</span> <span class="p">[</span><span class="mi">1</span><span class="o">:</span><span class="mi">10</span><span class="p">,</span><span class="mi">1</span><span class="o">:</span><span class="mi">50</span><span class="p">,</span><span class="mi">1</span><span class="o">:</span><span class="mi">100</span><span class="p">]</span>
+        <span class="k">next</span>
+<span class="k">next</span>
+<span class="n">t2</span> <span class="o">=</span> <span class="nb">clock</span><span class="p">()</span>
+<span class="o">?</span> <span class="p">(</span><span class="n">t2</span><span class="o">-</span><span class="n">t1</span><span class="p">)</span><span class="o">/</span><span class="nb">clocksPerSecond</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Time using Ring 1.29: 0.39 second</p>
+<p>Time using Ring 1.28: 2.78 seconds</p>
+</section>
 <section id="more-improvements">
-<span id="index-2"></span><h2>More Improvements<a class="headerlink" href="#more-improvements" title="Permalink to this heading"></a></h2>
+<span id="index-3"></span><h2>More Improvements<a class="headerlink" href="#more-improvements" title="Permalink to this heading"></a></h2>
 <ul class="simple">
 <li><p>Ring Compiler - Expressions - Better Code (When the RHS call methods after init())</p></li>
 <li><p>Ring Compiler - For-In loop - Better implementation (Cache expression before the loop)</p></li>
