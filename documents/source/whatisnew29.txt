@@ -187,11 +187,19 @@ Install:
 CriticalNodes Package
 =====================
 
+An application that finds the nodes whose removal splits the network
+
 Install:
 
 .. code-block:: none
 
 	ringpm install criticalnodes
+
+.. image:: criticalnodes.png
+	:alt: CriticalNodesShot
+
+.. image:: criticalnodes2.png
+	:alt: CriticalNodesShot2
 
 .. index::
 	pair: What is new in Ring 1.29; ResourceAllocation Package
