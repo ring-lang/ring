@@ -183,12 +183,12 @@
 <li class="toctree-l1"><a class="reference internal" href="whatisnew28.html">Release Notes: Version 1.28</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Release Notes: Version 1.29</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#list-of-changes-and-new-features">List of changes and new features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#criticalnodes-package">CriticalNodes Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#resourceallocation-package">ResourceAllocation Package</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reportlib-package">ReportLib Package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#ringdotnet-package">RingDotNet Package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#ringjava-package">RingJava Package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#ringdoc-package">RingDoc Package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#reportlib-package">ReportLib Package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#criticalnodes-package">CriticalNodes Package</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#resourceallocation-package">ResourceAllocation Package</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#faster-for-in">Faster For-In</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#better-ringqt">Better RingQt</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#more-improvements">More Improvements</a></li>
@@ -232,19 +232,53 @@
 <span id="index-1"></span><h2>List of changes and new features<a class="headerlink" href="#list-of-changes-and-new-features" title="Permalink to this heading"></a></h2>
 <p>Ring 1.29 comes with the next features!</p>
 <ul class="simple">
+<li><p>CriticalNodes Package</p></li>
+<li><p>ResourceAllocation Package</p></li>
+<li><p>ReportLib Package</p></li>
 <li><p>RingDotNet Package</p></li>
 <li><p>RingJava Package</p></li>
 <li><p>RingDoc Package</p></li>
-<li><p>ReportLib Package</p></li>
-<li><p>CriticalNodes Package</p></li>
-<li><p>ResourceAllocation Package</p></li>
 <li><p>Faster For-In</p></li>
 <li><p>Better RingQt</p></li>
 <li><p>More Improvements</p></li>
 </ul>
 </section>
+<section id="criticalnodes-package">
+<span id="index-2"></span><h2>CriticalNodes Package<a class="headerlink" href="#criticalnodes-package" title="Permalink to this heading"></a></h2>
+<p>An application that finds the nodes whose removal splits the network (Written in RingQt).</p>
+<p>Install:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>ringpm install criticalnodes
+</pre></div>
+</div>
+<img alt="CriticalNodesShot" src="_images/criticalnodes.png" />
+<img alt="CriticalNodesShot2" src="_images/criticalnodes2.png" />
+</section>
+<section id="resourceallocation-package">
+<span id="index-3"></span><h2>ResourceAllocation Package<a class="headerlink" href="#resourceallocation-package" title="Permalink to this heading"></a></h2>
+<p>A cloud resource allocation application (Written in RingQt).</p>
+<p>It places the virtual machine (VM) requests of the users on physical servers with five algorithms.</p>
+<p>Install:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>ringpm install resourceallocation
+</pre></div>
+</div>
+<img alt="ResourceAllocation" src="_images/resourceallocation.png" />
+<img alt="ResourceAllocation2" src="_images/resourceallocation2.png" />
+</section>
+<section id="reportlib-package">
+<span id="index-4"></span><h2>ReportLib Package<a class="headerlink" href="#reportlib-package" title="Permalink to this heading"></a></h2>
+<p>A report engine and a visual report designer developed using RingQt.</p>
+<p>A report is a Ring list that can be written inside your Ring code, or kept in a report file (.rrpt), or drawn in the visual designer.</p>
+<p>URL: <a class="reference external" href="https://ringpackages.github.io/reportlib">https://ringpackages.github.io/reportlib</a></p>
+<p>Install:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>ringpm install reportlib
+</pre></div>
+</div>
+<img alt="ReportLibShot1" src="_images/reportlibshot1.png" />
+<img alt="ReportLibShot3" src="_images/reportlibshot3.png" />
+<img alt="ReportLibShot2" src="_images/reportlibshot2.png" />
+</section>
 <section id="ringdotnet-package">
-<span id="index-2"></span><h2>RingDotNet Package<a class="headerlink" href="#ringdotnet-package" title="Permalink to this heading"></a></h2>
+<span id="index-5"></span><h2>RingDotNet Package<a class="headerlink" href="#ringdotnet-package" title="Permalink to this heading"></a></h2>
 <p>Call any .NET class from Ring using simple and intuitive syntax.</p>
 <p>Create Windows Forms and WPF applications, ASP.NET Core web servers, and Entity Framework database solutions.</p>
 <p>URL: <a class="reference external" href="https://ringpackages.github.io/ringdotnet">https://ringpackages.github.io/ringdotnet</a></p>
@@ -280,7 +314,7 @@
 </div>
 </section>
 <section id="ringjava-package">
-<span id="index-3"></span><h2>RingJava Package<a class="headerlink" href="#ringjava-package" title="Permalink to this heading"></a></h2>
+<span id="index-6"></span><h2>RingJava Package<a class="headerlink" href="#ringjava-package" title="Permalink to this heading"></a></h2>
 <p>Call any Java class from Ring with simple syntax.</p>
 <p>Use the Java class library, your own jars and the packages of Maven Central.</p>
 <p>URL: <a class="reference external" href="https://ringpackages.github.io/ringjava">https://ringpackages.github.io/ringjava</a></p>
@@ -307,7 +341,7 @@
 <img alt="RingJavaShot" src="_images/ringjava.png" />
 </section>
 <section id="ringdoc-package">
-<span id="index-4"></span><h2>RingDoc Package<a class="headerlink" href="#ringdoc-package" title="Permalink to this heading"></a></h2>
+<span id="index-7"></span><h2>RingDoc Package<a class="headerlink" href="#ringdoc-package" title="Permalink to this heading"></a></h2>
 <p>Using this package (comes with ringdoc.exe) we can get online documentation (html files) from (md files).</p>
 <p>URL: <a class="reference external" href="https://ringpackages.github.io/ringdoc">https://ringpackages.github.io/ringdoc</a></p>
 <p>Install:</p>
@@ -330,40 +364,6 @@
 <li><p>RingUTF8Proc: <a class="reference external" href="https://ringpackages.github.io/ringutf8proc/">https://ringpackages.github.io/ringutf8proc/</a></p></li>
 <li><p>RingNAPPGUI: <a class="reference external" href="https://ringpackages.github.io/ringnappgui/">https://ringpackages.github.io/ringnappgui/</a></p></li>
 </ul>
-</section>
-<section id="reportlib-package">
-<span id="index-5"></span><h2>ReportLib Package<a class="headerlink" href="#reportlib-package" title="Permalink to this heading"></a></h2>
-<p>A report engine and a visual report designer developed using RingQt.</p>
-<p>A report is a Ring list that can be written inside your Ring code, or kept in a report file (.rrpt), or drawn in the visual designer.</p>
-<p>URL: <a class="reference external" href="https://ringpackages.github.io/reportlib">https://ringpackages.github.io/reportlib</a></p>
-<p>Install:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>ringpm install reportlib
-</pre></div>
-</div>
-<img alt="ReportLibShot1" src="_images/reportlibshot1.png" />
-<img alt="ReportLibShot3" src="_images/reportlibshot3.png" />
-<img alt="ReportLibShot2" src="_images/reportlibshot2.png" />
-</section>
-<section id="criticalnodes-package">
-<span id="index-6"></span><h2>CriticalNodes Package<a class="headerlink" href="#criticalnodes-package" title="Permalink to this heading"></a></h2>
-<p>An application that finds the nodes whose removal splits the network (Written in RingQt).</p>
-<p>Install:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>ringpm install criticalnodes
-</pre></div>
-</div>
-<img alt="CriticalNodesShot" src="_images/criticalnodes.png" />
-<img alt="CriticalNodesShot2" src="_images/criticalnodes2.png" />
-</section>
-<section id="resourceallocation-package">
-<span id="index-7"></span><h2>ResourceAllocation Package<a class="headerlink" href="#resourceallocation-package" title="Permalink to this heading"></a></h2>
-<p>A cloud resource allocation application (Written in RingQt).</p>
-<p>It places the virtual machine (VM) requests of the users on physical servers with five algorithms.</p>
-<p>Install:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>ringpm install resourceallocation
-</pre></div>
-</div>
-<img alt="ResourceAllocation" src="_images/resourceallocation.png" />
-<img alt="ResourceAllocation2" src="_images/resourceallocation2.png" />
 </section>
 <section id="faster-for-in">
 <span id="index-8"></span><h2>Faster For-In<a class="headerlink" href="#faster-for-in" title="Permalink to this heading"></a></h2>

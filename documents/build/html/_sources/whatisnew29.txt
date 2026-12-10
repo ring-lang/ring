@@ -15,15 +15,85 @@ List of changes and new features
 
 Ring 1.29 comes with the next features!
 
+* CriticalNodes Package
+* ResourceAllocation Package
+* ReportLib Package
 * RingDotNet Package
 * RingJava Package
 * RingDoc Package
-* ReportLib Package
-* CriticalNodes Package
-* ResourceAllocation Package
 * Faster For-In
 * Better RingQt
 * More Improvements
+
+.. index::
+	pair: What is new in Ring 1.29; CriticalNodes Package
+
+CriticalNodes Package
+=====================
+
+An application that finds the nodes whose removal splits the network (Written in RingQt).
+
+Install:
+
+.. code-block:: none
+
+	ringpm install criticalnodes
+
+.. image:: criticalnodes.png
+	:alt: CriticalNodesShot
+
+.. image:: criticalnodes2.png
+	:alt: CriticalNodesShot2
+
+.. index::
+	pair: What is new in Ring 1.29; ResourceAllocation Package
+
+ResourceAllocation Package
+==========================
+
+A cloud resource allocation application (Written in RingQt).
+
+It places the virtual machine (VM) requests of the users on physical servers with five algorithms.
+
+Install:
+
+.. code-block:: none
+
+	ringpm install resourceallocation
+
+.. image:: resourceallocation.png
+	:alt: ResourceAllocation
+
+.. image:: resourceallocation2.png
+	:alt: ResourceAllocation2
+
+.. index::
+	pair: What is new in Ring 1.29; ReportLib Package
+
+ReportLib Package
+=================
+
+A report engine and a visual report designer developed using RingQt.
+
+A report is a Ring list that can be written inside your Ring code, or kept in a report file (.rrpt), or drawn in the visual designer.
+
+URL: https://ringpackages.github.io/reportlib
+
+Install:
+
+.. code-block:: none
+
+	ringpm install reportlib
+
+.. image:: reportlibshot1.png
+	:alt: ReportLibShot1
+
+.. image:: reportlibshot3.png
+	:alt: ReportLibShot3
+
+.. image:: reportlibshot2.png
+	:alt: ReportLibShot2
+
 
 .. index::
 	pair: What is new in Ring 1.29; RingDotNet Package
@@ -153,75 +223,6 @@ Some of the packages that are documented using this tool:
 
 * RingNAPPGUI: https://ringpackages.github.io/ringnappgui/
 
-.. index::
-	pair: What is new in Ring 1.29; ReportLib Package
-
-ReportLib Package
-=================
-
-A report engine and a visual report designer developed using RingQt.
-
-A report is a Ring list that can be written inside your Ring code, or kept in a report file (.rrpt), or drawn in the visual designer.
-
-URL: https://ringpackages.github.io/reportlib
-
-Install:
-
-.. code-block:: none
-
-	ringpm install reportlib
-
-.. image:: reportlibshot1.png
-	:alt: ReportLibShot1
-
-.. image:: reportlibshot3.png
-	:alt: ReportLibShot3
-
-.. image:: reportlibshot2.png
-	:alt: ReportLibShot2
-
-
-.. index::
-	pair: What is new in Ring 1.29; CriticalNodes Package
-
-CriticalNodes Package
-=====================
-
-An application that finds the nodes whose removal splits the network (Written in RingQt).
-
-Install:
-
-.. code-block:: none
-
-	ringpm install criticalnodes
-
-.. image:: criticalnodes.png
-	:alt: CriticalNodesShot
-
-.. image:: criticalnodes2.png
-	:alt: CriticalNodesShot2
-
-.. index::
-	pair: What is new in Ring 1.29; ResourceAllocation Package
-
-ResourceAllocation Package
-==========================
-
-A cloud resource allocation application (Written in RingQt).
-
-It places the virtual machine (VM) requests of the users on physical servers with five algorithms.
-
-Install:
-
-.. code-block:: none
-
-	ringpm install resourceallocation
-
-.. image:: resourceallocation.png
-	:alt: ResourceAllocation
-
-.. image:: resourceallocation2.png
-	:alt: ResourceAllocation2
 
 .. index::
 	pair: What is new in Ring 1.29; Faster For-In
