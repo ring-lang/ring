@@ -31,11 +31,23 @@ Ring 1.29 comes with the next features!
 RingDotNet Package
 ==================
 
+Install:
+
+.. code-block:: none
+
+	ringpm install ringdotnet
+
 .. index::
 	pair: What is new in Ring 1.29; RingJava Package
 
 RingJava Package
 ================
+
+Install:
+
+.. code-block:: none
+
+	ringpm install ringjava
 
 .. index::
 	pair: What is new in Ring 1.29; RingDoc Package
@@ -43,11 +55,23 @@ RingJava Package
 RingDoc Package
 ===============
 
+Install:
+
+.. code-block:: none
+
+	ringpm install ringdoc
+
 .. index::
 	pair: What is new in Ring 1.29; ReportLib Package
 
 ReportLib Package
 =================
+
+Install:
+
+.. code-block:: none
+
+	ringpm install reportlib
 
 .. index::
 	pair: What is new in Ring 1.29; CriticalNodes Package
@@ -55,11 +79,23 @@ ReportLib Package
 CriticalNodes Package
 =====================
 
+Install:
+
+.. code-block:: none
+
+	ringpm install criticalnodes
+
 .. index::
 	pair: What is new in Ring 1.29; ResourceAllocation Package
 
 ResourceAllocation Package
 ==========================
+
+Install:
+
+.. code-block:: none
+
+	ringpm install resourceallocation
 
 .. index::
 	pair: What is new in Ring 1.29; Faster For-In
