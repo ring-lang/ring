@@ -294,8 +294,6 @@ nDecimals: 8
 Type: unsigned int
 nRetItemRef: 8
 Type: unsigned int
-nCallClassInit: 8
-Type: unsigned int
 nRunCode: 8
 Type: unsigned int
 nTraceEvent: 8

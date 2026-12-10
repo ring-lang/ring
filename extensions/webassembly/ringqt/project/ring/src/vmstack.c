@@ -386,6 +386,22 @@ void ring_vm_freestack(VM *pVM) {
 	}
 }
 
+int ring_vm_istemplistinscope(VM *pVM, List *pVar) {
+	List *pTempMem;
+	unsigned int x;
+	if (RING_VM_FUNCCALLSCOUNT > 0) {
+		pTempMem = pVM->aFuncCall[pVM->nCurrentFuncCall].pTempMem;
+	} else {
+		pTempMem = pVM->pTempMem;
+	}
+	for (x = ring_list_getsize(pTempMem); x >= 1; x--) {
+		if (ring_list_islist(pTempMem, x) && (ring_list_getlist(pTempMem, x) == pVar)) {
+			return RING_TRUE;
+		}
+	}
+	return RING_FALSE;
+}
+
 void ring_vm_setreference(VM *pVM) {
 	List *pList;
 	unsigned int nType;
@@ -401,6 +417,20 @@ void ring_vm_setreference(VM *pVM) {
 	/* Read Source */
 	pPointer = RING_VM_STACK_READP;
 	nType = RING_VM_STACK_OBJTYPE;
+	/* Check if the source is (For-In) temp. list */
+	if ((RING_VM_IR_READI == RING_TRUE) && (nType == RING_OBJTYPE_VARIABLE)) {
+		pList = (List *)pPointer;
+		if (RING_VAR_ISLIST(pList) && ring_vm_istemplistinscope(pVM, pList)) {
+			pList = (List *)ring_itemarray_getpointer(pVM->aStack, pVM->nSP - 1);
+			ring_vm_gc_checkupdatereference(pVM, pList);
+			if (RING_VAR_GETTYPE(pList) == RING_VM_POINTER) {
+				RING_VAR_SETTYPE(pList, RING_VM_STRING);
+				RING_VAR_SETSTRING_GC(pVM->pRingState, pList, RING_CSTR_EMPTY);
+			}
+			ring_vm_assignment(pVM);
+			return;
+		}
+	}
 	RING_VM_STACK_POP;
 	/* Read Destination */
 	pList = (List *)RING_VM_STACK_READP;

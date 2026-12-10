@@ -717,6 +717,8 @@ void ring_vm_newline(VM *pVM);
 
 void ring_vm_freestack(VM *pVM);
 
+int ring_vm_istemplistinscope(VM *pVM, List *pVar);
+
 void ring_vm_setreference(VM *pVM);
 
 void ring_vm_beforeequallist(VM *pVM, List *pVar, double nNum1, int nBeforeEqual);

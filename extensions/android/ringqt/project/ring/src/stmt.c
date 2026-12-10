@@ -601,7 +601,10 @@ int ring_parser_stmt(Parser *pParser) {
 					/* Generate Code */
 					nEnd = ring_parser_icg_instructionslistsize(pParser);
 					ring_parser_icg_newoperation(pParser, ICO_SETREFERENCE);
-					/* Preapre loop variable */
+					/* If we have a temp. list then copy it to dest. (i.e. assignment not set
+					 * reference) */
+					ring_parser_icg_newoperandint(pParser, RING_TRUE);
+					/* Prepare loop variable */
 					nMark1 = ring_parser_icg_newlabel(pParser);
 					ring_parser_icg_newoperation(pParser, ICO_LOADAPUSHV);
 					ring_parser_icg_newoperand(pParser, cStr);
