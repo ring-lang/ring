@@ -15,14 +15,15 @@ List of changes and new features
 
 Ring 1.29 comes with the next features!
 
-* Faster (For-In) Loop
+* Faster For-In
+* Better RingQt
 * More Improvements
 
 .. index::
-	pair: What is new in Ring 1.29; Faster (For-In) Loop
+	pair: What is new in Ring 1.29; Faster For-In
 
-Faster (For-In) Loop
-====================
+Faster For-In
+=============
 
 The (For-In) Loop implementation is revised in Ring 1.29 (It's faster than Ring 1.28)
 
@@ -41,6 +42,26 @@ Example:
 Time using Ring 1.29: 0.39 second
 
 Time using Ring 1.28: 2.78 seconds
+
+
+.. index::
+	pair: What is new in Ring 1.29; Better RingQt
+
+Better RingQt
+=============
+
+(1) The next methods are added to the QPrinter class
+
+* QPageLayout pageLayout(void)
+* bool setPageLayout(QPageLayout)
+* bool setPageMargins(QMarginsF, QPageLayout::Unit units)
+* bool setPageOrientation(QPageLayout::Orientation orientation)
+* bool setPageSize(QPageSize)
+
+(2) Support creating QPageSize object with parameters
+
+* RingQt class name: QPageSize2
+* Parameters: const QSizeF &, QPageSize::Unit
 
 .. index::
 	pair: What is new in Ring 1.29; More Improvements

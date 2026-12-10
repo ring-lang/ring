@@ -183,7 +183,8 @@
 <li class="toctree-l1"><a class="reference internal" href="whatisnew28.html">Release Notes: Version 1.28</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Release Notes: Version 1.29</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#list-of-changes-and-new-features">List of changes and new features</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#faster-for-in-loop">Faster (For-In) Loop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#faster-for-in">Faster For-In</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#better-ringqt">Better RingQt</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#more-improvements">More Improvements</a></li>
 </ul>
 </li>
@@ -225,12 +226,13 @@
 <span id="index-1"></span><h2>List of changes and new features<a class="headerlink" href="#list-of-changes-and-new-features" title="Permalink to this heading"></a></h2>
 <p>Ring 1.29 comes with the next features!</p>
 <ul class="simple">
-<li><p>Faster (For-In) Loop</p></li>
+<li><p>Faster For-In</p></li>
+<li><p>Better RingQt</p></li>
 <li><p>More Improvements</p></li>
 </ul>
 </section>
-<section id="faster-for-in-loop">
-<span id="index-2"></span><h2>Faster (For-In) Loop<a class="headerlink" href="#faster-for-in-loop" title="Permalink to this heading"></a></h2>
+<section id="faster-for-in">
+<span id="index-2"></span><h2>Faster For-In<a class="headerlink" href="#faster-for-in" title="Permalink to this heading"></a></h2>
 <p>The (For-In) Loop implementation is revised in Ring 1.29 (It’s faster than Ring 1.28)</p>
 <p>Example:</p>
 <div class="highlight-ring notranslate"><div class="highlight"><pre><span></span><span class="n">t1</span> <span class="o">=</span> <span class="nb">clock</span><span class="p">()</span>
@@ -245,8 +247,28 @@
 <p>Time using Ring 1.29: 0.39 second</p>
 <p>Time using Ring 1.28: 2.78 seconds</p>
 </section>
+<section id="better-ringqt">
+<span id="index-3"></span><h2>Better RingQt<a class="headerlink" href="#better-ringqt" title="Permalink to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>The next methods are added to the QPrinter class</p></li>
+</ol>
+<ul class="simple">
+<li><p>QPageLayout pageLayout(void)</p></li>
+<li><p>bool setPageLayout(QPageLayout)</p></li>
+<li><p>bool setPageMargins(QMarginsF, QPageLayout::Unit units)</p></li>
+<li><p>bool setPageOrientation(QPageLayout::Orientation orientation)</p></li>
+<li><p>bool setPageSize(QPageSize)</p></li>
+</ul>
+<ol class="arabic simple" start="2">
+<li><p>Support creating QPageSize object with parameters</p></li>
+</ol>
+<ul class="simple">
+<li><p>RingQt class name: QPageSize2</p></li>
+<li><p>Parameters: const QSizeF &amp;, QPageSize::Unit</p></li>
+</ul>
+</section>
 <section id="more-improvements">
-<span id="index-3"></span><h2>More Improvements<a class="headerlink" href="#more-improvements" title="Permalink to this heading"></a></h2>
+<span id="index-4"></span><h2>More Improvements<a class="headerlink" href="#more-improvements" title="Permalink to this heading"></a></h2>
 <ul class="simple">
 <li><p>Ring Compiler - Expressions - Better Code (When the RHS call methods after init())</p></li>
 <li><p>Ring Compiler - For-In loop - Better implementation (Cache expression before the loop)</p></li>
