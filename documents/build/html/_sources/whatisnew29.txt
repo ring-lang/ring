@@ -159,11 +159,27 @@ Some of the packages that are documented using this tool:
 ReportLib Package
 =================
 
+A report engine and a visual report designer developed using RingQt
+
+A report is a Ring list that can be written inside your Ring code, or kept in a report file (.rrpt), or drawn in the visual designer.
+
+URL: https://ringpackages.github.io/reportlib
+
 Install:
 
 .. code-block:: none
 
 	ringpm install reportlib
+
+.. image:: reportlibshot1.png
+	:alt: ReportLibShot1
+
+.. image:: reportlibshot3.png
+	:alt: ReportLibShot3
+
+.. image:: reportlibshot2.png
+	:alt: ReportLibShot2
+
 
 .. index::
 	pair: What is new in Ring 1.29; CriticalNodes Package
