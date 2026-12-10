@@ -25,6 +25,13 @@ void ring_vm_jumpfor(VM *pVM) {
 		ring_vm_error(pVM, RING_VM_ERROR_FORLOOPDATATYPE);
 		return;
 	}
+	if (nStart == RING_ONE) {
+		/*
+		**  We are at the start of the loop
+		**  Clear value cached by ring_vm_freetemplists()
+		*/
+		RING_VM_IR_SETINTREG(RING_ZERO);
+	}
 	/*
 	**  nStep = Step value that can be positive or negative
 	**  nEnd = Items Count , nStart = Index
