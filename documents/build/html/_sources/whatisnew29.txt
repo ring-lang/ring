@@ -159,7 +159,7 @@ Some of the packages that are documented using this tool:
 ReportLib Package
 =================
 
-A report engine and a visual report designer developed using RingQt
+A report engine and a visual report designer developed using RingQt.
 
 A report is a Ring list that can be written inside your Ring code, or kept in a report file (.rrpt), or drawn in the visual designer.
 
@@ -187,7 +187,7 @@ Install:
 CriticalNodes Package
 =====================
 
-An application that finds the nodes whose removal splits the network
+An application that finds the nodes whose removal splits the network (Written in RingQt).
 
 Install:
 
@@ -207,11 +207,21 @@ Install:
 ResourceAllocation Package
 ==========================
 
+A cloud resource allocation application (Written in RingQt).
+
+It places the virtual machine (VM) requests of the users on physical servers with five algorithms.
+
 Install:
 
 .. code-block:: none
 
 	ringpm install resourceallocation
+
+.. image:: resourceallocation.png
+	:alt: ResourceAllocation
+
+.. image:: resourceallocation2.png
+	:alt: ResourceAllocation2
 
 .. index::
 	pair: What is new in Ring 1.29; Faster For-In
@@ -219,7 +229,7 @@ Install:
 Faster For-In
 =============
 
-The (For-In) Loop implementation is revised in Ring 1.29 (It's faster than Ring 1.28)
+The (For-In) Loop implementation is revised in Ring 1.29 (It's faster than Ring 1.28).
 
 Example:
 
