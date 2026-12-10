@@ -115,11 +115,43 @@ Example:
 RingDoc Package
 ===============
 
+Using this package (comes with ringdoc.exe) we can get online documentation (html files) from (md files).
+
+URL: https://ringpackages.github.io/ringdoc
+
 Install:
 
 .. code-block:: none
 
 	ringpm install ringdoc
+
+Some of the packages that are documented using this tool:
+
+* SVGLib: https://ringpackages.github.io/svglib/
+
+* PDFLib: https://ringpackages.github.io/pdflib/
+
+* DOCXLib: https://ringpackages.github.io/docxlib/
+
+* XLSXLib: https://ringpackages.github.io/xlsxlib/
+
+* PPTXLib: https://ringpackages.github.io/pptxlib/
+
+* DBFLib: https://ringpackages.github.io/dbflib/
+
+* XMLLib: https://ringpackages.github.io/xmllib/
+
+* RayLibGUI: https://ringpackages.github.io/raylibgui/
+
+* TUILib: https://ringpackages.github.io/tuilib/
+
+* WinUTF8Path: https://ringpackages.github.io/winutf8path/
+
+* WinCOM: https://ringpackages.github.io/wincom/
+
+* RingUTF8Proc: https://ringpackages.github.io/ringutf8proc/
+
+* RingNAPPGUI: https://ringpackages.github.io/ringnappgui/
 
 .. index::
 	pair: What is new in Ring 1.29; ReportLib Package
