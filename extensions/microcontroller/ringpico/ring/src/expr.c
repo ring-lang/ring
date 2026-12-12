@@ -492,15 +492,17 @@ int ring_parser_factor(Parser *pParser, int *nFlag) {
 			lNewAfterEqual = ring_parser_iskeyword(pParser, K_NEW);
 			x = ring_parser_expr(pParser);
 			pParser->lAssignmentFlag = RING_TRUE;
+			if (x == RING_PARSER_FAIL) {
+				ring_parser_error(pParser, RING_PARSER_ERROR_SYNTAXERROR);
+				return RING_PARSER_FAIL;
+			}
 			/* Check New Object and this.property or self.property to disable set property */
 			if (pParser->lNewObject && lSetProperty) {
 				if (lThisLoadA || (lThisOrSelfLoadA && (pParser->nBracesCounter == RING_ZERO))) {
 					lSetProperty = RING_FALSE;
 				}
 			}
-			if (x == RING_PARSER_OK) {
-				RING_STATE_PRINTRULE(RING_RULE_ASSIGNMENT);
-			}
+			RING_STATE_PRINTRULE(RING_RULE_ASSIGNMENT);
 			/* Generate Code */
 			if (pParser->lNewObject == 0) {
 				/*
