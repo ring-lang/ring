@@ -628,15 +628,6 @@ RING_API int ring_list_checkrefinleftside_gc(void *pState, List *pList) {
 }
 
 RING_API int ring_list_checkrefvarinleftside_gc(void *pState, List *pVar) {
-	/*
-	**  Check Temp. Reference variable
-	**  Because of this function, we have RING_TEMP_VAR & RING_TEMP_REF
-	**  If we used RING_TEMP_VAR in all cases (Even when we create var using Ref())
-	**  This could prevent assignment to variables contains temp. lists created while passing para. to functions
-	*/
-	if (strcmp(RING_VAR_GETNAME(pVar), RING_TEMP_REF) == 0) {
-		return RING_TRUE;
-	}
 	if (RING_VAR_GETTYPE(pVar) == RING_VM_LIST) {
 		if (RING_VAR_ISLIST(pVar)) {
 			return ring_list_checkrefinleftside_gc(pState, RING_VAR_GETLIST(pVar));
