@@ -743,6 +743,7 @@ aTests = [
 	[ :name = "General Tests (Part 246)", :Command = "ring general/nlincond.ring" ],
 	[ :name = "General Tests (Part 247)", :Command = "ring general/oathash.ring" ],
 	[ :name = "General Tests (Part 248)", :Command = "ring general/swapfraction.ring" ],
+	[ :name = "General Tests (Part 249)", :Command = "ring general/substrfraction.ring" ],
 	[ :name = "Using lists during definition (Part 1)", :Command = "ring listsduringdef/usinglistduringdef.ring" ],
 	[ :name = "Using lists during definition (Part 2)", :Command = "ring listsduringdef/usinglistduringdef2.ring" ],
 	[ :name = "Using lists during definition (Part 3)", :Command = "ring listsduringdef/usinglistduringdef3.ring" ],

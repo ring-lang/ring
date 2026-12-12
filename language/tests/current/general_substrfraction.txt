@@ -1,0 +1,4 @@
+Start
+substr(s, 0.5) returned length 0
+substr(s, 0.5, 1) length 0
+Done
