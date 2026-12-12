@@ -948,6 +948,9 @@ void ring_vm_generallib_substr(void *pPointer) {
 			if ((nNum1 >= 1) && (nNum1 <= nSize)) {
 				nPos = (unsigned int)nNum1;
 				if (nNum2 >= 1) {
+					if (nNum2 > nSize) {
+						nNum2 = nSize;
+					}
 					nMark = (unsigned int)nNum2;
 					if ((((double)nPos) + ((double)nMark) - 1) > (double)nSize) {
 						nMark = nSize - nPos + 1;
