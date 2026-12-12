@@ -287,6 +287,7 @@ More Improvements
 * Ring Compiler - Expressions - Better Code (When the RHS call methods after init())
 * Ring Compiler - For-In loop - Better implementation (Cache expression before the loop)
 * Ring Compiler - LoadSyntax command - Check empty file name
+* Ring Compiler - ring_parser_factor() - Assignment inside Braces - Check RHS output
 * Ring VM - Memory Management - ring_vm_freetemplists() function - Better Code
 * Ring VM - Better implementation for the ICO_ASSIGNMENTPOINTER instruction
 * Ring VM - ring_list_checkrefvarinleftside_gc() function - Better Implementation
