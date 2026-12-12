@@ -286,3 +286,4 @@ More Improvements
 * Ring Compiler - For-In loop - Better implementation (Cache expression before the loop)
 * Ring VM - Memory Management - ring_vm_freetemplists() function - Better Code
 * Ring VM - Better implementation for the ICO_ASSIGNMENTPOINTER instruction
+* Ring VM - ring_list_checkrefvarinleftside_gc() function - Better Implementation
