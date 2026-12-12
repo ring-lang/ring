@@ -25,6 +25,7 @@ aTests = [
 	[ :name = "Procedural Programming (Part 15)"	, :Command = "ring procedural/funcname.ring" ],
 	[ :name = "Procedural Programming (Part 16)"	, :Command = "ring procedural/retitem.ring" ],
 	[ :name = "Procedural Programming (Part 17)"	, :Command = "ring procedural/callcfuncthenringfunc.ring" ],
+	[ :name = "Procedural Programming (Part 18)"	, :Command = "ring procedural/assigntopara.ring" ],
 	[ :name = "Object Oriented Programming (Part 1)", :Command = "ring objectoriented/oop.ring" ],
 	[ :name = "Object Oriented Programming (Part 2)", :Command = "ring objectoriented/oop2.ring" ],
 	[ :name = "Object Oriented Programming (Part 3)", :Command = "ring objectoriented/oop3.ring" ],

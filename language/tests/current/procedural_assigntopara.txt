@@ -1,0 +1,6 @@
+variable arg      : 5
+literal arg       : 5
+script func arg   : 5
+sort() arg        : 5
+str2list() arg    : 5
+list(2) arg       : 5
