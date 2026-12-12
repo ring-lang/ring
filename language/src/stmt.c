@@ -1270,7 +1270,7 @@ int ring_parser_paralist(Parser *pParser) {
 		nParaCount++;
 		while (ring_parser_isoperator2(pParser, OP_COMMA)) {
 			ring_parser_nexttoken(pParser);
-			RING_PARSER_IGNORENEWLINE;
+			RING_PARSER_PASSNEWLINE;
 			if (ring_parser_isidentifier(pParser)) {
 				cToken = pParser->cTokenText;
 				ring_parser_nexttoken(pParser);
