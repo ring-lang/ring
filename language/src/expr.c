@@ -991,6 +991,11 @@ int ring_parser_mixer(Parser *pParser) {
 			return RING_PARSER_OK;
 		}
 		/* Generate Code */
+		if ((ring_parser_icg_getlastoperation(pParser) == ICO_BRACEEND) ||
+		    (ring_parser_icg_getlastoperation(pParser) == ICO_LOADINDEXADDRESS)) {
+			/* Using ( after } or ] starts new expression */
+			return RING_PARSER_OK;
+		}
 		nCallMethod = 0;
 		if (ring_parser_icg_getlastoperation(pParser) == ICO_LOADADDRESS) {
 			ring_parser_icg_loadaddresstoloadfunction(pParser);
