@@ -282,6 +282,7 @@ Better RingQt
 More Improvements
 =================
 
+* Swap() function - Better Implementation - Check passing fraction as parameter
 * Ring Compiler - Expressions - Better Code (When the RHS call methods after init())
 * Ring Compiler - For-In loop - Better implementation (Cache expression before the loop)
 * Ring VM - Memory Management - ring_vm_freetemplists() function - Better Code
