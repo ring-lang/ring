@@ -712,7 +712,7 @@ void ring_scanner_loadsyntax(Scanner *pScanner) {
 		cFileName++;
 	}
 	x = strlen(cFileName);
-	while (((cFileName[x - 1] == ' ') || (cFileName[x - 1] == '"') || (cFileName[x - 1] == '\r')) && (x >= 1)) {
+	while ((x >= 1) && ((cFileName[x - 1] == ' ') || (cFileName[x - 1] == '"') || (cFileName[x - 1] == '\r'))) {
 		cFileName[x - 1] = '\0';
 		x--;
 	}
