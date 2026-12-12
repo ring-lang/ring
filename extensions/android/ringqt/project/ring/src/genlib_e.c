@@ -921,7 +921,7 @@ void ring_vm_generallib_substr(void *pPointer) {
 	if (nParaCount == 2) {
 		if (RING_API_ISNUMBER(2)) {
 			nNum1 = RING_API_GETNUMBER(2);
-			if (nNum1 > 0 && nNum1 <= nSize) {
+			if (nNum1 >= 1 && nNum1 <= nSize) {
 				cStr2 = cStr + ((unsigned int)nNum1) - 1;
 				RING_API_RETSTRING2(cStr2, nSize - nNum1 + 1);
 				return;
@@ -944,8 +944,8 @@ void ring_vm_generallib_substr(void *pPointer) {
 		if (RING_API_ISNUMBER(2) && RING_API_ISNUMBER(3)) {
 			nNum1 = RING_API_GETNUMBER(2);
 			nNum2 = RING_API_GETNUMBER(3);
-			if ((nNum1 > 0) && (nNum1 <= nSize)) {
-				if (nNum2 > 0) {
+			if ((nNum1 >= 1) && (nNum1 <= nSize)) {
+				if (nNum2 >= 1) {
 					if ((nNum1 + nNum2 - 1) > nSize) {
 						nNum2 = nSize - nNum1 + 1;
 					}
