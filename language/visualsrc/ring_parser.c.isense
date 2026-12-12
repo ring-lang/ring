@@ -47,6 +47,8 @@ nErrorsCount
 Type: unsigned int
 nControlStructureBrace
 Type: unsigned int
+nFactorCount
+Type: unsigned int
 nInsertCounter
 Type: unsigned int
 nLoopCounter

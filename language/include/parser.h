@@ -40,6 +40,8 @@ typedef struct Parser {
 	unsigned int nErrorsCount;
 	/* Counter  - We started using braces {} in control structure - we have { */
 	unsigned int nControlStructureBrace;
+	/* Number of Factors parsed in the Active Expression */
+	unsigned int nFactorCount;
 	/* Required for For-Step, insert instructions */
 	unsigned int nInsertCounter;
 	/*
@@ -265,6 +267,8 @@ int ring_parser_step(Parser *pParser, unsigned int *nMark1);
 int ring_parser_paralist(Parser *pParser);
 
 int ring_parser_expr(Parser *pParser);
+
+int ring_parser_logicor(Parser *pParser);
 
 int ring_parser_logicand(Parser *pParser);
 

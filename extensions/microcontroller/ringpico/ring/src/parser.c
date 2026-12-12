@@ -74,6 +74,7 @@ Parser *ring_parser_new(RingState *pRingState, List *pTokens) {
 	pParser->lAfterCall = 0;
 	pParser->lControlStructureExpr = 0;
 	pParser->nControlStructureBrace = 0;
+	pParser->nFactorCount = 0;
 	pParser->lThisOrSelfLoadA = 0;
 	pParser->lThisLoadA = 0;
 	pParser->lLoopOrExitCommand = 0;

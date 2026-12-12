@@ -3,6 +3,16 @@
 #include "ring.h"
 
 int ring_parser_expr(Parser *pParser) {
+	unsigned int nFactorCount;
+	int x;
+	nFactorCount = pParser->nFactorCount;
+	pParser->nFactorCount = RING_ZERO;
+	x = ring_parser_logicor(pParser);
+	pParser->nFactorCount = nFactorCount;
+	return x;
+}
+
+int ring_parser_logicor(Parser *pParser) {
 	int x, nMark;
 	List *pMark;
 	/* Expr --> LogicAnd { or LogicAnd } */
@@ -386,11 +396,13 @@ int ring_parser_range(Parser *pParser) {
 int ring_parser_factor(Parser *pParser, int *nFlag) {
 	int x, x2, x3, nLastOperation, nCount, nNOOP, nMark, nFlag2, lThisOrSelfLoadA, lThisLoadA, lNewFrom,
 	    lAfterListEnd;
-	unsigned int nToken;
+	unsigned int nToken, nFactorCount;
 	List *pList, *pMark, *pAssignmentPointerPos, *pDupPos, *pPushVPos;
 	char lSetProperty, lequal, nBeforeEqual, lNewAfterEqual, lNegative, lCallAsMethod;
 	char cFuncName[RING_MEDIUMBUF];
 	char cKeyword[RING_MEDIUMBUF];
+	/* Set Factor Count */
+	nFactorCount = ++pParser->nFactorCount;
 	/* Set Identifier Flag - is 1 when we have Factor -->Identifier */
 	*nFlag = 0;
 	/* Factor --> Identifier  {mixer} [ '=' Expr ] */
@@ -457,7 +469,7 @@ int ring_parser_factor(Parser *pParser, int *nFlag) {
 			lequal = RING_FALSE;
 			nBeforeEqual = OP_EQUAL;
 		}
-		if ((lequal == RING_TRUE) && (pParser->lAssignmentFlag == RING_TRUE)) {
+		if ((nFactorCount == RING_ONE) && (lequal == RING_TRUE) && (pParser->lAssignmentFlag == RING_TRUE)) {
 			ring_parser_nexttoken(pParser);
 			/* Check if the Assignment after object attribute name */
 			lThisOrSelfLoadA = pParser->lThisOrSelfLoadA;

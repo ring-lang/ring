@@ -1,4 +1,9 @@
 ring_parser_expr
+Type: unsigned int
+nFactorCount
+Type: int
+x
+ring_parser_logicor
 Type: int
 x,nMark
 Type: List *
@@ -39,7 +44,7 @@ ring_parser_factor
 Type: int
 x,x2,x3,nLastOperation,nCount,nNOOP,nMark,nFlag2,lThisOrSelfLoadA,lThisLoadA,lNewFrom,lAfterListEnd
 Type: unsigned int
-nToken
+nToken,nFactorCount
 Type: List *
 pList, *pMark, *pAssignmentPointerPos, *pDupPos, *pPushVPos
 Type: char
