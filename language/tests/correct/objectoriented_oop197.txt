@@ -1,0 +1,11 @@
+Start
+x: NULL
+y: 100
+z: NULL
+
+1
+1
+0
+1
+1
+Done
