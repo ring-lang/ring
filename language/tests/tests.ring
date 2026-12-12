@@ -394,6 +394,7 @@ aTests = [
 	[ :name = "Natural Language Programming (Part 16)", :Command = "ring natural/bracenewline.ring" ],
 	[ :name = "Natural Language Programming (Part 17)", :Command = "ring natural/sumrows2.ring" ],
 	[ :name = "Natural Language Programming (Part 18)", :Command = "ring natural/testbadsyntaxfile.ring" ],
+	[ :name = "Natural Language Programming (Part 19)", :Command = "ring natural/loadsyntaxempty.ring" ],
 	[ :name = "Natural Language Programming Library (Part 1)", :Command = "ring naturallib/start.ring" ],
 	[ :name = "Natural Language Programming Library (Part 2)", :Command = "ring naturallib/program.ring" ],
 	[ :name = "Natural Language Programming Library (Part 3)", :Command = "ring naturallib/program2.ring" ],
