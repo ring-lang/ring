@@ -798,6 +798,7 @@ aTests = [
 	[ :name = "Error Message (Part 13)", :Command = "ring errormsg/f1.ring", :Condition = IsWindows() and (exefolder()="B:\ring\language\tests\")  ],
 	[ :name = "Error Message (Part 14)", :Command = "ring errormsg/errorhandler.ring" ],
 	[ :name = "Error Message (Part 15)", :Command = "ring errormsg/errorhandler2.ring" ],
+	[ :name = "Error Message (Part 16)", :Command = "ring errormsg/braceemptyassign.ring" ],
 	[ :name = "Using Ring Object (Part 1)", :Command = "ring ringo/app.ring" ],
 	[ :name = "Using Ring Object (Part 2)", :Command = "ring ringo/test.ring" ],
 	[ :name = "Using References (Part 1)", :Command = "ring references/pointer.ring" ],
