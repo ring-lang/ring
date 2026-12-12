@@ -430,7 +430,7 @@ RING_API void ring_vm_api_retlist2(void *pPointer, List *pList, int nRef) {
 		pTempMem = ring_vm_prevtempmem(pVM);
 	}
 	/* Create the container variable */
-	pVariableList = ring_vm_newvar2(pVM, RING_TEMP_REF, pTempMem);
+	pVariableList = ring_vm_newvar2(pVM, RING_TEMP_VAR, pTempMem);
 	RING_VAR_SETTYPE(pVariableList, RING_VM_LIST);
 	RING_VAR_SETLIST_GC(((VM *)pPointer)->pRingState, pVariableList);
 	pRealList = RING_VAR_GETLIST(pVariableList);
