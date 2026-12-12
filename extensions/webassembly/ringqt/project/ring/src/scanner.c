@@ -707,8 +707,7 @@ void ring_scanner_loadsyntax(Scanner *pScanner) {
 		return;
 	}
 	/* Remove Spaces and " " from file name */
-	x = 0;
-	while (((cFileName[x] == ' ') || (cFileName[x] == '"') || (cFileName[x] == '\r')) && (x <= strlen(cFileName))) {
+	while (((cFileName[0] == ' ') || (cFileName[0] == '"') || (cFileName[0] == '\r'))) {
 		cFileName++;
 	}
 	x = strlen(cFileName);
