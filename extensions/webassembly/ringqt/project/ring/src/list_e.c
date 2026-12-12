@@ -151,7 +151,8 @@ void ring_vm_listfuncs_swap(void *pPointer) {
 			nNum1 = RING_API_GETNUMBER(2);
 			nNum2 = RING_API_GETNUMBER(3);
 			nSize = ring_list_getsize_gc(pVM->pRingState, pList);
-			if ((nNum1 > 0) && (nNum2 > 0) && (nNum1 != nNum2) && (nNum1 <= nSize) && (nNum2 <= nSize)) {
+			if ((nNum1 >= 1) && (nNum2 >= 1) && (nNum1 <= nSize) && (nNum2 <= nSize) &&
+			    ((unsigned int)nNum1 != (unsigned int)nNum2)) {
 				ring_list_swap_gc(pVM->pRingState, pList, (unsigned int)nNum1, (unsigned int)nNum2);
 			} else {
 				RING_API_ERROR(RING_API_BADPARARANGE);
