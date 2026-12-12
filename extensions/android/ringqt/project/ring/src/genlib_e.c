@@ -922,8 +922,9 @@ void ring_vm_generallib_substr(void *pPointer) {
 		if (RING_API_ISNUMBER(2)) {
 			nNum1 = RING_API_GETNUMBER(2);
 			if (nNum1 >= 1 && nNum1 <= nSize) {
-				cStr2 = cStr + ((unsigned int)nNum1) - 1;
-				RING_API_RETSTRING2(cStr2, nSize - nNum1 + 1);
+				nPos = (unsigned int)nNum1;
+				cStr2 = cStr + nPos - 1;
+				RING_API_RETSTRING2(cStr2, nSize - nPos + 1);
 				return;
 			}
 		} else if (RING_API_ISSTRING(2)) {
@@ -945,14 +946,16 @@ void ring_vm_generallib_substr(void *pPointer) {
 			nNum1 = RING_API_GETNUMBER(2);
 			nNum2 = RING_API_GETNUMBER(3);
 			if ((nNum1 >= 1) && (nNum1 <= nSize)) {
+				nPos = (unsigned int)nNum1;
 				if (nNum2 >= 1) {
-					if ((nNum1 + nNum2 - 1) > nSize) {
-						nNum2 = nSize - nNum1 + 1;
+					nMark = (unsigned int)nNum2;
+					if ((((double)nPos) + ((double)nMark) - 1) > (double)nSize) {
+						nMark = nSize - nPos + 1;
 					}
-					RING_API_RETSTRINGSIZE(nNum2);
+					RING_API_RETSTRINGSIZE(nMark);
 					cString = ring_string_get(RING_API_GETSTRINGRAW);
-					for (x = 0; x < nNum2; x++) {
-						cString[x] = cStr[((unsigned int)nNum1) + x - 1];
+					for (x = 0; x < nMark; x++) {
+						cString[x] = cStr[nPos + x - 1];
 					}
 				}
 			}
