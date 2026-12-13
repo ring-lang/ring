@@ -525,6 +525,15 @@ void ring_vm_listfuncs_sort(void *pPointer) {
 			}
 			nColumn = (unsigned int)dColumn;
 		}
+		/* Check the list */
+		if ((nParaCount >= 2) && (nColumn > RING_ZERO)) {
+			for (x = 1; x <= ring_list_getsize_gc(pVM->pRingState, pList); x++) {
+				if (!ring_list_islist_gc(pVM->pRingState, pList, x)) {
+					RING_API_ERROR(RING_API_BADPARATYPE);
+					return;
+				}
+			}
+		}
 		if (nParaCount == 1) {
 			if (ring_list_isnumber_gc(pVM->pRingState, pList, RING_ONE)) {
 				/* Check that all items are numbers */
@@ -585,8 +594,17 @@ void ring_vm_listfuncs_sort(void *pPointer) {
 			   ring_list_islist_gc(pVM->pRingState, pList, RING_ONE) && RING_API_ISSTRING(3)) {
 			cAttribute = RING_API_GETSTRING(3);
 			ring_general_lower(cAttribute);
+			if (nColumn < RING_ONE) {
+				RING_API_ERROR(RING_API_BADPARARANGE);
+				return;
+			}
 			pList3 = ring_list_getlist_gc(pVM->pRingState, pList, RING_ONE);
 			if (nColumn > 1) {
+				if ((nColumn > ring_list_getsize_gc(pVM->pRingState, pList3)) ||
+				    !ring_list_islist_gc(pVM->pRingState, pList3, nColumn)) {
+					RING_API_ERROR(RING_API_BADPARATYPE);
+					return;
+				}
 				pList3 = ring_list_getlist_gc(pVM->pRingState, pList3, nColumn);
 			}
 			if (ring_vm_oop_isobject(pVM, pList3)) {
