@@ -1399,12 +1399,12 @@ RING_API double ring_list_getdoublecolumn_gc(void *pState, List *pList, unsigned
 			if ((nColumn > ring_list_getsize(pList)) || !ring_list_isnumber_gc(pState, pList, nColumn)) {
 				return RING_ZEROF;
 			}
-			return ring_list_getdouble(ring_list_getlist(pList, nIndex), nColumn);
+			return ring_list_getdouble(pList, nColumn);
 		} else {
 			pList = ring_list_getlist(pList, nIndex);
 			if (nColumn > 1) {
 				if ((nColumn > ring_list_getsize(pList)) ||
-				    !ring_list_isnumber_gc(pState, pList, nColumn)) {
+				    !ring_list_islist_gc(pState, pList, nColumn)) {
 					return RING_ZEROF;
 				}
 				pList = ring_list_getlist(pList, nColumn);
