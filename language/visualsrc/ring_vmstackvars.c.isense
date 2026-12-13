@@ -37,9 +37,9 @@ Type: unsigned int
 nSP
 ring_vm_istemplistinscope
 Type: List *
-pTempMem
+pTempMem, *pItemList
 Type: unsigned int
-x
+x,y
 ring_vm_setreference
 Type: List *
 pList

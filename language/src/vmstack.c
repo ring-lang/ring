@@ -387,16 +387,30 @@ void ring_vm_freestack(VM *pVM) {
 }
 
 int ring_vm_istemplistinscope(VM *pVM, List *pVar) {
-	List *pTempMem;
-	unsigned int x;
+	List *pTempMem, *pItemList;
+	unsigned int x, y;
 	if (RING_VM_FUNCCALLSCOUNT > 0) {
 		pTempMem = pVM->aFuncCall[pVM->nCurrentFuncCall].pTempMem;
 	} else {
 		pTempMem = pVM->pTempMem;
 	}
 	for (x = ring_list_getsize(pTempMem); x >= 1; x--) {
-		if (ring_list_islist(pTempMem, x) && (ring_list_getlist(pTempMem, x) == pVar)) {
-			return RING_TRUE;
+		if (ring_list_islist(pTempMem, x)) {
+			pItemList = ring_list_getlist(pTempMem, x);
+			if (pItemList == pVar) {
+				return RING_TRUE;
+			}
+			if ((ring_list_getsize(pItemList) == RING_TEMPLIST_SIZE) &&
+			    ring_list_isint(pItemList, RING_TEMPLIST_PC) &&
+			    ring_list_islist(pItemList, RING_TEMPLIST_LIST)) {
+				pItemList = ring_list_getlist(pItemList, RING_TEMPLIST_LIST);
+				for (y = ring_list_getsize(pItemList); y >= 1; y--) {
+					if (ring_list_islist(pItemList, y) &&
+					    (ring_list_getlist(pItemList, y) == pVar)) {
+						return RING_TRUE;
+					}
+				}
+			}
 		}
 	}
 	return RING_FALSE;
