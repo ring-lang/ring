@@ -1011,11 +1011,16 @@ RING_API unsigned int ring_list_binarysearchstr_gc(void *pState, List *pList, co
 RING_API void ring_list_swap_gc(void *pState, List *pList, unsigned int x, unsigned int y) {
 	Items *pItems, *pItems2;
 	Item vItem;
+	unsigned int nRefCount1, nRefCount2;
 	memcpy(&vItem, ring_list_getitem_gc(pState, pList, x), sizeof(Item));
 	pItems = ring_list_getitemcontainer_gc(pState, pList, x);
 	pItems2 = ring_list_getitemcontainer_gc(pState, pList, y);
+	nRefCount1 = pItems->pValue->nGCReferenceCount;
+	nRefCount2 = pItems2->pValue->nGCReferenceCount;
 	memcpy(pItems->pValue, pItems2->pValue, sizeof(Item));
 	memcpy(pItems2->pValue, &vItem, sizeof(Item));
+	pItems->pValue->nGCReferenceCount = nRefCount1;
+	nRefCount2 = pItems2->pValue->nGCReferenceCount;
 }
 /* List Items to Array */
 

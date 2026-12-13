@@ -305,6 +305,8 @@ Type: Items *
 pItems, *pItems2
 Type: Item
 vItem
+Type: unsigned int
+nRefCount1, nRefCount2
 ring_list_genarray_gc
 Type: unsigned int
 x
