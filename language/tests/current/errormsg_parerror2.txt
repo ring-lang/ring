@@ -1,0 +1,4 @@
+
+errormsg/parerror2.ring Line (5) Error (C8) : Parentheses ')' is missing
+
+errormsg/parerror2.ring errors count : 1 

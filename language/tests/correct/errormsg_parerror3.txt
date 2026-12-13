@@ -1,0 +1,4 @@
+
+errormsg/parerror3.ring Line (3) Error (C1) : Error in parameters list, expected identifier
+
+errormsg/parerror3.ring errors count : 1 
