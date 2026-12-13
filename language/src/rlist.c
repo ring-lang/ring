@@ -1091,13 +1091,43 @@ RING_API void ring_list_genhashtable2_gc(void *pState, List *pList) {
 /* Swap two lists */
 
 RING_API void ring_list_swaptwolists_gc(void *pState, List *pList1, List *pList2) {
-	List pTempList;
-	/* Get data from pList1 to pTempList */
-	memcpy(&pTempList, pList1, sizeof(List));
-	/* Get data from pList2 to pList1 */
-	memcpy(pList1, pList2, sizeof(List));
-	/* Get data from pTempList to pList2 */
-	memcpy(pList2, &pTempList, sizeof(List));
+	struct Items *pItems;
+	struct Item **pItemsArray;
+	struct HashTable *pHashTable;
+	struct ListBlocks *pBlocks;
+	unsigned int nValue;
+	unsigned char nIsHashMap;
+	/* Swap the List items but each list keeps it's identity (HashParent, GC Data) */
+	pItems = pList1->pFirst;
+	pList1->pFirst = pList2->pFirst;
+	pList2->pFirst = pItems;
+	pItems = pList1->pLast;
+	pList1->pLast = pList2->pLast;
+	pList2->pLast = pItems;
+	pItems = pList1->pLastItem;
+	pList1->pLastItem = pList2->pLastItem;
+	pList2->pLastItem = pItems;
+	pItemsArray = pList1->pItemsArray;
+	pList1->pItemsArray = pList2->pItemsArray;
+	pList2->pItemsArray = pItemsArray;
+	pHashTable = pList1->pHashTable;
+	pList1->pHashTable = pList2->pHashTable;
+	pList2->pHashTable = pHashTable;
+	pBlocks = pList1->pBlocks;
+	pList1->pBlocks = pList2->pBlocks;
+	pList2->pBlocks = pBlocks;
+	nValue = pList1->nNextItem;
+	pList1->nNextItem = pList2->nNextItem;
+	pList2->nNextItem = nValue;
+	nValue = pList1->nSize;
+	pList1->nSize = pList2->nSize;
+	pList2->nSize = nValue;
+	nIsHashMap = pList1->nIsHashMap;
+	pList1->nIsHashMap = pList2->nIsHashMap;
+	pList2->nIsHashMap = nIsHashMap;
+	nValue = pList1->vGC.lCopyByRef;
+	pList1->vGC.lCopyByRef = pList2->vGC.lCopyByRef;
+	pList2->vGC.lCopyByRef = nValue;
 }
 /* Define functions without State Pointer */
 

@@ -324,8 +324,18 @@ x
 Type: List *
 pList2
 ring_list_swaptwolists_gc
-Type: List
-pTempList
+Type: struct Items *
+pItems
+Type: struct Item **
+pItemsArray
+Type: struct HashTable *
+pHashTable
+Type: struct ListBlocks *
+pBlocks
+Type: unsigned int
+nValue
+Type: unsigned char
+nIsHashMap
 ring_list_new
 ring_list_genarray
 ring_list_delete
