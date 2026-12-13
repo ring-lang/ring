@@ -1020,7 +1020,7 @@ RING_API void ring_list_swap_gc(void *pState, List *pList, unsigned int x, unsig
 	memcpy(pItems->pValue, pItems2->pValue, sizeof(Item));
 	memcpy(pItems2->pValue, &vItem, sizeof(Item));
 	pItems->pValue->nGCReferenceCount = nRefCount1;
-	nRefCount2 = pItems2->pValue->nGCReferenceCount;
+	pItems2->pValue->nGCReferenceCount = nRefCount2;
 }
 /* List Items to Array */
 
