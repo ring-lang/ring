@@ -283,6 +283,7 @@ More Improvements
 =================
 
 * BinarySearch() function - Better Error Handling
+* Sort() function - Check List Structure and Element Types
 * Swap()/SubStr() functions - Better Implementation (When passing fraction as parameter)
 * Ring Compiler - Expressions - Better Code (When the RHS call methods after init())
 * Ring Compiler - For-In loop - Better implementation (Cache expression before the loop)
