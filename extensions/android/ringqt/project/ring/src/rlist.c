@@ -1390,36 +1390,33 @@ RING_API double ring_list_getdoublecolumn_gc(void *pState, List *pList, unsigned
 			return RING_ZEROF;
 		}
 		return ring_list_getdouble(pList, nIndex);
-	} else {
-		if (!ring_list_islist_gc(pState, pList, nIndex)) {
+	}
+	if (!ring_list_islist_gc(pState, pList, nIndex)) {
+		return RING_ZEROF;
+	}
+	if (strcmp(cAttribute, RING_CSTR_EMPTY) == 0) {
+		pList = ring_list_getlist(pList, nIndex);
+		if ((nColumn > ring_list_getsize(pList)) || !ring_list_isnumber_gc(pState, pList, nColumn)) {
 			return RING_ZEROF;
 		}
-		if (strcmp(cAttribute, RING_CSTR_EMPTY) == 0) {
-			pList = ring_list_getlist(pList, nIndex);
-			if ((nColumn > ring_list_getsize(pList)) || !ring_list_isnumber_gc(pState, pList, nColumn)) {
-				return RING_ZEROF;
-			}
-			return ring_list_getdouble(pList, nColumn);
-		} else {
-			pList = ring_list_getlist(pList, nIndex);
-			if (nColumn > 1) {
-				if ((nColumn > ring_list_getsize(pList)) ||
-				    !ring_list_islist_gc(pState, pList, nColumn)) {
-					return RING_ZEROF;
-				}
-				pList = ring_list_getlist(pList, nColumn);
-			}
-			if (ring_list_isobject(pList)) {
-				nPos = RING_VARS_FINDBYNAME(RING_OBJECT_GETOBJECTDATA(pList), cAttribute);
-				if (nPos == RING_ZERO) {
-					return RING_ZEROF;
-				}
-				pList = RING_OBJECT_GETOBJECTDATA(pList);
-				pList = ring_list_getlist(pList, nPos);
-				if (RING_VAR_ISNUMBER(pList)) {
-					return RING_VAR_GETNUMBER(pList);
-				}
-			}
+		return ring_list_getdouble(pList, nColumn);
+	}
+	pList = ring_list_getlist(pList, nIndex);
+	if (nColumn > 1) {
+		if ((nColumn > ring_list_getsize(pList)) || !ring_list_islist_gc(pState, pList, nColumn)) {
+			return RING_ZEROF;
+		}
+		pList = ring_list_getlist(pList, nColumn);
+	}
+	if (ring_list_isobject(pList)) {
+		nPos = RING_VARS_FINDBYNAME(RING_OBJECT_GETOBJECTDATA(pList), cAttribute);
+		if (nPos == RING_ZERO) {
+			return RING_ZEROF;
+		}
+		pList = RING_OBJECT_GETOBJECTDATA(pList);
+		pList = ring_list_getlist(pList, nPos);
+		if (RING_VAR_ISNUMBER(pList)) {
+			return RING_VAR_GETNUMBER(pList);
 		}
 	}
 	return RING_ZEROF;
@@ -1433,36 +1430,33 @@ RING_API const char *ring_list_getstringcolumn_gc(void *pState, List *pList, uns
 			return RING_CSTR_EMPTY;
 		}
 		return ring_list_getstring(pList, nIndex);
-	} else {
-		if (!ring_list_islist_gc(pState, pList, nIndex)) {
+	}
+	if (!ring_list_islist_gc(pState, pList, nIndex)) {
+		return RING_CSTR_EMPTY;
+	}
+	if (strcmp(cAttribute, RING_CSTR_EMPTY) == 0) {
+		pList = ring_list_getlist(pList, nIndex);
+		if ((nColumn > ring_list_getsize(pList)) || !ring_list_isstring_gc(pState, pList, nColumn)) {
 			return RING_CSTR_EMPTY;
 		}
-		if (strcmp(cAttribute, RING_CSTR_EMPTY) == 0) {
-			pList = ring_list_getlist(pList, nIndex);
-			if ((nColumn > ring_list_getsize(pList)) || !ring_list_isstring_gc(pState, pList, nColumn)) {
-				return RING_CSTR_EMPTY;
-			}
-			return ring_list_getstring(pList, nColumn);
-		} else {
-			pList = ring_list_getlist(pList, nIndex);
-			if (nColumn > 1) {
-				if ((nColumn > ring_list_getsize(pList)) ||
-				    !ring_list_islist_gc(pState, pList, nColumn)) {
-					return RING_CSTR_EMPTY;
-				}
-				pList = ring_list_getlist(pList, nColumn);
-			}
-			if (ring_list_isobject(pList)) {
-				nPos = RING_VARS_FINDBYNAME(RING_OBJECT_GETOBJECTDATA(pList), cAttribute);
-				if (nPos == 0) {
-					return RING_CSTR_EMPTY;
-				}
-				pList = RING_OBJECT_GETOBJECTDATA(pList);
-				pList = ring_list_getlist(pList, nPos);
-				if (RING_VAR_ISSTRING(pList)) {
-					return RING_VAR_GETSTRING(pList);
-				}
-			}
+		return ring_list_getstring(pList, nColumn);
+	}
+	pList = ring_list_getlist(pList, nIndex);
+	if (nColumn > 1) {
+		if ((nColumn > ring_list_getsize(pList)) || !ring_list_islist_gc(pState, pList, nColumn)) {
+			return RING_CSTR_EMPTY;
+		}
+		pList = ring_list_getlist(pList, nColumn);
+	}
+	if (ring_list_isobject(pList)) {
+		nPos = RING_VARS_FINDBYNAME(RING_OBJECT_GETOBJECTDATA(pList), cAttribute);
+		if (nPos == 0) {
+			return RING_CSTR_EMPTY;
+		}
+		pList = RING_OBJECT_GETOBJECTDATA(pList);
+		pList = ring_list_getlist(pList, nPos);
+		if (RING_VAR_ISSTRING(pList)) {
+			return RING_VAR_GETSTRING(pList);
 		}
 	}
 	return RING_CSTR_EMPTY;
