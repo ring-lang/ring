@@ -1250,7 +1250,8 @@ int ring_parser_paralist(Parser *pParser) {
 		nStart = 1;
 	}
 	/* ParaList --> epsilon */
-	if (ring_parser_isendline(pParser) || (nStart && ring_parser_isoperator2(pParser, OP_FCLOSE))) {
+	if ((nStart == 0 && ring_parser_isendline(pParser)) ||
+	    (nStart && ring_parser_isoperator2(pParser, OP_FCLOSE))) {
 		ring_parser_nexttoken(pParser);
 		RING_STATE_PRINTRULE(RING_RULE_PARALISTEPSILON);
 		return RING_PARSER_OK;
@@ -1315,8 +1316,13 @@ int ring_parser_paralist(Parser *pParser) {
 				return RING_PARSER_FAIL;
 			}
 		}
-		if (nStart && ring_parser_isoperator2(pParser, OP_FCLOSE)) {
-			ring_parser_nexttoken(pParser);
+		if (nStart) {
+			if (ring_parser_isoperator2(pParser, OP_FCLOSE)) {
+				ring_parser_nexttoken(pParser);
+			} else {
+				ring_parser_error(pParser, RING_PARSER_ERROR_MISSPARENTHESES);
+				return RING_PARSER_FAIL;
+			}
 		}
 		ring_parser_icg_newoperandint(pParser, nParaCount);
 		return RING_PARSER_OK;
