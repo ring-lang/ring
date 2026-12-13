@@ -289,6 +289,7 @@ More Improvements
 * Ring Compiler - LoadSyntax command - Check empty file name
 * Ring Compiler - ring_parser_factor() - Assignment inside Braces - Check RHS output
 * Ring Compiler - ring_parser_paralist() - Support Multi-line Parameters
+* Ring Compiler - ring_parser_paralist() - Check parentheses count
 * Ring Compiler - Using a left parenthesis after a right brace/bracket starts a new expression
 * Ring Compiler - Assignment - Check number of factors parsed in the active expression
 * Ring VM - Memory Management - ring_vm_freetemplists() function - Better Code
