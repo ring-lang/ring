@@ -295,6 +295,7 @@ More Improvements
 * Ring VM - Memory Management - ring_vm_freetemplists() function - Better Code
 * Ring VM - Better implementation for the ICO_ASSIGNMENTPOINTER instruction
 * Ring VM - ring_list_checkrefvarinleftside_gc() function - Better Implementation
+* Ring VM - ring_vm_savestateforbraces() - Disable lCopyByRef flag
 * Ring VM - RING_TEMP_REF is no longer used (Using RING_TEMP_VAR is enough)
 * Ring Compiler/VM - ring_list_swap_gc() - Do not swap the reference count when swapping items
 * Ring Compiler/VM - ring_list_swaptwolists_gc() - Swaps the contents while preserving the identities
