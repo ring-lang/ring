@@ -1,6 +1,6 @@
 ring_parser_expr
 Type: unsigned int
-nFactorCount
+nActiveToken, nErrorsCount,nFactorCount
 Type: int
 x
 ring_parser_logicor

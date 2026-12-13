@@ -3,12 +3,18 @@
 #include "ring.h"
 
 int ring_parser_expr(Parser *pParser) {
-	unsigned int nFactorCount;
+	unsigned int nActiveToken, nErrorsCount, nFactorCount;
 	int x;
+	nActiveToken = pParser->nActiveToken;
+	nErrorsCount = pParser->nErrorsCount;
 	nFactorCount = pParser->nFactorCount;
 	pParser->nFactorCount = RING_ZERO;
 	x = ring_parser_logicor(pParser);
 	pParser->nFactorCount = nFactorCount;
+	if ((x == RING_PARSER_FAIL) && (nActiveToken != pParser->nActiveToken) &&
+	    (nErrorsCount == pParser->nErrorsCount)) {
+		ring_parser_error(pParser, RING_PARSER_ERROR_SYNTAXERROR);
+	}
 	return x;
 }
 
