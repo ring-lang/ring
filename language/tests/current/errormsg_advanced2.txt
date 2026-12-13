@@ -1,0 +1,4 @@
+
+errormsg/advanced2.ring Line (5) Error (C27) : Syntax Error!
+
+errormsg/advanced2.ring errors count : 1 
