@@ -499,6 +499,7 @@ aTests = [
 	[ :name = "Standard Functions (Part 4)", :Command = "ring libs/decimals.ring" ],
 	[ :name = "Standard Functions (Part 5)", :Command = "ring libs/stringpro.ring" ],
 	[ :name = "Standard Functions (Part 6)", :Command = "ring libs/bscol.ring" ],
+	[ :name = "Standard Functions (Part 7)", :Command = "ring libs/sortcol.ring" ],
 	[ :name = "Arabic File Name", :Command = "ring arabic/test.ring" ],
 	[ :name = "General Tests (Part 1)", :Command = "ring general/test.ring" ],
 	[ :name = "General Tests (Part 2)", :Command = "ring general/test2.ring" ],
