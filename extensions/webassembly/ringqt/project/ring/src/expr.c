@@ -180,10 +180,6 @@ int ring_parser_compare(Parser *pParser) {
 								 RING_RULE_GREATERTHANOREQUAL);
 				}
 			}
-			/* Check <> */
-			if (x == RING_PARSER_FAIL) {
-				return RING_PARSER_FAIL;
-			}
 		}
 		return x;
 	}
