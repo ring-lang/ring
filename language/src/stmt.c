@@ -246,7 +246,7 @@ int ring_parser_class(Parser *pParser) {
 }
 
 int ring_parser_stmt(Parser *pParser) {
-	unsigned int x, nMark1, nMark2, nMark3, nStart, nEnd, nDiff, lFastLen;
+	unsigned int x, nMark1, nMark2, nMark3, nStart, nEnd;
 	unsigned int nLoadPackage, lLoopOrExitCommand, nLoadAgain, nForInVarsCount;
 	unsigned int nVar, nLine, nLine2, lRetItemRef, nRequiredSize;
 	String *pString;
@@ -608,31 +608,13 @@ int ring_parser_stmt(Parser *pParser) {
 					nMark1 = ring_parser_icg_newlabel(pParser);
 					ring_parser_icg_newoperation(pParser, ICO_LOADAPUSHV);
 					ring_parser_icg_newoperand(pParser, cStr);
-					/* Check if we can avoid pushing the Variable to the Stack and avoid string copy
-					 */
-					nDiff = nEnd - nStart;
-					lFastLen =
-					    (nDiff == 1) &&
-					    (ring_parser_icg_getoperationatpos(pParser, nStart) == ICO_LOADADDRESS) &&
-					    (ring_parser_icg_getoperationatpos(pParser, nEnd) == ICO_PUSHV);
-					lFastLen =
-					    lFastLen ||
-					    ((nDiff == 2) &&
-					     (ring_parser_icg_getoperationatpos(pParser, nStart) == ICO_LOADADDRESS) &&
-					     (ring_parser_icg_getoperationatpos(pParser, nStart + 1) == ICO_PUSHV));
-					/* Note (nEnd-1) , -1 to remove instruction PushV (avoid error with for x in
-					 * string) */
-					switch (ring_parser_icg_getlastoperation(pParser)) {
-					case ICO_PUSHV:
-						nEnd--;
-						break;
-					case ICO_NEWLINE:
-						/* Check the instruction before ICO_NEWLINE - It could be ICO_PUSHV */
-						if (ring_parser_icg_getoperationbeforelastoperation(pParser) ==
-						    ICO_PUSHV) {
-							nEnd -= 2;
-						}
-						break;
+					/* Keep the variable pointer, avoid ICO_PUSHV */
+					if (ring_parser_icg_getoperationatpos(pParser, nEnd) == ICO_PUSHV) {
+						ring_parser_icg_setoperationatpos(pParser, nEnd, ICO_NOOP);
+					} else if ((ring_parser_icg_getoperationatpos(pParser, nEnd) == ICO_NEWLINE) &&
+						   (ring_parser_icg_getoperationatpos(pParser, nEnd - 1) ==
+						    ICO_PUSHV)) {
+						ring_parser_icg_setoperationatpos(pParser, nEnd - 1, ICO_NOOP);
 					}
 					/* Load List */
 					ring_parser_icg_newoperation(pParser, ICO_LOADADDRESS);
@@ -640,10 +622,6 @@ int ring_parser_stmt(Parser *pParser) {
 					/* Generate ICO_LEN */
 					ring_parser_icg_newline(pParser, nLine);
 					ring_parser_icg_newoperation(pParser, ICO_LEN);
-					/* Disable PUSHV if we have FastLen */
-					if (lFastLen) {
-						ring_parser_icg_setoperationatpos(pParser, nStart + 1, ICO_NOOP);
-					}
 					ring_parser_icg_newoperation(pParser, ICO_JUMPFOR);
 					pMark = ring_parser_icg_getactiveoperation(pParser);
 					ring_parser_icg_newoperation(pParser, ICO_LOADAFIRST);
