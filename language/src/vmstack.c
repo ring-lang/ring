@@ -434,15 +434,20 @@ void ring_vm_setreference(VM *pVM) {
 	/* Check if the source is (For-In) temp. list */
 	if ((RING_VM_IR_READI == RING_TRUE) && (nType == RING_OBJTYPE_VARIABLE)) {
 		pList = (List *)pPointer;
-		if (RING_VAR_ISLIST(pList) && ring_vm_istemplistinscope(pVM, pList)) {
-			pList = (List *)ring_itemarray_getpointer(pVM->aStack, pVM->nSP - 1);
-			ring_vm_gc_checkupdatereference(pVM, pList);
-			if (RING_VAR_GETTYPE(pList) == RING_VM_POINTER) {
-				RING_VAR_SETTYPE(pList, RING_VM_STRING);
-				RING_VAR_SETSTRING_GC(pVM->pRingState, pList, RING_CSTR_EMPTY);
+		if (RING_VAR_ISLIST(pList)) {
+			if (ring_vm_istemplistinscope(pVM, pList)) {
+				pList = (List *)ring_itemarray_getpointer(pVM->aStack, pVM->nSP - 1);
+				ring_vm_gc_checkupdatereference(pVM, pList);
+				if (RING_VAR_GETTYPE(pList) == RING_VM_POINTER) {
+					RING_VAR_SETTYPE(pList, RING_VM_STRING);
+					RING_VAR_SETSTRING_GC(pVM->pRingState, pList, RING_CSTR_EMPTY);
+				}
+				ring_vm_assignment(pVM);
+				return;
 			}
-			ring_vm_assignment(pVM);
-			return;
+			/* Using (For-In) over a variable */
+			pPointer = ring_list_getitem_gc(pVM->pRingState, (List *)pPointer, RING_VAR_VALUE);
+			nType = RING_OBJTYPE_LISTITEM;
 		}
 	}
 	RING_VM_STACK_POP;
