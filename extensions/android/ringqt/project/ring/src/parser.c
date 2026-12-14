@@ -139,7 +139,7 @@ int ring_parser_settoken(Parser *pParser, unsigned int nToken) {
 
 int ring_parser_isanykeyword(Parser *pParser) { return (pParser->nTokenType == SCANNER_TOKEN_KEYWORD); }
 
-int ring_parser_isoperator2(Parser *pParser, SCANNER_OPERATOR nType) {
+int ring_parser_isoperator(Parser *pParser, SCANNER_OPERATOR nType) {
 	return (pParser->nTokenType == SCANNER_TOKEN_OPERATOR) && (pParser->nTokenIndex == (unsigned int)nType);
 }
 
@@ -208,13 +208,13 @@ int ring_parser_ismultilinecondition(Parser *pParser) {
 		}
 		nMultiLineCondition =
 		    nMultiLineCondition || ring_parser_iskeyword(pParser, K_OR) ||
-		    ring_parser_isoperator2(pParser, OP_LOGOR) || ring_parser_iskeyword(pParser, K_AND) ||
-		    ring_parser_isoperator2(pParser, OP_LOGAND) || ring_parser_isoperator2(pParser, OP_EQUAL) ||
-		    ring_parser_isoperator2(pParser, OP_NOTEQUAL) || ring_parser_isoperator2(pParser, OP_LESS) ||
-		    ring_parser_isoperator2(pParser, OP_LESSEQUAL) || ring_parser_isoperator2(pParser, OP_GREATER) ||
-		    ring_parser_isoperator2(pParser, OP_GREATEREQUAL) || ring_parser_isoperator2(pParser, OP_BITOR) ||
-		    ring_parser_isoperator2(pParser, OP_BITAND) || ring_parser_isoperator2(pParser, OP_XOR) ||
-		    ring_parser_isoperator2(pParser, OP_SHL) || ring_parser_isoperator2(pParser, OP_SHR);
+		    ring_parser_isoperator(pParser, OP_LOGOR) || ring_parser_iskeyword(pParser, K_AND) ||
+		    ring_parser_isoperator(pParser, OP_LOGAND) || ring_parser_isoperator(pParser, OP_EQUAL) ||
+		    ring_parser_isoperator(pParser, OP_NOTEQUAL) || ring_parser_isoperator(pParser, OP_LESS) ||
+		    ring_parser_isoperator(pParser, OP_LESSEQUAL) || ring_parser_isoperator(pParser, OP_GREATER) ||
+		    ring_parser_isoperator(pParser, OP_GREATEREQUAL) || ring_parser_isoperator(pParser, OP_BITOR) ||
+		    ring_parser_isoperator(pParser, OP_BITAND) || ring_parser_isoperator(pParser, OP_XOR) ||
+		    ring_parser_isoperator(pParser, OP_SHL) || ring_parser_isoperator(pParser, OP_SHR);
 		pParser->nActiveToken = nActiveToken;
 		ring_parser_loadtoken(pParser);
 	}

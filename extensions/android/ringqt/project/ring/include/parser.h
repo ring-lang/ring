@@ -246,7 +246,7 @@ int ring_parser_settoken(Parser *pParser, unsigned int nToken);
 
 int ring_parser_isanykeyword(Parser *pParser);
 
-int ring_parser_isoperator2(Parser *pParser, SCANNER_OPERATOR nType);
+int ring_parser_isoperator(Parser *pParser, SCANNER_OPERATOR nType);
 
 void ring_parser_keywordtoidentifier(Parser *pParser, unsigned int lIdentifier);
 

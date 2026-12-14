@@ -232,7 +232,6 @@ Type: List *
 pList
 ring_parser_nexttoken
 ring_parser_iskeyword
-ring_parser_isoperator
 ring_parser_isliteral
 ring_parser_isnumber
 ring_parser_isidentifier

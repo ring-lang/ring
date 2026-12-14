@@ -7,7 +7,7 @@ Type: String *
 pString
 ring_parser_stmt
 Type: unsigned int
-x,nMark1,nMark2,nMark3,nStart,nEnd,lFastLen
+x,nMark1,nMark2,nMark3,nStart,nEnd
 Type: unsigned int
 nLoadPackage,lLoopOrExitCommand,nLoadAgain,nForInVarsCount
 Type: unsigned int

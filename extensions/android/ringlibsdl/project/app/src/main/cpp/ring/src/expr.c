@@ -25,7 +25,7 @@ int ring_parser_logicor(Parser *pParser) {
 	if (ring_parser_logicand(pParser)) {
 		x = 1;
 		RING_STATE_PRINTRULE(RING_RULE_EXPRISLOGICAND);
-		while (ring_parser_iskeyword(pParser, K_OR) || ring_parser_isoperator2(pParser, OP_LOGOR)) {
+		while (ring_parser_iskeyword(pParser, K_OR) || ring_parser_isoperator(pParser, OP_LOGOR)) {
 			/* Generate Code */
 			ring_parser_icg_newoperation(pParser, ICO_JUMPONE2);
 			pMark = ring_parser_icg_getactiveoperation(pParser);
@@ -53,7 +53,7 @@ int ring_parser_logicand(Parser *pParser) {
 	if (ring_parser_logicnot(pParser)) {
 		x = 1;
 		RING_STATE_PRINTRULE(RING_RULE_EXPRISLOGICNOT);
-		while (ring_parser_iskeyword(pParser, K_AND) || ring_parser_isoperator2(pParser, OP_LOGAND)) {
+		while (ring_parser_iskeyword(pParser, K_AND) || ring_parser_isoperator(pParser, OP_LOGAND)) {
 			/* Generate Code */
 			ring_parser_icg_newoperation(pParser, ICO_JUMPZERO2);
 			pMark = ring_parser_icg_getactiveoperation(pParser);
@@ -77,7 +77,7 @@ int ring_parser_logicand(Parser *pParser) {
 int ring_parser_logicnot(Parser *pParser) {
 	int x;
 	/* LogicNot --> Not EqualOrNot */
-	if (ring_parser_iskeyword(pParser, K_NOT) || ring_parser_isoperator2(pParser, OP_NOT)) {
+	if (ring_parser_iskeyword(pParser, K_NOT) || ring_parser_isoperator(pParser, OP_NOT)) {
 		ring_parser_nexttoken(pParser);
 		RING_PARSER_IGNORENEWLINE;
 		x = ring_parser_equalornot(pParser);
@@ -101,8 +101,8 @@ int ring_parser_equalornot(Parser *pParser) {
 	if (ring_parser_compare(pParser)) {
 		x = 1;
 		RING_STATE_PRINTRULE(RING_RULE_EQUALORNOTISCOMPARE);
-		while (ring_parser_isoperator2(pParser, OP_EQUAL) || ring_parser_isoperator2(pParser, OP_NOTEQUAL)) {
-			if (ring_parser_isoperator2(pParser, OP_NOTEQUAL)) {
+		while (ring_parser_isoperator(pParser, OP_EQUAL) || ring_parser_isoperator(pParser, OP_NOTEQUAL)) {
+			if (ring_parser_isoperator(pParser, OP_NOTEQUAL)) {
 				ring_parser_nexttoken(pParser);
 				RING_PARSER_IGNORENEWLINE;
 				x = ring_parser_compare(pParser);
@@ -135,13 +135,12 @@ int ring_parser_compare(Parser *pParser) {
 	if (ring_parser_bitorxor(pParser)) {
 		x = 1;
 		RING_STATE_PRINTRULE(RING_RULE_COMPAREISBITORXOR);
-		while (ring_parser_isoperator2(pParser, OP_LESS) || ring_parser_isoperator2(pParser, OP_LESSEQUAL) ||
-		       ring_parser_isoperator2(pParser, OP_GREATER) ||
-		       ring_parser_isoperator2(pParser, OP_GREATEREQUAL)) {
+		while (ring_parser_isoperator(pParser, OP_LESS) || ring_parser_isoperator(pParser, OP_LESSEQUAL) ||
+		       ring_parser_isoperator(pParser, OP_GREATER) ||
+		       ring_parser_isoperator(pParser, OP_GREATEREQUAL)) {
 			nEqual = 0;
-			if (ring_parser_isoperator2(pParser, OP_LESS) ||
-			    ring_parser_isoperator2(pParser, OP_LESSEQUAL)) {
-				if (ring_parser_isoperator2(pParser, OP_LESSEQUAL)) {
+			if (ring_parser_isoperator(pParser, OP_LESS) || ring_parser_isoperator(pParser, OP_LESSEQUAL)) {
+				if (ring_parser_isoperator(pParser, OP_LESSEQUAL)) {
 					nEqual = 1;
 				}
 				ring_parser_nexttoken(pParser);
@@ -161,7 +160,7 @@ int ring_parser_compare(Parser *pParser) {
 								 RING_RULE_LESSTHANOREQUAL);
 				}
 			} else {
-				if (ring_parser_isoperator2(pParser, OP_GREATEREQUAL)) {
+				if (ring_parser_isoperator(pParser, OP_GREATEREQUAL)) {
 					nEqual = 1;
 				}
 				ring_parser_nexttoken(pParser);
@@ -197,8 +196,8 @@ int ring_parser_bitorxor(Parser *pParser) {
 	if (ring_parser_bitand(pParser)) {
 		x = 1;
 		RING_STATE_PRINTRULE(RING_RULE_BITORXORISBITAND);
-		while (ring_parser_isoperator2(pParser, OP_BITOR) || ring_parser_isoperator2(pParser, OP_XOR)) {
-			if (ring_parser_isoperator2(pParser, OP_BITOR)) {
+		while (ring_parser_isoperator(pParser, OP_BITOR) || ring_parser_isoperator(pParser, OP_XOR)) {
+			if (ring_parser_isoperator(pParser, OP_BITOR)) {
 				ring_parser_nexttoken(pParser);
 				RING_PARSER_IGNORENEWLINE;
 				x = ring_parser_bitand(pParser);
@@ -231,7 +230,7 @@ int ring_parser_bitand(Parser *pParser) {
 	if (ring_parser_bitshift(pParser)) {
 		x = 1;
 		RING_STATE_PRINTRULE(RING_RULE_BITANDISBITSHIFT);
-		while (ring_parser_isoperator2(pParser, OP_BITAND)) {
+		while (ring_parser_isoperator(pParser, OP_BITAND)) {
 			ring_parser_nexttoken(pParser);
 			RING_PARSER_IGNORENEWLINE;
 			x = ring_parser_bitshift(pParser);
@@ -253,8 +252,8 @@ int ring_parser_bitshift(Parser *pParser) {
 	if (ring_parser_arithmetic(pParser)) {
 		x = 1;
 		RING_STATE_PRINTRULE(RING_RULE_BITSHIFTISARITHMETIC);
-		while (ring_parser_isoperator2(pParser, OP_SHL) || ring_parser_isoperator2(pParser, OP_SHR)) {
-			if (ring_parser_isoperator2(pParser, OP_SHL)) {
+		while (ring_parser_isoperator(pParser, OP_SHL) || ring_parser_isoperator(pParser, OP_SHR)) {
+			if (ring_parser_isoperator(pParser, OP_SHL)) {
 				ring_parser_nexttoken(pParser);
 				RING_PARSER_IGNORENEWLINE;
 				x = ring_parser_arithmetic(pParser);
@@ -287,8 +286,8 @@ int ring_parser_arithmetic(Parser *pParser) {
 	if (ring_parser_term(pParser)) {
 		RING_STATE_PRINTRULE(RING_RULE_ARITHMETICISTERM);
 		x = 1;
-		while (ring_parser_isoperator2(pParser, OP_PLUS) || ring_parser_isoperator2(pParser, OP_MINUS)) {
-			if (ring_parser_isoperator2(pParser, OP_PLUS)) {
+		while (ring_parser_isoperator(pParser, OP_PLUS) || ring_parser_isoperator(pParser, OP_MINUS)) {
+			if (ring_parser_isoperator(pParser, OP_PLUS)) {
 				ring_parser_nexttoken(pParser);
 				RING_PARSER_IGNORENEWLINE;
 				x = ring_parser_term(pParser);
@@ -321,9 +320,9 @@ int ring_parser_term(Parser *pParser) {
 	if (ring_parser_range(pParser)) {
 		x = 1;
 		RING_STATE_PRINTRULE(RING_RULE_TERMISRANGE);
-		while (ring_parser_isoperator2(pParser, OP_MUL) || ring_parser_isoperator2(pParser, OP_DIV) ||
-		       ring_parser_isoperator2(pParser, OP_MOD) || ring_parser_isoperator2(pParser, OP_POW)) {
-			if (ring_parser_isoperator2(pParser, OP_MUL)) {
+		while (ring_parser_isoperator(pParser, OP_MUL) || ring_parser_isoperator(pParser, OP_DIV) ||
+		       ring_parser_isoperator(pParser, OP_MOD) || ring_parser_isoperator(pParser, OP_POW)) {
+			if (ring_parser_isoperator(pParser, OP_MUL)) {
 				ring_parser_nexttoken(pParser);
 				RING_PARSER_IGNORENEWLINE;
 				RING_STATE_PRINTTWORULES(RING_RULE_TERMISRANGE, RING_RULE_MUL);
@@ -333,7 +332,7 @@ int ring_parser_term(Parser *pParser) {
 				}
 				/* Generate Code */
 				ring_parser_icg_math(pParser, ICO_MUL, ICO_MULN);
-			} else if (ring_parser_isoperator2(pParser, OP_MOD)) {
+			} else if (ring_parser_isoperator(pParser, OP_MOD)) {
 				ring_parser_nexttoken(pParser);
 				RING_PARSER_IGNORENEWLINE;
 				x = ring_parser_range(pParser);
@@ -343,7 +342,7 @@ int ring_parser_term(Parser *pParser) {
 				/* Generate Code */
 				ring_parser_icg_math(pParser, ICO_MOD, ICO_MODN);
 				RING_STATE_PRINTTWORULES(RING_RULE_TERMISRANGE, RING_RULE_MOD);
-			} else if (ring_parser_isoperator2(pParser, OP_POW)) {
+			} else if (ring_parser_isoperator(pParser, OP_POW)) {
 				ring_parser_nexttoken(pParser);
 				RING_PARSER_IGNORENEWLINE;
 				x = ring_parser_range(pParser);
@@ -380,7 +379,7 @@ int ring_parser_range(Parser *pParser) {
 			RING_STATE_PRINTRULE(RING_RULE_FACTORISIDENTIFIER);
 		}
 		RING_STATE_PRINTRULE(RING_RULE_RANGEISFACTOR);
-		if (ring_parser_isoperator2(pParser, OP_RANGE)) {
+		if (ring_parser_isoperator(pParser, OP_RANGE)) {
 			ring_parser_nexttoken(pParser);
 			RING_PARSER_IGNORENEWLINE;
 			x = ring_parser_factor(pParser, &nFlag);
@@ -431,7 +430,7 @@ int ring_parser_factor(Parser *pParser, int *nFlag) {
 		RING_PARSER_PASSNEWLINE;
 		/* Back if we don't have { */
 		if ((RING_PARSER_CURRENTTOKEN > nToken)) {
-			if (!ring_parser_isoperator2(pParser, OP_BRACEOPEN)) {
+			if (!ring_parser_isoperator(pParser, OP_BRACEOPEN)) {
 				ring_parser_settoken(pParser, nToken);
 			}
 		}
@@ -447,29 +446,29 @@ int ring_parser_factor(Parser *pParser, int *nFlag) {
 		nLastOperation = ring_parser_icg_getlastoperation(pParser);
 		/* Check Operator */
 		lequal = 1;
-		if (ring_parser_isoperator2(pParser, OP_EQUAL)) {
+		if (ring_parser_isoperator(pParser, OP_EQUAL)) {
 			nBeforeEqual = OP_EQUAL;
-		} else if (ring_parser_isoperator2(pParser, OP_PLUSEQUAL)) {
+		} else if (ring_parser_isoperator(pParser, OP_PLUSEQUAL)) {
 			nBeforeEqual = OP_PLUSEQUAL;
-		} else if (ring_parser_isoperator2(pParser, OP_MINUSEQUAL)) {
+		} else if (ring_parser_isoperator(pParser, OP_MINUSEQUAL)) {
 			nBeforeEqual = OP_MINUSEQUAL;
-		} else if (ring_parser_isoperator2(pParser, OP_MULEQUAL)) {
+		} else if (ring_parser_isoperator(pParser, OP_MULEQUAL)) {
 			nBeforeEqual = OP_MULEQUAL;
-		} else if (ring_parser_isoperator2(pParser, OP_DIVEQUAL)) {
+		} else if (ring_parser_isoperator(pParser, OP_DIVEQUAL)) {
 			nBeforeEqual = OP_DIVEQUAL;
-		} else if (ring_parser_isoperator2(pParser, OP_MODEQUAL)) {
+		} else if (ring_parser_isoperator(pParser, OP_MODEQUAL)) {
 			nBeforeEqual = OP_MODEQUAL;
-		} else if (ring_parser_isoperator2(pParser, OP_BITANDEQUAL)) {
+		} else if (ring_parser_isoperator(pParser, OP_BITANDEQUAL)) {
 			nBeforeEqual = OP_BITANDEQUAL;
-		} else if (ring_parser_isoperator2(pParser, OP_BITOREQUAL)) {
+		} else if (ring_parser_isoperator(pParser, OP_BITOREQUAL)) {
 			nBeforeEqual = OP_BITOREQUAL;
-		} else if (ring_parser_isoperator2(pParser, OP_BITXOREQUAL)) {
+		} else if (ring_parser_isoperator(pParser, OP_BITXOREQUAL)) {
 			nBeforeEqual = OP_BITXOREQUAL;
-		} else if (ring_parser_isoperator2(pParser, OP_SHLEQUAL)) {
+		} else if (ring_parser_isoperator(pParser, OP_SHLEQUAL)) {
 			nBeforeEqual = OP_SHLEQUAL;
-		} else if (ring_parser_isoperator2(pParser, OP_SHREQUAL)) {
+		} else if (ring_parser_isoperator(pParser, OP_SHREQUAL)) {
 			nBeforeEqual = OP_SHREQUAL;
-		} else if (ring_parser_isoperator2(pParser, OP_POWEQUAL)) {
+		} else if (ring_parser_isoperator(pParser, OP_POWEQUAL)) {
 			nBeforeEqual = OP_POWEQUAL;
 		} else {
 			lequal = RING_FALSE;
@@ -686,7 +685,7 @@ int ring_parser_factor(Parser *pParser, int *nFlag) {
 		return RING_PARSER_OK;
 	}
 	/* Factor --> Literal --> ':' Identifier */
-	if (ring_parser_isoperator2(pParser, OP_RANGE)) {
+	if (ring_parser_isoperator(pParser, OP_RANGE)) {
 		ring_parser_nexttoken(pParser);
 		if (ring_parser_isidentifier(pParser) || ring_parser_isanykeyword(pParser) ||
 		    ring_parser_isnumber(pParser)) {
@@ -703,7 +702,7 @@ int ring_parser_factor(Parser *pParser, int *nFlag) {
 			RING_STATE_PRINTTWORULES(RING_RULE_HASHLIST, RING_RULE_FACTORISLITERAL);
 			ring_parser_nexttoken(pParser);
 			/* Hash --> '=' Expression */
-			if (ring_parser_isoperator2(pParser, OP_EQUAL)) {
+			if (ring_parser_isoperator(pParser, OP_EQUAL)) {
 				ring_parser_nexttoken(pParser);
 				/* Generate Code */
 				ring_parser_icg_listitem(pParser);
@@ -722,8 +721,8 @@ int ring_parser_factor(Parser *pParser, int *nFlag) {
 		}
 	}
 	/* Factor --> Negative (-) Factor  ||  Positive (+) Factor */
-	if (ring_parser_isoperator2(pParser, OP_MINUS) || ring_parser_isoperator2(pParser, OP_PLUS)) {
-		lNegative = ring_parser_isoperator2(pParser, OP_MINUS);
+	if (ring_parser_isoperator(pParser, OP_MINUS) || ring_parser_isoperator(pParser, OP_PLUS)) {
+		lNegative = ring_parser_isoperator(pParser, OP_MINUS);
 		ring_parser_nexttoken(pParser);
 		x = ring_parser_factor(pParser, &nFlag2);
 		if (lNegative) {
@@ -734,7 +733,7 @@ int ring_parser_factor(Parser *pParser, int *nFlag) {
 		return x;
 	}
 	/* bitnot (~) Factor */
-	else if (ring_parser_isoperator2(pParser, OP_BITNOT)) {
+	else if (ring_parser_isoperator(pParser, OP_BITNOT)) {
 		ring_parser_nexttoken(pParser);
 		x = ring_parser_factor(pParser, &nFlag2);
 		/* Generate Code */
@@ -743,10 +742,10 @@ int ring_parser_factor(Parser *pParser, int *nFlag) {
 		return x;
 	}
 	/* Factor --> ( Expr ) */
-	if (ring_parser_isoperator2(pParser, OP_FOPEN)) {
+	if (ring_parser_isoperator(pParser, OP_FOPEN)) {
 		pParser->nParenthesesCounter++;
 		ring_parser_nexttoken(pParser);
-		if (ring_parser_isoperator2(pParser, OP_FCLOSE)) {
+		if (ring_parser_isoperator(pParser, OP_FCLOSE)) {
 			pParser->nParenthesesCounter--;
 			ring_parser_nexttoken(pParser);
 			RING_PARSER_IGNORENEWLINE;
@@ -757,14 +756,14 @@ int ring_parser_factor(Parser *pParser, int *nFlag) {
 		pParser->lAssignmentFlag = RING_FALSE;
 		if (ring_parser_expr(pParser)) {
 			pParser->lAssignmentFlag = x;
-			if (ring_parser_isoperator2(pParser, OP_FCLOSE)) {
+			if (ring_parser_isoperator(pParser, OP_FCLOSE)) {
 				pParser->nParenthesesCounter--;
 				ring_parser_nexttoken(pParser);
 				RING_PARSER_IGNORENEWLINE;
 				RING_STATE_PRINTRULE(RING_RULE_FACTORISGROUP);
 				/* '(' Expression ')' then Dot Operator to access an object */
-				if (ring_parser_isoperator2(pParser, OP_DOT) ||
-				    ring_parser_isoperator2(pParser, OP_BRACEOPEN)) {
+				if (ring_parser_isoperator(pParser, OP_DOT) ||
+				    ring_parser_isoperator(pParser, OP_BRACEOPEN)) {
 					/* Remove PUSHV */
 					if (ring_parser_icg_getlastoperation(pParser) == ICO_PUSHV) {
 						ring_parser_icg_deletelastoperation(pParser);
@@ -785,7 +784,7 @@ int ring_parser_factor(Parser *pParser, int *nFlag) {
 		return RING_PARSER_FAIL;
 	}
 	/* Factor --> List */
-	if (ring_parser_isoperator2(pParser, OP_LOPEN)) {
+	if (ring_parser_isoperator(pParser, OP_LOPEN)) {
 		x = ring_parser_list(pParser);
 		RING_STATE_PRINTRULE(RING_RULE_FACTORISLIST);
 		return x;
@@ -809,11 +808,11 @@ int ring_parser_factor(Parser *pParser, int *nFlag) {
 			ring_parser_icg_newoperandint(pParser, lNewFrom);
 			ring_parser_icg_newoperation(pParser, ICO_SETSCOPE);
 			RING_PARSER_IGNORENEWLINE;
-			if (ring_parser_isoperator2(pParser, OP_BRACEOPEN)) {
+			if (ring_parser_isoperator(pParser, OP_BRACEOPEN)) {
 				x = ring_parser_mixer(pParser);
 				pParser->lNewObject = ring_parser_newobjectvalue(pParser);
 				return x;
-			} else if (ring_parser_isoperator2(pParser, OP_FOPEN)) {
+			} else if (ring_parser_isoperator(pParser, OP_FOPEN)) {
 				/*
 				**  Calling the init method as obj.init(args) does
 				**  Generate Code
@@ -833,7 +832,7 @@ int ring_parser_factor(Parser *pParser, int *nFlag) {
 				}
 				/* Take in mind new class(args) { } */
 				RING_PARSER_IGNORENEWLINE;
-				if (ring_parser_isoperator2(pParser, OP_BRACEOPEN)) {
+				if (ring_parser_isoperator(pParser, OP_BRACEOPEN)) {
 					pParser->lInitBracesOnly = RING_TRUE;
 					x = ring_parser_mixer(pParser);
 					pParser->lInitBracesOnly = RING_FALSE;
@@ -841,8 +840,8 @@ int ring_parser_factor(Parser *pParser, int *nFlag) {
 						return x;
 					}
 				}
-				if (ring_parser_isoperator2(pParser, OP_DOT) ||
-				    ring_parser_isoperator2(pParser, OP_LOPEN)) {
+				if (ring_parser_isoperator(pParser, OP_DOT) ||
+				    ring_parser_isoperator(pParser, OP_LOPEN)) {
 					ring_parser_icg_setopcode(pParser, pMark, ICO_NOOP);
 					x = ring_parser_mixer(pParser);
 					if ((ring_parser_icg_getlastoperation(pParser) != ICO_CALL) &&
@@ -887,13 +886,13 @@ int ring_parser_factor(Parser *pParser, int *nFlag) {
 		ring_list_addint_gc(pParser->pRingState, pList, RING_FALSE);
 		ring_parser_icg_newoperation(pParser, ICO_NEWFUNC);
 		/* Get Function Parameters */
-		if (ring_parser_isidentifier(pParser) || ring_parser_isoperator2(pParser, OP_FOPEN)) {
+		if (ring_parser_isidentifier(pParser) || ring_parser_isoperator(pParser, OP_FOPEN)) {
 			if (!ring_parser_paralist(pParser))
 				return RING_PARSER_FAIL;
 		}
 		RING_PARSER_PASSNEWLINE;
 		/* Get Function Code */
-		if (ring_parser_isoperator2(pParser, OP_BRACEOPEN)) {
+		if (ring_parser_isoperator(pParser, OP_BRACEOPEN)) {
 			ring_parser_nexttoken(pParser);
 			x = pParser->lAssignmentFlag;
 			x2 = pParser->lNewObject;
@@ -906,7 +905,7 @@ int ring_parser_factor(Parser *pParser, int *nFlag) {
 			pParser->lNewObject = x2;
 			pParser->nBracesCounter = x3;
 			RING_PARSER_IGNORENEWLINE;
-			if (ring_parser_isoperator2(pParser, OP_BRACECLOSE)) {
+			if (ring_parser_isoperator(pParser, OP_BRACECLOSE)) {
 				ring_parser_nexttoken(pParser);
 				/* Generate Code */
 				ring_parser_icg_retnull(pParser);
@@ -927,7 +926,7 @@ int ring_parser_factor(Parser *pParser, int *nFlag) {
 	if (ring_parser_iskeyword(pParser, K_CALL)) {
 		ring_parser_nexttoken(pParser);
 		lCallAsMethod = RING_FALSE;
-		if (ring_parser_isoperator2(pParser, OP_BRACEOPEN)) {
+		if (ring_parser_isoperator(pParser, OP_BRACEOPEN)) {
 			lCallAsMethod = RING_TRUE;
 			ring_parser_nexttoken(pParser);
 		}
@@ -944,12 +943,12 @@ int ring_parser_factor(Parser *pParser, int *nFlag) {
 			if (lCallAsMethod) {
 				ring_parser_icg_newoperandint(pParser, RING_TRUE);
 			}
-			if (ring_parser_isoperator2(pParser, OP_FOPEN)) {
+			if (ring_parser_isoperator(pParser, OP_FOPEN)) {
 				if (!ring_parser_mixer(pParser)) {
 					ring_parser_error(pParser, RING_PARSER_ERROR_SYNTAXERROR);
 					return RING_PARSER_FAIL;
 				}
-				if (lCallAsMethod && ring_parser_isoperator2(pParser, OP_BRACECLOSE)) {
+				if (lCallAsMethod && ring_parser_isoperator(pParser, OP_BRACECLOSE)) {
 					ring_parser_nexttoken(pParser);
 				}
 				return RING_PARSER_OK;
@@ -980,13 +979,13 @@ int ring_parser_mixer(Parser *pParser) {
 		return RING_PARSER_FAIL;
 	}
 	/* [Index]  to access array element, Index = Expression */
-	if (ring_parser_isoperator2(pParser, OP_LOPEN)) {
+	if (ring_parser_isoperator(pParser, OP_LOPEN)) {
 		ring_parser_nexttoken(pParser);
 		RING_PARSER_IGNORENEWLINE;
 		if (ring_parser_expr(pParser)) {
 			/* Generate Code */
 			ring_parser_icg_newoperation(pParser, ICO_LOADINDEXADDRESS);
-			if (ring_parser_isoperator2(pParser, OP_LCLOSE)) {
+			if (ring_parser_isoperator(pParser, OP_LCLOSE)) {
 				ring_parser_nexttoken(pParser);
 				RING_PARSER_IGNORENEWLINE;
 				RING_STATE_PRINTRULE(RING_RULE_MIXERISLIST);
@@ -1003,7 +1002,7 @@ int ring_parser_mixer(Parser *pParser) {
 		}
 	}
 	/* |  [ ( [ Expr { , Expr } ] ) ]  ] */
-	if (ring_parser_isoperator2(pParser, OP_FOPEN)) {
+	if (ring_parser_isoperator(pParser, OP_FOPEN)) {
 		/* Check lAfterCall */
 		if (lAfterCall && (pParser->nActiveToken == nStartToken)) {
 			return RING_PARSER_OK;
@@ -1027,7 +1026,7 @@ int ring_parser_mixer(Parser *pParser) {
 		pParser->lInitCallOnly = RING_FALSE;
 		ring_parser_nexttoken(pParser);
 		RING_PARSER_IGNORENEWLINE;
-		if (ring_parser_isoperator2(pParser, OP_FCLOSE)) {
+		if (ring_parser_isoperator(pParser, OP_FCLOSE)) {
 			ring_parser_nexttoken(pParser);
 			/* Generate Code */
 			ring_parser_icg_gencall(pParser, nCallMethod);
@@ -1048,9 +1047,9 @@ int ring_parser_mixer(Parser *pParser) {
 				pParser->lAssignmentFlag = nFlag;
 				pParser->lNewObject = nNew;
 				RING_PARSER_IGNORENEWLINE;
-				if (ring_parser_isoperator2(pParser, OP_COMMA)) {
+				if (ring_parser_isoperator(pParser, OP_COMMA)) {
 					ring_parser_nexttoken(pParser);
-				} else if (ring_parser_isoperator2(pParser, OP_FCLOSE)) {
+				} else if (ring_parser_isoperator(pParser, OP_FCLOSE)) {
 					RING_STATE_PRINTRULE(RING_RULE_MIXERISGROUP);
 					ring_parser_nexttoken(pParser);
 					/* Generate Code */
@@ -1073,7 +1072,7 @@ int ring_parser_mixer(Parser *pParser) {
 		}
 	}
 	/* '{' {Statement} '}' */
-	if (ring_parser_isoperator2(pParser, OP_BRACEOPEN) && pParser->lControlStructureExpr == RING_FALSE) {
+	if (ring_parser_isoperator(pParser, OP_BRACEOPEN) && pParser->lControlStructureExpr == RING_FALSE) {
 		lBracesOnly = pParser->lInitBracesOnly;
 		pParser->lInitBracesOnly = RING_FALSE;
 		pParser->nBracesCounter++;
@@ -1088,7 +1087,7 @@ int ring_parser_mixer(Parser *pParser) {
 		pParser->lAssignmentFlag = RING_TRUE;
 		RING_PARSER_ACCEPTSTATEMENTS;
 		pParser->lAssignmentFlag = nStatus;
-		if (ring_parser_isoperator2(pParser, OP_BRACECLOSE)) {
+		if (ring_parser_isoperator(pParser, OP_BRACECLOSE)) {
 			pParser->nBracesCounter--;
 			/*
 			**  Generate Code
@@ -1115,10 +1114,10 @@ int ring_parser_ppmm(Parser *pParser) {
 	int nLastOperation, nMode, nValue;
 	nLastOperation = ring_parser_icg_getlastoperation(pParser);
 	/* ++ & -- */
-	if (ring_parser_isoperator2(pParser, OP_INC)) {
+	if (ring_parser_isoperator(pParser, OP_INC)) {
 		nMode = RING_PARSER_ICG_NORMALPP;
 		nValue = 1.0;
-	} else if (ring_parser_isoperator2(pParser, OP_DEC)) {
+	} else if (ring_parser_isoperator(pParser, OP_DEC)) {
 		nMode = RING_PARSER_ICG_NORMALMM;
 		nValue = -1.0;
 	} else {
@@ -1142,7 +1141,7 @@ int ring_parser_ppmm(Parser *pParser) {
 
 int ring_parser_objattributes(Parser *pParser) {
 	/* { . Identifier } */
-	while (ring_parser_isoperator2(pParser, OP_DOT)) {
+	while (ring_parser_isoperator(pParser, OP_DOT)) {
 		ring_parser_nexttoken(pParser);
 		RING_PARSER_IGNORENEWLINE;
 		/* we support literal to be able to call methods contains operators in the name */
