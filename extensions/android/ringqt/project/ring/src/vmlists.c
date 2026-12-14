@@ -506,7 +506,11 @@ unsigned int ring_vm_listgetvalueisread(VM *pVM) {
 	while ((nPC <= RING_VM_INSTRUCTIONSCOUNT) && (RING_VM_IR_OPCODEVALUE(nPC - 1) == ICO_NEWLINE)) {
 		nPC++;
 	}
-	return (nPC <= RING_VM_INSTRUCTIONSCOUNT) && (RING_VM_IR_OPCODEVALUE(nPC - 1) == ICO_PUSHV);
+	if ((nPC <= RING_VM_INSTRUCTIONSCOUNT) && (RING_VM_IR_OPCODEVALUE(nPC - 1) == ICO_PUSHV)) {
+		return RING_TRUE;
+	}
+	return (nPC < RING_VM_INSTRUCTIONSCOUNT) && (RING_VM_IR_OPCODEVALUE(nPC - 1) == ICO_NOOP) &&
+	       (RING_VM_IR_OPCODEVALUE(nPC) == ICO_SETREFERENCE);
 }
 
 void ring_vm_listgetvaluenotfound(VM *pVM, List *pVar, const char *cStr) {
