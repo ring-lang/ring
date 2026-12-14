@@ -317,15 +317,9 @@ void ring_parser_icg_newoperandpointer(Parser *pParser, void *pValue);
 
 List *ring_parser_icg_getactiveoperation(Parser *pParser);
 
-void ring_parser_icg_addoperand(Parser *pParser, List *pList, const char *cStr);
-
 void ring_parser_icg_addoperandint(Parser *pParser, List *pList, int nValue);
 
-void ring_parser_icg_addoperandpointer(Parser *pParser, List *pList, void *pValue);
-
 void ring_parser_icg_deletelastoperation(Parser *pParser);
-
-void ring_parser_icg_duplicate(Parser *pParser, unsigned int nStart, unsigned int nEnd);
 
 int ring_parser_icg_newlabel2(Parser *pParser);
 

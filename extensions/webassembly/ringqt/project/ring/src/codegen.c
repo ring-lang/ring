@@ -42,16 +42,8 @@ void ring_parser_icg_newoperandpointer(Parser *pParser, void *pValue) {
 
 List *ring_parser_icg_getactiveoperation(Parser *pParser) { return pParser->pActiveGenCodeList; }
 
-void ring_parser_icg_addoperand(Parser *pParser, List *pList, const char *cStr) {
-	ring_list_addstring_gc(NULL, pList, cStr);
-}
-
 void ring_parser_icg_addoperandint(Parser *pParser, List *pList, int nValue) {
 	ring_list_addint_gc(NULL, pList, nValue);
-}
-
-void ring_parser_icg_addoperandpointer(Parser *pParser, List *pList, void *pValue) {
-	ring_list_addpointer_gc(NULL, pList, pValue);
 }
 
 void ring_parser_icg_deletelastoperation(Parser *pParser) {
@@ -59,18 +51,6 @@ void ring_parser_icg_deletelastoperation(Parser *pParser) {
 		ring_list_deleteitem_gc(NULL, pParser->pGenCode, ring_list_getsize(pParser->pGenCode));
 		pParser->pActiveGenCodeList =
 		    ring_list_getlist(pParser->pGenCode, ring_list_getsize(pParser->pGenCode));
-	}
-}
-
-void ring_parser_icg_duplicate(Parser *pParser, unsigned int nStart, unsigned int nEnd) {
-	List *pList, *pList2;
-	unsigned int x;
-	if ((nStart <= nEnd) && (nEnd <= ring_list_getsize(pParser->pGenCode))) {
-		for (x = nStart; x <= nEnd; x++) {
-			pList = ring_list_newlist_gc(NULL, pParser->pGenCode);
-			pList2 = ring_list_getlist(pParser->pGenCode, x);
-			ring_list_copy_gc(NULL, pList, pList2);
-		}
 	}
 }
 

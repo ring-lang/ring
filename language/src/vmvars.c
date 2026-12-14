@@ -343,13 +343,6 @@ void ring_vm_addnewstringvar(VM *pVM, const char *cStr, const char *cStr2) {
 	RING_VAR_SETSTRING_GC(pVM->pRingState, pList, cStr2);
 }
 
-void ring_vm_addnewstringvar2(VM *pVM, const char *cStr, const char *cStr2, unsigned int nStrSize) {
-	List *pList;
-	pList = ring_vm_newvar2(pVM, cStr, pVM->pActiveMem);
-	RING_VAR_SETTYPE(pList, RING_VM_STRING);
-	RING_VAR_SETSTRING2_GC(pVM->pRingState, pList, cStr2, nStrSize);
-}
-
 void ring_vm_addnewpointervar(VM *pVM, const char *cStr, void *pPointer, unsigned int nType) {
 	List *pList;
 	pList = ring_vm_newvar2(pVM, cStr, pVM->pActiveMem);

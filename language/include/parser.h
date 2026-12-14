@@ -234,8 +234,6 @@ int ring_parser_nexttoken(Parser *pParser);
 
 int ring_parser_iskeyword(Parser *pParser, SCANNER_KEYWORD nKeyword);
 
-int ring_parser_isoperator(Parser *pParser, const char *cStr);
-
 int ring_parser_isliteral(Parser *pParser);
 
 int ring_parser_isnumber(Parser *pParser);

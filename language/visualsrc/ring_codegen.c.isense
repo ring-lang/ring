@@ -162,11 +162,6 @@ ring_parser_icg_addoperand
 ring_parser_icg_addoperandint
 ring_parser_icg_addoperandpointer
 ring_parser_icg_deletelastoperation
-ring_parser_icg_duplicate
-Type: List *
-pList,*pList2
-Type: unsigned int
-x
 ring_parser_icg_newlabel2
 ring_parser_icg_setopcode
 ring_parser_icg_deleteoperand

@@ -117,10 +117,6 @@ int ring_parser_iskeyword(Parser *pParser, SCANNER_KEYWORD nKeyword) {
 	return RING_FALSE;
 }
 
-int ring_parser_isoperator(Parser *pParser, const char *cStr) {
-	return (pParser->nTokenType == SCANNER_TOKEN_OPERATOR) && (strcmp(pParser->cTokenText, cStr) == 0);
-}
-
 int ring_parser_isliteral(Parser *pParser) { return (pParser->nTokenType == SCANNER_TOKEN_LITERAL); }
 
 int ring_parser_isnumber(Parser *pParser) { return (pParser->nTokenType == SCANNER_TOKEN_NUMBER); }

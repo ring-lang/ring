@@ -827,8 +827,6 @@ List *ring_vm_addnewlistvar(VM *pVM, const char *cStr);
 
 void ring_vm_newtempvar(VM *pVM, const char *cStr, List *pTempList);
 
-void ring_vm_addnewstringvar2(VM *pVM, const char *cStr, const char *cStr2, unsigned int nStrSize);
-
 void ring_vm_addnewcpointervar(VM *pVM, const char *cStr, void *pPointer, const char *cStr2);
 
 void ring_vm_setvarprivateflag(VM *pVM, List *pVar, unsigned int nFlag);
