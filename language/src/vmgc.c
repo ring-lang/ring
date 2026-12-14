@@ -624,6 +624,9 @@ RING_API int ring_list_checkrefinleftside_gc(void *pState, List *pList) {
 }
 
 RING_API int ring_list_checkrefvarinleftside_gc(void *pState, List *pVar) {
+	if (strcmp(RING_VAR_GETNAME(pVar), RING_TEMP_REF) == 0) {
+		return RING_TRUE;
+	}
 	if (RING_VAR_GETTYPE(pVar) == RING_VM_LIST) {
 		if (RING_VAR_ISLIST(pVar)) {
 			return ring_list_checkrefinleftside_gc(pState, RING_VAR_GETLIST(pVar));
