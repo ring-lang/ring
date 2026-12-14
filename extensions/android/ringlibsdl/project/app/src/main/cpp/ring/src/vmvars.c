@@ -31,7 +31,7 @@ void ring_vm_addglobalvariables(VM *pVM) {
 	/* List of optional functions */
 	pList = ring_vm_addnewlistvar(pVM, RING_CSTR_RINGOPTIONALFUNCTIONS);
 	pList = RING_VAR_GETLIST(pList);
-	ring_list_enableerroronassignment_gc(pVM->pRingState, pList);
+	ring_list_enableerroronassignment2_gc(pVM->pRingState, pList);
 	/* Cache variable lists */
 	pVM->pThis = ring_list_getlist(pVM->pDefinedGlobals, RING_GLOBALVARPOS_THIS);
 	pVM->pGetTempVar = ring_list_getlist(pVM->pDefinedGlobals, RING_GLOBALVARPOS_GETTEMPVAR);

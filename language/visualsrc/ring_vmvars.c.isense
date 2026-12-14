@@ -17,7 +17,7 @@ Type: List *
 pList,*pList2
 ring_vm_findvar2
 Type: unsigned int
-nPC,nType,lPrivateError,nAssignmentPos
+nPC,nType,nAssignmentPos
 Type: Item *
 pItem
 Type: List *
