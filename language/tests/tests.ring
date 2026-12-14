@@ -494,6 +494,7 @@ aTests = [
 	[ :name = "For-In Loop (Part 25)", :Command = "ring forinloop/forinmix.ring" ],
 	[ :name = "For-In Loop (Part 26)", :Command = "ring forinloop/forinitemswap.ring" ],
 	[ :name = "For-In Loop (Part 27)", :Command = "ring forinloop/forincallgc.ring" ],
+	[ :name = "For-In Loop (Part 28)", :Command = "ring forinloop/forinownerfreed.ring" ],
 	[ :name = "Standard Functions (Part 1)", :Command = "ring libs/substr1.ring" ],
 	[ :name = "Standard Functions (Part 2)", :Command = "ring libs/substr2.ring" ],
 	[ :name = "Standard Functions (Part 3)", :Command = "ring libs/substr3.ring" ],
