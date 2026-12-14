@@ -81,6 +81,7 @@ Parser *ring_parser_new(RingState *pRingState, List *pTokens) {
 	pParser->lCheckLoopAndExit = 1;
 	pParser->nLoopCounter = 0;
 	pParser->pForInVars = ring_list_new_gc(pRingState, RING_ZERO);
+	pParser->cLastError = NULL;
 	return pParser;
 }
 
@@ -228,6 +229,7 @@ void ring_parser_error(Parser *pParser, const char *cStr) {
 	nRingActiveFile = ring_list_getsize(pParser->pRingState->pRingFilesStack);
 	if (pParser->nErrorLine != pParser->nLineNumber) {
 		pParser->nErrorLine = pParser->nLineNumber;
+		pParser->cLastError = cStr;
 		printf("\n%s Line (%d) ", ring_list_getstring(pParser->pRingState->pRingFilesStack, nRingActiveFile),
 		       pParser->nLineNumber);
 		pParser->nErrorsCount++;
@@ -239,9 +241,14 @@ void ring_parser_error(Parser *pParser, const char *cStr) {
 		printf("\n");
 		return;
 	} else if (strcmp(cStr, RING_CSTR_EMPTY) != 0) {
+		if ((pParser->cLastError != NULL) && (pParser->cLastError == cStr)) {
+			/* Note: We don't need to use strcmp() since error messages are literals */
+			return;
+		}
 		pParser->nErrorsCount++;
 	}
 	if (strcmp(cStr, RING_CSTR_EMPTY) != 0) {
+		pParser->cLastError = cStr;
 		printf("\n%s Line (%d) ", ring_list_getstring(pParser->pRingState->pRingFilesStack, nRingActiveFile),
 		       pParser->nLineNumber);
 		printf("%s\n", cStr);

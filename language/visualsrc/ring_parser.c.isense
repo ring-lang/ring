@@ -18,6 +18,8 @@ Type: List *
 pForInVars
 Type: const char *
 cTokenText
+Type: const char *
+cLastError
 Type: unsigned int
 nClassMark
 Type: unsigned int
@@ -238,7 +240,7 @@ ring_parser_isidentifier
 ring_parser_isendline
 ring_parser_settoken
 ring_parser_isanykeyword
-ring_parser_isoperator2
+ring_parser_isoperator
 ring_parser_keywordtoidentifier
 Type: List *
 pList

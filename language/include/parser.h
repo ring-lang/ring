@@ -19,6 +19,8 @@ typedef struct Parser {
 	List *pForInVars;
 	/* Token Text */
 	const char *cTokenText;
+	/* Last Error Text */
+	const char *cLastError;
 	/* Mark to class label to be used by Private */
 	unsigned int nClassMark;
 	/* Counter to know if we are inside { } or not */
