@@ -408,7 +408,6 @@ RING_API void ring_list_assignreftoitem_gc(void *pState, List *pRef, Item *pItem
 
 RING_API List *ring_list_deleteref_gc(void *pState, List *pList) {
 	List *pVariable;
-	int nOPCode;
 	RingState *pRingState;
 	pRingState = (RingState *)pState;
 	/* Check Container Variables */
@@ -422,11 +421,8 @@ RING_API List *ring_list_deleteref_gc(void *pState, List *pList) {
 	/* Check lErrorOnAssignment used by lists during definition */
 	if (ring_list_iserroronassignment_gc(pState, pList)) {
 		/* We are trying to delete a sub list which is protected */
-		nOPCode = pRingState->pVM->nOPCode;
-		if ((nOPCode == ICO_ASSIGNMENT) || (nOPCode == ICO_LISTSTART) || (nOPCode == ICO_NEWOBJ)) {
-			pList->vGC.lDeletedByParent = 1;
-			return pList;
-		}
+		pList->vGC.lDeletedByParent = 1;
+		return pList;
 	}
 	/* Avoid deleting objects when the list is just a reference */
 	if (ring_list_isref_gc(pState, pList)) {

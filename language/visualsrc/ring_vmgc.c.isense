@@ -275,8 +275,6 @@ pList
 ring_list_deleteref_gc
 Type: List *
 pVariable
-Type: int
-nOPCode
 Type: RingState *
 pRingState
 ring_list_collectcycles_gc
