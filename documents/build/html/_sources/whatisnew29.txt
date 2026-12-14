@@ -302,5 +302,6 @@ More Improvements
 * Ring VM - RING_TEMP_REF is no longer used (Using RING_TEMP_VAR is enough)
 * Ring VM - ring_list_deleteref_gc() - Prevent deleting protected lists by deleting a parent list
 * Ring VM - ring_vm_addglobalvariables() - Using ring_list_enableerroronassignment2_gc()
+* Ring VM - ring_vm_setreference() - Extend support for for-in loops over variables
 * Ring Compiler/VM - ring_list_swap_gc() - Do not swap the reference count when swapping items
 * Ring Compiler/VM - ring_list_swaptwolists_gc() - Swaps the contents while preserving the identities
