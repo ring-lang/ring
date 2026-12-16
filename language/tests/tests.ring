@@ -759,6 +759,7 @@ aTests = [
 	[ :name = "General Tests (Part 248)", :Command = "ring general/swapfraction.ring" ],
 	[ :name = "General Tests (Part 249)", :Command = "ring general/substrfraction.ring" ],
 	[ :name = "General Tests (Part 250)", :Command = "ring general/callafterbrace.ring" ],
+	[ :name = "General Tests (Part 251)", :Command = "ring general/nanlistindex.ring" ],
 	[ :name = "Using lists during definition (Part 1)", :Command = "ring listsduringdef/usinglistduringdef.ring" ],
 	[ :name = "Using lists during definition (Part 2)", :Command = "ring listsduringdef/usinglistduringdef2.ring" ],
 	[ :name = "Using lists during definition (Part 3)", :Command = "ring listsduringdef/usinglistduringdef3.ring" ],
