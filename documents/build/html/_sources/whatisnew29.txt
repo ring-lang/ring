@@ -305,5 +305,6 @@ More Improvements
 * Ring VM - ring_vm_setreference() - Use: ring_vm_checknull()
 * Ring VM - ring_vm_gc_checkupdatereference() - Use: ring_vm_gc_setfreefunc()
 * Ring VM - ring_vm_gc_killreference() - Use: ring_vm_gc_setfreefunc()
+* Ring VM - List/String index - Revise conditions (Reject NaN)
 * Ring Compiler/VM - ring_list_swap_gc() - Do not swap the reference count when swapping items
 * Ring Compiler/VM - ring_list_swaptwolists_gc() - Swaps the contents while preserving the identities
