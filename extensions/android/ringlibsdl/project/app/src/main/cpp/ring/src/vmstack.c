@@ -433,6 +433,9 @@ void ring_vm_setreference(VM *pVM) {
 	nType = RING_VM_STACK_OBJTYPE;
 	/* Check if the source is (For-In) temp. list */
 	if ((RING_VM_IR_READI == RING_TRUE) && (nType == RING_OBJTYPE_VARIABLE)) {
+		if (ring_vm_checknull(pVM, RING_CHECKNULL_SHOWERROR)) {
+			return;
+		}
 		pList = (List *)pPointer;
 		if (RING_VAR_ISLIST(pList) && ring_vm_istemplistinscope(pVM, pList)) {
 			pList = (List *)ring_itemarray_getpointer(pVM->aStack, pVM->nSP - 1);
