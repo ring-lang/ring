@@ -176,7 +176,7 @@ void ring_vm_loadindexaddress(VM *pVM) {
 						return;
 					}
 					RING_VM_STACK_POP;
-					if (nNum1 < 1 || nNum1 > ring_list_getsize(pVar)) {
+					if (!((nNum1 >= 1) && (nNum1 <= ring_list_getsize(pVar)))) {
 						ring_vm_error(pVM, RING_VM_ERROR_INDEXOUTOFRANGE);
 						return;
 					}
@@ -207,7 +207,7 @@ void ring_vm_loadindexaddress(VM *pVM) {
 						return;
 					}
 					RING_VM_STACK_POP;
-					if (nNum1 < 1 || nNum1 > ring_list_getsize(pVar)) {
+					if (!((nNum1 >= 1) && (nNum1 <= ring_list_getsize(pVar)))) {
 						ring_vm_error(pVM, RING_VM_ERROR_INDEXOUTOFRANGE);
 						return;
 					}
@@ -230,7 +230,7 @@ void ring_vm_loadindexaddress(VM *pVM) {
 			}
 		} else if (RING_VM_STACK_ISSTRING) {
 			/* Check index value */
-			if (nNum1 < 1 || nNum1 > RING_VM_STACK_STRINGSIZE) {
+			if (!((nNum1 >= 1) && (nNum1 <= RING_VM_STACK_STRINGSIZE))) {
 				ring_vm_error(pVM, RING_VM_ERROR_INDEXOUTOFRANGE);
 				return;
 			}

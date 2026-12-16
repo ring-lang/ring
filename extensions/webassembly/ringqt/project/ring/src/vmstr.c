@@ -50,7 +50,7 @@ void ring_vm_stringassignment(VM *pVM) {
 void ring_vm_stringindex(VM *pVM, String *pString, double nNum1) {
 	char *cNewStr;
 	/* We will push a pointer of the sub char to the stack */
-	if (nNum1 < 1 || nNum1 > ring_string_size(pString)) {
+	if (!((nNum1 >= 1) && (nNum1 <= ring_string_size(pString)))) {
 		ring_vm_error(pVM, RING_VM_ERROR_INDEXOUTOFRANGE);
 		return;
 	}
