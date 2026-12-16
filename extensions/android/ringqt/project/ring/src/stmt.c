@@ -690,6 +690,11 @@ int ring_parser_stmt(Parser *pParser) {
 							    pParser, ring_list_getstring(pParser->pForInVars, nVar));
 							ring_parser_icg_newoperation(pParser, ICO_KILLREFERENCE);
 						}
+						/* The hidden variable that keeps the list */
+						ring_parser_icg_newoperation(pParser, ICO_LOADAFIRST);
+						ring_parser_icg_newoperand(pParser, cStr2);
+						ring_parser_icg_newoperation(pParser, ICO_KILLREFERENCE);
+						ring_parser_icg_newoperandint(pParser, RING_TRUE);
 						if (nForInVarsCount == 1) {
 							ring_list_deleteallitems_gc(pParser->pRingState,
 										    pParser->pForInVars);
