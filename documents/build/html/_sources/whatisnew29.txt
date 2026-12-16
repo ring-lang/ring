@@ -303,5 +303,7 @@ More Improvements
 * Ring VM - ring_vm_addglobalvariables() - Using ring_list_enableerroronassignment2_gc()
 * Ring VM - ring_vm_setreference() - Extend support for for-in loops over variables
 * Ring VM - ring_vm_setreference() - Use: ring_vm_checknull()
+* Ring VM - ring_vm_gc_checkupdatereference() - Use: ring_vm_gc_setfreefunc()
+* Ring VM - ring_vm_gc_killreference() - Use: ring_vm_gc_setfreefunc()
 * Ring Compiler/VM - ring_list_swap_gc() - Do not swap the reference count when swapping items
 * Ring Compiler/VM - ring_list_swaptwolists_gc() - Swaps the contents while preserving the identities
