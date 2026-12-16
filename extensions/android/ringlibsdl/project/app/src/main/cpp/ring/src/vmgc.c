@@ -109,6 +109,7 @@ RING_API void ring_vm_gc_checkupdatereference(VM *pVM, List *pList) {
 		if (RING_VAR_GETPVALUETYPE(pList) == RING_OBJTYPE_LISTITEM) {
 			pItem = (Item *)RING_VAR_GETPOINTER(pList);
 			ring_item_delete_gc(pVM->pRingState, pItem);
+			ring_vm_gc_setfreefunc(ring_list_getitem_gc(pVM->pRingState, pList, RING_VAR_VALUE), NULL);
 		}
 	}
 }
@@ -128,6 +129,8 @@ RING_API void ring_vm_gc_killreference(VM *pVM) {
 			if (RING_VAR_GETPVALUETYPE(pList) == RING_OBJTYPE_LISTITEM) {
 				pItem = (Item *)RING_VAR_GETPOINTER(pList);
 				ring_item_delete_gc(pVM->pRingState, pItem);
+				ring_vm_gc_setfreefunc(ring_list_getitem_gc(pVM->pRingState, pList, RING_VAR_VALUE),
+						       NULL);
 			}
 			RING_VAR_SETTYPE(pList, RING_VM_STRING);
 			RING_VAR_SETSTRING_GC(pVM->pRingState, pList, RING_CSTR_EMPTY);
@@ -195,6 +198,7 @@ RING_API void ring_vm_gc_killreference(VM *pVM) {
 			}
 			/* Delete Reference (Delete item using reference counting) */
 			ring_item_delete_gc(pVM->pRingState, pItem);
+			ring_vm_gc_setfreefunc(ring_list_getitem_gc(pVM->pRingState, pList, RING_VAR_VALUE), NULL);
 			break;
 		case RING_OBJTYPE_SUBSTRING:
 			newstr = (char *)RING_VAR_GETPOINTER(pList);
