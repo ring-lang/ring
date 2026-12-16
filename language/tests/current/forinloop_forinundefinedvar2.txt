@@ -1,0 +1,10 @@
+Start
+[1] Error: Error (R24) : Using uninitialized variable: undefinedstring
+[2] Error: Error (R24) : Using uninitialized variable: undefinedlist
+[3] Empty String: ok
+[4] Empty List: ok
+[5] char: a
+[5] char: b
+[6] item: 10
+[6] item: 20
+Done

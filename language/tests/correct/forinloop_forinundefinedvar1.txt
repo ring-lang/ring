@@ -1,0 +1,4 @@
+Start
+Error: Error (R24) : Using uninitialized variable: s
+Error: Error (R24) : Using uninitialized variable: c
+Done
