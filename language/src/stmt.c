@@ -1179,6 +1179,7 @@ int ring_parser_stmt(Parser *pParser) {
 				return RING_PARSER_OK;
 			} else {
 				ring_parser_error(pParser, RING_PARSER_ERROR_SWITCHOFF);
+				ring_list_delete_gc(pParser->pRingState, pList2);
 			}
 		} else {
 			ring_parser_error(pParser, RING_PARSER_ERROR_SWITCHEXPR);
