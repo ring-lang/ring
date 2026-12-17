@@ -143,7 +143,9 @@ class NaturalBaseMethods
 		return nActiveCommand
 
 	func EndCommand 
-		del(aCommandsStack,nActiveCommand)
+		if (nActiveCommand >= 1) and (nActiveCommand <= len(aCommandsStack)) {
+			del(aCommandsStack,nActiveCommand)
+		}
 		nActiveCommand = len(aCommandsStack)
 
 	func CommandID
