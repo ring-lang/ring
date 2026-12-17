@@ -288,6 +288,7 @@ More Improvements
 * Ring Compiler - Expressions - Better Code (When the RHS call methods after init())
 * Ring Compiler - For-In loop - Better implementation (Cache expression before the loop)
 * Ring Compiler - LoadSyntax command - Check empty file name
+* Ring Compiler - ring_scanner_isnumber() - Check Hex value - Remove unnecessary increment 
 * Ring Compiler - ring_parser_factor() - Assignment inside Braces - Check RHS output
 * Ring Compiler - ring_parser_paralist() - Support Multi-line Parameters
 * Ring Compiler - ring_parser_paralist() - Check parentheses count
