@@ -350,7 +350,7 @@ unsigned int ring_scanner_isnumber(String *pStr) {
 				/* Support 0x */
 				if ((cStr[x2] == 'x') || (cStr[x2] == 'X')) {
 					lHex = RING_TRUE;
-					x = x2 + 1;
+					x = x2;
 					continue;
 				}
 			}
