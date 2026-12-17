@@ -363,12 +363,14 @@ void ring_vm_info_ringvminfo(void *pPointer) {
 }
 
 void ring_vm_info_ringvmgenarray(void *pPointer) {
+	VM *pVM;
+	pVM = (VM *)pPointer;
 	if (RING_API_PARACOUNT != 1) {
 		RING_API_ERROR(RING_API_BADPARACOUNT);
 		return;
 	}
 	if (RING_API_ISLIST(1)) {
-		ring_list_genarray(RING_API_GETLIST(1));
+		ring_list_genarray_gc(pVM->pRingState, RING_API_GETLIST(1));
 	} else {
 		RING_API_ERROR(RING_API_BADPARATYPE);
 	}

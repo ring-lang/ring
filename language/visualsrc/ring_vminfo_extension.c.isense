@@ -95,6 +95,8 @@ pVM
 Type: List *
 pList
 ring_vm_info_ringvmgenarray
+Type: VM *
+pVM
 ring_vm_info_ringvmcodelist
 Type: VM *
 pVM
