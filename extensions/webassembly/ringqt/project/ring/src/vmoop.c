@@ -787,6 +787,9 @@ unsigned int ring_vm_oop_callmethodinsideclass(VM *pVM) {
 	if (RING_VM_FUNCCALLSCOUNT > 0) {
 		for (x = RING_VM_FUNCCALLSCOUNT; x >= 1; x--) {
 			pFuncCall = RING_VM_GETFUNCCALL(x);
+			if (pFuncCall->nType == RING_FUNCTYPE_C) {
+				continue;
+			}
 			/* Be sure that the function is already called using ICO_CALL */
 			if (pFuncCall->nCallerPC != 0) {
 				if (pFuncCall->lMethod == 0) {

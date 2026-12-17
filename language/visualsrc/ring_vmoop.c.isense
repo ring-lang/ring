@@ -231,10 +231,6 @@ pByteCodeIR
 ring_vm_oop_preparecallmethodfrombrace
 Type: unsigned int
 nSrcIndex
-Type: FuncCall *
-pFuncCall
-Type: const char *
-cStr
 Type: List *
 pList
 ring_vm_oop_isattribute
@@ -262,7 +258,6 @@ Type: List *
 pList, *pThis, *pClass, *pVar
 Type: Item *
 pItem
-ring_vm_oop_callclassinit
 ring_vm_oop_checkbracemethod
 Type: VMState *
 pVMState
