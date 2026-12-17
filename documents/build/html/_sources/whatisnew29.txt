@@ -311,5 +311,6 @@ More Improvements
 * Ring VM - ring_list_assignreftoitem_gc() - Better Code
 * Ring VM - ring_vm_listassignment() - Copy the source first
 * Ring VM - List/String index - Revise conditions (Reject NaN)
+* Ring VM - ring_vm_addlisttolist() and ring_vm_info_ringvmgenarray() - Use GC functions
 * Ring Compiler/VM - ring_list_swap_gc() - Do not swap the reference count when swapping items
 * Ring Compiler/VM - ring_list_swaptwolists_gc() - Swaps the contents while preserving the identities
