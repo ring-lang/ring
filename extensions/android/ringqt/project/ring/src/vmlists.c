@@ -409,13 +409,15 @@ void ring_vm_listassignment(VM *pVM, unsigned int nBeforeEqual) {
 			if (ring_list_isref_gc(pVM->pRingState, pVar)) {
 				ring_list_assignreftoitem_gc(pVM->pRingState, pVar, pItem);
 			} else {
-				ring_list_deleteallitems_gc(pVM->pRingState, pList);
 				if (ring_list_iscopybyref_gc(pVM->pRingState, pVar)) {
+					ring_list_deleteallitems_gc(pVM->pRingState, pList);
 					ring_list_disablecopybyref_gc(pVM->pRingState, pVar);
 					ring_list_swaptwolists_gc(pVM->pRingState, pList, pVar);
 				} else {
+					/* We copy source first (could be inside the list that we are going to empty) */
 					pTempList = ring_list_new_gc(pVM->pRingState, RING_ZERO);
 					ring_vm_listcopy(pVM, pTempList, pVar);
+					ring_list_deleteallitems_gc(pVM->pRingState, pList);
 					ring_list_swaptwolists(pList, pTempList);
 					ring_list_delete_gc(pVM->pRingState, pTempList);
 				}
