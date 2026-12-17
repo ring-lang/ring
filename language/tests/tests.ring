@@ -1004,5 +1004,6 @@ aTests = [
 	[ :name = "Memory Usage (Part 33)", :Command = "ring memory/leak32.ring" ],
 	[ :name = "Memory Usage (Part 34)", :Command = "ring memory/leak33.ring" ],
 	[ :name = "Memory Usage (Part 35)", :Command = "ring memory/leak34.ring" ],
-	[ :name = "Memory Usage (Part 36)", :Command = "ring memory/leak35.ring" ]
+	[ :name = "Memory Usage (Part 36)", :Command = "ring memory/leak35.ring" ],
+	[ :name = "Memory Usage (Part 37)", :Command = "ring memory/leak36.ring" ]
 ]
