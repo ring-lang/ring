@@ -524,6 +524,9 @@ void ring_vm_newfunc(VM *pVM) {
 				if (lFreeParameter) {
 					ring_state_free(pVM->pRingState, pParameter);
 				}
+				if (aRefList != NULL) {
+					ring_list_delete_gc(pVM->pRingState, aRefList);
+				}
 				ring_vm_error(pVM, RING_VM_ERROR_LESSPARAMETERSCOUNT);
 				return;
 			}
