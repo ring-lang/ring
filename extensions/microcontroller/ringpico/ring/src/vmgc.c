@@ -404,9 +404,10 @@ RING_API void ring_list_assignreftoitem_gc(void *pState, List *pRef, Item *pItem
 	ring_list_disablelnewref_gc(pState, pRef);
 	pList = ring_item_getlist(pItem);
 	if (!(pList == pRef)) {
-		ring_list_delete_gc(pState, pList);
-		pItem->data.pList = pRef;
+		/* The item points to the new list (increment reference count) before the old list is deleted */
 		ring_list_updaterefcount_gc(pState, pRef, RING_LISTREF_INC);
+		pItem->data.pList = pRef;
+		ring_list_delete_gc(pState, pList);
 	}
 }
 
