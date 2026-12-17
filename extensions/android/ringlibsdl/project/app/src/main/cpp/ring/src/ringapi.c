@@ -638,8 +638,7 @@ RING_API List *ring_vm_api_newlistusingblocks(void *pPointer, unsigned int nSize
 		pList2 = ring_list_new_gc(pVM->pRingState, nSize);
 		ring_list_swaptwolists(pList, pList2);
 		ring_list_delete_gc(pVM->pRingState, pList2);
-	}
-	if ((nSize > 0) && (nSize2 > 0)) {
+	} else if ((nSize > 0) && (nSize2 > 0)) {
 		for (x = 1; x <= nSize; x++) {
 			pList2 = ring_list_newlist(pList);
 			pList3 = ring_list_new_gc(pVM->pRingState, nSize2);
