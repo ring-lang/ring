@@ -1,0 +1,7 @@
+Start
+31
+255
+16
+31
+Error (R24) : Using uninitialized variable: 0xg1
+Done
