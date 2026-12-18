@@ -257,10 +257,13 @@ VM *ring_vm_delete(VM *pVM) {
 	pVM->pCLibraries = ring_list_delete_gc(pVM->pRingState, pVM->pCLibraries);
 	pVM->pDeleteLater = ring_list_delete_gc(pVM->pRingState, pVM->pDeleteLater);
 	pVM->pDefinedGlobals = ring_list_delete_gc(pVM->pRingState, pVM->pDefinedGlobals);
+	/*
+	**  Delete Arguments Cache (Before deleting the tracked variables)
+	**  The cached lists may still be tracked
+	*/
+	ring_vm_deleteargcache(pVM);
 	pVM->pTrackedVariables = ring_list_delete_gc(pVM->pRingState, pVM->pTrackedVariables);
 	pVM->pLiterals = ring_list_delete_gc(pVM->pRingState, pVM->pLiterals);
-	/* Delete Arguments Cache */
-	ring_vm_deleteargcache(pVM);
 	/* Delete C Functions */
 	ring_vm_deletecfunctions(pVM);
 	pVM->pRingState->pVM = NULL;
