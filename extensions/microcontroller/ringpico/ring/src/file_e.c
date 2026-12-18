@@ -690,7 +690,7 @@ int ring_fexists_general(const char *cFileName) {
 
 int ring_direxists(const char *cDirPath) {
 	struct stat sb;
-	if (stat(cDirPath, &sb) == 0) {
+	if (stat(cDirPath, &sb) == RING_ZERO) {
 		if (S_ISDIR(sb.st_mode)) {
 			/* Path exists and it is a directory */
 			return RING_TRUE;
@@ -701,7 +701,7 @@ int ring_direxists(const char *cDirPath) {
 
 int ring_getpathtype(const char *cDirPath) {
 	struct stat sb;
-	if (stat(cDirPath, &sb) == 0) {
+	if (stat(cDirPath, &sb) == RING_ZERO) {
 		if (S_ISREG(sb.st_mode)) {
 			/* Path exists and it is a regular file */
 			return RING_PATHTYPE_FILE;
@@ -718,7 +718,7 @@ int ring_getpathtype(const char *cDirPath) {
 
 RING_LONGLONG ring_getfilesize(const char *cFilePath) {
 	struct stat sb;
-	if (stat(cFilePath, &sb) == 0) {
+	if (stat(cFilePath, &sb) == RING_ZERO) {
 		if (S_ISREG(sb.st_mode)) {
 			/* Path exists and it is a regular file */
 			return (RING_LONGLONG)sb.st_size;
@@ -844,8 +844,7 @@ void ring_vm_file_dir(void *pPointer) {
 						} else {
 							break;
 						}
-						stat(cPath, &st);
-						if (S_ISDIR(st.st_mode)) {
+						if ((stat(cPath, &st) == RING_ZERO) && (S_ISDIR(st.st_mode))) {
 							ring_list_adddouble_gc(((VM *)pPointer)->pRingState, pList2,
 									       RING_TRUEF);
 						} else {
