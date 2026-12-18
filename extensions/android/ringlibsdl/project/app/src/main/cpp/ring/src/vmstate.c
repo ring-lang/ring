@@ -129,8 +129,9 @@ void ring_vm_restorestate(VM *pVM, List *pList, unsigned int nPos, unsigned int 
 		*/
 		for (x = pVMState->aNumbers[9] + 1; x <= ring_list_getsize(pVM->pScopeNewObj); x++) {
 			pVMStateForObj = (VMState *)ring_list_getpointer(pVM->pScopeNewObj, x);
-			ring_vm_gc_removelistprotection(pVM, pVM->pNestedLists, pVMStateForObj->aNumbers[28] + 1);
-			ring_vm_backstate(pVM, pVM->pNestedLists, pVMStateForObj->aNumbers[28]);
+			/* Delete pNestedLists */
+			ring_vm_gc_removelistprotection(pVM, pVM->pNestedLists, pVMStateForObj->aNumbers[1] + 1);
+			ring_vm_backstate(pVM, pVM->pNestedLists, pVMStateForObj->aNumbers[1]);
 			/* Delete pPCBlockFlag */
 			pListPointer = (List *)pVMStateForObj->aPointers[7];
 			if ((pListPointer != pVM->pPCBlockFlag) &&
