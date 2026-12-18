@@ -2556,6 +2556,10 @@ void ring_vm_generallib_adddays(void *pPointer) {
 		}
 		nDay = nDaysInMonth - abs(nDay);
 	}
+	if ((nYear < 1) || (nYear > 9999)) {
+		RING_API_ERROR(RING_API_BADPARARANGE);
+		return;
+	}
 	sprintf(cBuffer, "%2d/%2d/%4d", nDay, nMonth, nYear);
 	for (x = 0; x <= 9; x++) {
 		if (cBuffer[x] == ' ') {
