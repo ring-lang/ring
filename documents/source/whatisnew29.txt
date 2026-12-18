@@ -317,5 +317,6 @@ More Improvements
 * Ring VM - ring_vm_addlisttolist() and ring_vm_info_ringvmgenarray() - Use GC functions
 * Ring VM - ring_vm_oop_callmethodinsideclass() - Check the function type
 * Ring VM - ring_vm_newfunc() - Free aRefList before printing the runtime error message
+* Ring VM - ring_vm_oop_updateselfpointer() - Use the container variable if it does exist
 * Ring Compiler/VM - ring_list_swap_gc() - Do not swap the reference count when swapping items
 * Ring Compiler/VM - ring_list_swaptwolists_gc() - Swaps the contents while preserving the identities
