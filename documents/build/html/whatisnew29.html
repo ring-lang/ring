@@ -431,10 +431,9 @@
 <li><p>Ring Compiler - Assignment - Check number of factors parsed in the active expression</p></li>
 <li><p>Ring VM - Memory Management - ring_vm_freetemplists() function - Better Code</p></li>
 <li><p>Ring VM - Better implementation for the ICO_ASSIGNMENTPOINTER instruction</p></li>
-<li><p>Ring VM - ring_list_checkrefvarinleftside_gc() function - Better Implementation</p></li>
+<li><p>Ring VM - List/String index - Revise conditions (Reject NaN)</p></li>
 <li><p>Ring VM - ring_vm_savestateforbraces() - Disable lCopyByRef flag</p></li>
 <li><p>Ring VM - ring_vm_istemplistinscope() - Handle Different Types of Temporary Lists</p></li>
-<li><p>Ring VM - ring_list_deleteref_gc() - Prevent deleting protected lists by deleting a parent list</p></li>
 <li><p>Ring VM - ring_vm_addglobalvariables() - Using ring_list_enableerroronassignment2_gc()</p></li>
 <li><p>Ring VM - ring_vm_setreference() - Extend support for for-in loops over variables</p></li>
 <li><p>Ring VM - ring_vm_setreference() - Use: ring_vm_checknull()</p></li>
@@ -443,14 +442,16 @@
 <li><p>Ring VM - ring_vm_delete() - Use: ring_vm_gc_removelistprotection()</p></li>
 <li><p>Ring VM - ring_vm_delete() - Delete argument cache before deleting the tracked variables</p></li>
 <li><p>Ring VM - ring_vm_api_newlistusingblocks() - Better code</p></li>
-<li><p>Ring VM - ring_list_assignreftoitem_gc() - Better Code</p></li>
 <li><p>Ring VM - ring_vm_restorestate() - Better Code</p></li>
 <li><p>Ring VM - ring_vm_listassignment() - Copy the source first</p></li>
-<li><p>Ring VM - List/String index - Revise conditions (Reject NaN)</p></li>
 <li><p>Ring VM - ring_vm_addlisttolist() and ring_vm_info_ringvmgenarray() - Use GC functions</p></li>
 <li><p>Ring VM - ring_vm_oop_callmethodinsideclass() - Check the function type</p></li>
 <li><p>Ring VM - ring_vm_newfunc() - Free aRefList before printing the runtime error message</p></li>
 <li><p>Ring VM - ring_vm_oop_updateselfpointer() - Use the container variable if it does exist</p></li>
+<li><p>Ring Compiler/VM - ring_list_assignreftoitem_gc() - Better Code</p></li>
+<li><p>Ring Compiler/VM - ring_list_print2_gc() - Use: ring_general_numtostring()</p></li>
+<li><p>Ring Compiler/VM - ring_list_checkrefvarinleftside_gc() function - Better Implementation</p></li>
+<li><p>Ring Compiler/VM - ring_list_deleteref_gc() - Protect the protected lists when deleting a parent</p></li>
 <li><p>Ring Compiler/VM - ring_list_swap_gc() - Do not swap the reference count when swapping items</p></li>
 <li><p>Ring Compiler/VM - ring_list_swaptwolists_gc() - Swaps the contents while preserving the identities</p></li>
 </ul>

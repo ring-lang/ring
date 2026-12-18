@@ -299,10 +299,9 @@ More Improvements
 * Ring Compiler - Assignment - Check number of factors parsed in the active expression
 * Ring VM - Memory Management - ring_vm_freetemplists() function - Better Code
 * Ring VM - Better implementation for the ICO_ASSIGNMENTPOINTER instruction
-* Ring VM - ring_list_checkrefvarinleftside_gc() function - Better Implementation
+* Ring VM - List/String index - Revise conditions (Reject NaN)
 * Ring VM - ring_vm_savestateforbraces() - Disable lCopyByRef flag
 * Ring VM - ring_vm_istemplistinscope() - Handle Different Types of Temporary Lists
-* Ring VM - ring_list_deleteref_gc() - Prevent deleting protected lists by deleting a parent list
 * Ring VM - ring_vm_addglobalvariables() - Using ring_list_enableerroronassignment2_gc()
 * Ring VM - ring_vm_setreference() - Extend support for for-in loops over variables
 * Ring VM - ring_vm_setreference() - Use: ring_vm_checknull()
@@ -311,13 +310,15 @@ More Improvements
 * Ring VM - ring_vm_delete() - Use: ring_vm_gc_removelistprotection()
 * Ring VM - ring_vm_delete() - Delete argument cache before deleting the tracked variables
 * Ring VM - ring_vm_api_newlistusingblocks() - Better code
-* Ring VM - ring_list_assignreftoitem_gc() - Better Code
 * Ring VM - ring_vm_restorestate() - Better Code
 * Ring VM - ring_vm_listassignment() - Copy the source first
-* Ring VM - List/String index - Revise conditions (Reject NaN)
 * Ring VM - ring_vm_addlisttolist() and ring_vm_info_ringvmgenarray() - Use GC functions
 * Ring VM - ring_vm_oop_callmethodinsideclass() - Check the function type
 * Ring VM - ring_vm_newfunc() - Free aRefList before printing the runtime error message
 * Ring VM - ring_vm_oop_updateselfpointer() - Use the container variable if it does exist
+* Ring Compiler/VM - ring_list_assignreftoitem_gc() - Better Code
+* Ring Compiler/VM - ring_list_print2_gc() - Use: ring_general_numtostring()
+* Ring Compiler/VM - ring_list_checkrefvarinleftside_gc() function - Better Implementation
+* Ring Compiler/VM - ring_list_deleteref_gc() - Protect the protected lists when deleting a parent 
 * Ring Compiler/VM - ring_list_swap_gc() - Do not swap the reference count when swapping items
 * Ring Compiler/VM - ring_list_swaptwolists_gc() - Swaps the contents while preserving the identities
