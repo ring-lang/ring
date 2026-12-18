@@ -1256,6 +1256,11 @@ unsigned int ring_vm_oop_cachedismethod(VM *pVM, VMState *pVMState, const char *
 
 void ring_vm_oop_updateselfpointer(VM *pVM, List *pObj, unsigned int nType, void *pContainer) {
 	List *pList;
+	/* Check Container */
+	if (pObj->vGC.lDeleteContainerVariable && (pObj->vGC.pContainer != NULL)) {
+		nType = RING_OBJTYPE_VARIABLE;
+		pContainer = pObj->vGC.pContainer;
+	}
 	/* Get Object State */
 	pList = RING_OBJECT_GETOBJECTDATA(pObj);
 	/* Get Self Attribute */
