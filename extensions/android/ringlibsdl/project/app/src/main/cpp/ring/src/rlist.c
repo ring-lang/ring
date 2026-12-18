@@ -1532,7 +1532,7 @@ RING_API void ring_list_print2_gc(void *pState, List *pList, unsigned int nDecim
 			if (ring_list_isdouble(pList, x)) {
 				y = ring_list_getdouble(pList, x);
 				ring_general_numtostring(y, cString, nDecimals);
-				printf("%s", cString);
+				printf("%s\n", cString);
 			} else if (ring_list_isint(pList, x)) {
 				printf("%d\n", ring_list_getint(pList, x));
 			}

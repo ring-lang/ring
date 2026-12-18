@@ -419,8 +419,6 @@ cStr
 Type: List *
 pList2
 Type: char
-cOptions[RING_SMALLBUF]
-Type: char
 cString[RING_MEDIUMBUF]
 ring_list_printobj_gc
 Type: List *
