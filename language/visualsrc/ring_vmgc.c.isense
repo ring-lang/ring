@@ -210,6 +210,8 @@ PoolManager *
 ring_gc_h
 RING_LISTREF_INC
 RING_LISTREF_DEC
+RING_REF_WILLDELETECONTAINER(pVar)
+RING_REF_GETCONTAINER(pRef)
 ring_vm_gc_setfreefunc
 ring_vm_gc_removetrack
 Type: int

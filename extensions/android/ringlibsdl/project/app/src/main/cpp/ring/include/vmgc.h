@@ -5,6 +5,9 @@
 /* Constants */
 #define RING_LISTREF_INC 1
 #define RING_LISTREF_DEC -1
+/* Macro */
+#define RING_REF_WILLDELETECONTAINER(pRef) pRef->vGC.lDeleteContainerVariable
+#define RING_REF_GETCONTAINER(pRef) pRef->vGC.pContainer
 /*
 **  Functions
 **  Item GC Functions
