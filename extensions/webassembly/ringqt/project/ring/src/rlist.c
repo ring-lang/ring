@@ -1518,7 +1518,6 @@ RING_API void ring_list_print2_gc(void *pState, List *pList, unsigned int nDecim
 	double y;
 	const char *cStr;
 	List *pList2;
-	char cOptions[RING_SMALLBUF];
 	char cString[RING_MEDIUMBUF];
 	/* Print Items */
 	for (x = 1; x <= ring_list_getsize(pList); x++) {
@@ -1532,17 +1531,8 @@ RING_API void ring_list_print2_gc(void *pState, List *pList, unsigned int nDecim
 		} else if (ring_list_isnumber(pList, x)) {
 			if (ring_list_isdouble(pList, x)) {
 				y = ring_list_getdouble(pList, x);
-				if (y == (int)y) {
-					printf("%.0f\n", y);
-				} else {
-					sprintf(cOptions, "%s%df", "%.", nDecimals);
-#if RING_NOSNPRINTF
-					sprintf(cString, cOptions, y);
-#else
-					snprintf(cString, RING_MEDIUMBUF, cOptions, y);
-#endif
-					printf("%s\n", cString);
-				}
+				ring_general_numtostring(y, cString, nDecimals);
+				printf("%s", cString);
 			} else if (ring_list_isint(pList, x)) {
 				printf("%d\n", ring_list_getint(pList, x));
 			}
