@@ -1,0 +1,8 @@
+
+Line 10 Error (R4) : Stack Overflow 
+In function dumpv() in file references/itemandcycle4.ring
+
+Called from line 10 In function dumpv() in file references/itemandcycle4.ring
+
+Called from line 4 in file references/itemandcycle4.ring 
+---{ Recursion Depth: 997 }---
