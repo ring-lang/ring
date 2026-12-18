@@ -1,0 +1,8 @@
+31/12/9999 + 1 Error: Bad parameters value, error in range!
+31/12/9999 + 0 = 31/12/9999
+01/01/0001 + -1 Error: Bad parameters value, error in range!
+01/01/0001 + 0 = 01/01/0001
+01/01/0001 + -1000 Error: Bad parameters value, error in range!
+01/01/0002 + -366 Error: Bad parameters value, error in range!
+28/02/2000 + 1 = 29/02/2000
+15/06/2024 + -400 = 12/05/2023
