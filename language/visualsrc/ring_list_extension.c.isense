@@ -4,7 +4,7 @@ ring_vm_listfuncs_add
 Type: List *
 pList,*pList2
 Type: unsigned int
-lMerge,x
+lMerge,x,nSize
 Type: VM *
 pVM
 ring_vm_listfuncs_del

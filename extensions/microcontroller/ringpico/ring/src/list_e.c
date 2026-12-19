@@ -24,7 +24,7 @@ void ring_vm_list_loadfunctions(RingState *pRingState) {
 
 void ring_vm_listfuncs_add(void *pPointer) {
 	List *pList, *pList2;
-	unsigned int lMerge, x;
+	unsigned int lMerge, x, nSize;
 	VM *pVM;
 	pVM = (VM *)pPointer;
 	if (RING_API_PARACOUNT < 2) {
@@ -64,7 +64,9 @@ void ring_vm_listfuncs_add(void *pPointer) {
 				/* The ring_vm_addlisttolist() function will check if pList2 is a Reference */
 				ring_vm_addlisttolist(pVM, pList2, pList);
 			} else {
-				for (x = 1; x <= ring_list_getsize_gc(pVM->pRingState, pList2); x++) {
+				/* Cache nSize (important if pList = pList2) */
+				nSize = ring_list_getsize_gc(pVM->pRingState, pList2);
+				for (x = 1; x <= nSize; x++) {
 					if (ring_list_isstring_gc(pVM->pRingState, pList2, x)) {
 						ring_list_addstring2_gc(
 						    pVM->pRingState, pList,
