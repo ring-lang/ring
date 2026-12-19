@@ -47,6 +47,7 @@ RING_API int ring_general_currentdir(char *cDirPath) {
 	nSize = RING_PATHSIZE;
 #if RING_CURRENTDIRFUNCTIONS
 	if (!GetCurrentDir(cDirPath, nSize)) {
+		cDirPath[0] = '\0';
 		return errno;
 	}
 #endif
