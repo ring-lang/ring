@@ -344,8 +344,8 @@ RING_API char *ring_general_numtostring(double nNum1, char *cStr, int nDecimals)
 	char cOptions[RING_SMALLBUF];
 	int nNum2;
 	RING_LONGLONG nVal;
-	nVal = (RING_LONGLONG)nNum1;
-	if ((nNum1 == nVal) && (nVal >= RING_LONGLONG_LOWVALUE && nVal <= RING_LONGLONG_HIGHVALUE)) {
+	if ((nNum1 >= RING_LONGLONG_LOWVALUE && nNum1 <= RING_LONGLONG_HIGHVALUE) && (nNum1 == (RING_LONGLONG)nNum1)) {
+		nVal = (RING_LONGLONG)nNum1;
 		sprintf(cStr, RING_LONGLONG_FORMAT, nVal);
 	} else {
 		sprintf(cOptions, "%s%df", "%.", nDecimals);
