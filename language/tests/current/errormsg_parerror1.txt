@@ -1,8 +1,6 @@
 
 errormsg/parerror1.ring Line (3) Error (C8) : Parentheses ')' is missing
 
-errormsg/parerror1.ring Line (3) Error (C27) : Syntax Error!
-
 errormsg/parerror1.ring Line (5) Error (C27) : Syntax Error!
 
-errormsg/parerror1.ring errors count : 3 
+errormsg/parerror1.ring errors count : 2 

@@ -712,7 +712,7 @@ int ring_parser_stmt(Parser *pParser) {
 			}
 			ring_string_delete_gc(pParser->pRingState, pString);
 		}
-		ring_parser_error(pParser, RING_PARSER_ERROR_SYNTAXERROR);
+		ring_parser_error(pParser, RING_CSTR_EMPTY);
 		return RING_PARSER_FAIL;
 	}
 	/* Statement --> IF Expr Statements OK */

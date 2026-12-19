@@ -13,7 +13,7 @@ int ring_parser_expr(Parser *pParser) {
 	pParser->nFactorCount = nFactorCount;
 	if ((x == RING_PARSER_FAIL) && (nActiveToken != pParser->nActiveToken) &&
 	    (nErrorsCount == pParser->nErrorsCount)) {
-		ring_parser_error(pParser, RING_PARSER_ERROR_SYNTAXERROR);
+		ring_parser_error(pParser, RING_CSTR_EMPTY);
 	}
 	return x;
 }
@@ -506,7 +506,7 @@ int ring_parser_factor(Parser *pParser, int *nFlag) {
 			x = ring_parser_expr(pParser);
 			pParser->lAssignmentFlag = RING_TRUE;
 			if (x == RING_PARSER_FAIL) {
-				ring_parser_error(pParser, RING_PARSER_ERROR_SYNTAXERROR);
+				ring_parser_error(pParser, RING_CSTR_EMPTY);
 				return RING_PARSER_FAIL;
 			}
 			/* Check New Object and this.property or self.property to disable set property */
