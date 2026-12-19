@@ -1,0 +1,4 @@
+Start
+STRING
+NUMBER
+Done
