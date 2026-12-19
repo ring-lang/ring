@@ -51,7 +51,7 @@ RING_API int ring_vm_loadfunc2(VM *pVM, const char *cStr, int nPerformance) {
 			if (pFuncCall == NULL)
 				return RING_TRUE;
 			pFuncCall->nType = RING_FUNCTYPE_SCRIPT;
-			pFuncCall->cName = cStr;
+			pFuncCall->cName = ring_list_getstring(pList2, RING_FUNCMAP_NAME);
 			pFuncCall->nPC = ring_list_getint(pList2, RING_FUNCMAP_PC);
 			pFuncCall->nSP = pVM->nSP;
 			pFuncCall->pFunc = NULL;
@@ -148,7 +148,7 @@ RING_API int ring_vm_loadfunc2(VM *pVM, const char *cStr, int nPerformance) {
 		if (pFuncCall == NULL)
 			return RING_TRUE;
 		pFuncCall->nType = RING_FUNCTYPE_C;
-		pFuncCall->cName = cStr;
+		pFuncCall->cName = pCFunc->cName;
 		pFuncCall->pFunc = pCFunc->pFunc;
 		pFuncCall->nSP = pVM->nSP;
 		pFuncCall->lLendString = pCFunc->lLendString;
