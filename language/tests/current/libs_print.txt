@@ -1,0 +1,6 @@
+Start
+'it's
+'quoted'
+abc'
+Mmmm'
+Done
