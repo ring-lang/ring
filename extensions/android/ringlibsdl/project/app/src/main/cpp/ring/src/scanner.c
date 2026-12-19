@@ -715,6 +715,10 @@ void ring_scanner_loadsyntax(Scanner *pScanner) {
 		cFileName[x - 1] = '\0';
 		x--;
 	}
+	if (strcmp(cFileName, "") == 0) {
+		printf("\nEmpty Filename!\n");
+		return;
+	}
 	if (pScanner->pRingState->lScannerCommandsAsTokens) {
 		ring_scanner_registertoken(pScanner, SCANNER_TOKEN_LITERAL, cFileName);
 		pScanner->lEnableTokensOutput = RING_FALSE;
