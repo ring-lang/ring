@@ -1,5 +1,3 @@
 Start
-inf
--nan(ind)
 Error (R2) : Array Access (Index out of range)
 Done

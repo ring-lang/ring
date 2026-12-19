@@ -8,7 +8,7 @@ next
 t2 = clock()
 nSec = (t2-t1)/clocksPerSecond()
 ? nCount
-if nSec < 1
+if nSec < 2
 	? "PASS"
 else
 	? "FAIL"

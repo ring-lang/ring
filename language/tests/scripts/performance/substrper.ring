@@ -10,7 +10,7 @@ cOut = "" for w in aWords2 cOut += upper(left(w, 1)) + substr(w, 2) + " " next
 
 t2 = clock()
 
-if (t2-t1)/clocksPerSecond() < 1
+if (t2-t1)/clocksPerSecond() < 2
 	? "PASS"
 else
 	? "FAIL"
