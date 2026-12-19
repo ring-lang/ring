@@ -318,6 +318,7 @@ More Improvements
 * Ring VM - ring_vm_oop_callmethodinsideclass() - Check the function type
 * Ring VM - ring_vm_newfunc() - Free aRefList before printing the runtime error message
 * Ring VM - ring_vm_oop_updateselfpointer() - Use the container variable if it does exist
+* Ring VM - ring_vm_generallib_customprint() - Support printing single quote
 * Ring Compiler/VM - ring_list_assignreftoitem_gc() - Better Code
 * Ring Compiler/VM - ring_list_print2_gc() - Use: ring_general_numtostring()
 * Ring Compiler/VM - ring_list_checkrefvarinleftside_gc() function - Better Implementation
