@@ -230,6 +230,11 @@ VM *ring_vm_delete(VM *pVM) {
 	/* Free (Stack, FuncCall & Scopes) */
 	for (x = 0; x < RING_VM_STACK_SIZE; x++) {
 		ring_item_deletecontent_gc(pVM->pRingState, &(pVM->aStack[x]));
+		/* Delete VM State */
+		if (pVM->aFuncCall[x].pVMState != NULL) {
+			ring_vmstate_delete(pVM->pRingState, pVM->aFuncCall[x].pVMState);
+			pVM->aFuncCall[x].pVMState = NULL;
+		}
 		/* Delete Temp. memory lists in FuncCall */
 		if (pVM->aFuncCall[x].pTempMem != NULL) {
 			pVM->aFuncCall[x].pTempMem = ring_list_delete_gc(pVM->pRingState, pVM->aFuncCall[x].pTempMem);
