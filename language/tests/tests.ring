@@ -520,6 +520,7 @@ aTests = [
 	[ :name = "Standard Functions (Part 8)", :Command = "ring libs/string.ring", :Condition = IsWindows() ],
 	[ :name = "Standard Functions (Part 9)", :Command = "ring libs/pow.ring" ],
 	[ :name = "Standard Functions (Part 10)", :Command = "ring libs/print.ring" ],
+	[ :name = "Standard Functions (Part 11)", :Command = "ring libs/reverse.ring" ],
 	[ :name = "Arabic File Name", :Command = "ring arabic/test.ring" ],
 	[ :name = "General Tests (Part 1)", :Command = "ring general/test.ring" ],
 	[ :name = "General Tests (Part 2)", :Command = "ring general/test2.ring" ],
