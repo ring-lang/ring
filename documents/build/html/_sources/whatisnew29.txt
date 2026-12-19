@@ -312,6 +312,7 @@ More Improvements
 * Ring VM - ring_vm_delete() - Delete argument cache before deleting the tracked variables
 * Ring VM - ring_vm_api_newlistusingblocks() - Better code
 * Ring VM - ring_vm_restorestate() - Better Code
+* Ring VM - ring_vm_loadfunc2() - Better Code
 * Ring VM - ring_vm_listassignment() - Copy the source first
 * Ring VM - ring_vm_addlisttolist() and ring_vm_info_ringvmgenarray() - Use GC functions
 * Ring VM - ring_vm_oop_callmethodinsideclass() - Check the function type
