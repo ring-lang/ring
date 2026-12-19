@@ -288,6 +288,7 @@ More Improvements
 * Swap()/SubStr() functions - Better Implementation (When passing fraction as parameter)
 * Dir() function - Check stat() function output
 * AddDays() function - Check year range
+* Reverse() function - Support NULl character in strings
 * Ring Compiler - Expressions - Better Code (When the RHS call methods after init())
 * Ring Compiler - For-In loop - Better implementation (Cache expression before the loop)
 * Ring Compiler - LoadSyntax command - Check empty file name
