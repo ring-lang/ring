@@ -324,3 +324,4 @@ More Improvements
 * Ring Compiler/VM - ring_list_swap_gc() - Do not swap the reference count when swapping items
 * Ring Compiler/VM - ring_list_swaptwolists_gc() - Swaps the contents while preserving the identities
 * Ring Compiler/VM - ring_general_numtostring() - Check the range before the cast
+* Ring Compiler/VM - ring_general_currentdir() - Clear the folder name when the folder is deleted
