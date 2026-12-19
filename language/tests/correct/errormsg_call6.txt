@@ -1,0 +1,5 @@
+
+Line 5 Error (R1) : Can't divide by zero 
+In function three() in file errormsg/call6.ring
+
+Called from line 2 in file errormsg/call6.ring 
