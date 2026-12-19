@@ -2209,6 +2209,10 @@ void ring_vm_generallib_customprint(void *pPointer, const char *cCommand) {
 	pRingCode = ring_string_new_gc(pVM->pRingState, cCommand);
 	ring_string_add_gc(pVM->pRingState, pRingCode, " ''");
 	for (x = 0; x < nSize; x++) {
+		if (cString[x] == '\'') {
+			ring_string_add_gc(pVM->pRingState, pRingCode, "+`'`");
+			continue;
+		}
 		if (x != nSize - 1) {
 			switch (cString[x]) {
 			case '\\':
@@ -2257,9 +2261,6 @@ void ring_vm_generallib_customprint(void *pPointer, const char *cCommand) {
 					continue;
 				}
 				break;
-			case '\'':
-				ring_string_add_gc(pVM->pRingState, pRingCode, "+`'`");
-				continue;
 			}
 		}
 		ring_string_add_gc(pVM->pRingState, pRingCode, "+'");
