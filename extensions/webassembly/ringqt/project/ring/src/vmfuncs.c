@@ -912,6 +912,7 @@ void ring_vm_funccalldelete(void *pState, void *pMemory) {
 	}
 	if (pFuncCall->pVMState != NULL) {
 		ring_vmstate_delete(pState, pFuncCall->pVMState);
+		pFuncCall->pVMState = NULL;
 	}
 }
 
