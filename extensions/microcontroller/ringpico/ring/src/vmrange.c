@@ -36,8 +36,8 @@ void ring_vm_stackdup(VM *pVM) {
 }
 
 void ring_vm_range(VM *pVM) {
-	double nNum1, nNum2;
-	int x, nSize1, nSize2, lListCreated;
+	double x, nNum1, nNum2;
+	int nSize1, nSize2, lListCreated;
 	char cStr[RING_CHARBUF];
 	List *pVar;
 	lListCreated = RING_FALSE;
