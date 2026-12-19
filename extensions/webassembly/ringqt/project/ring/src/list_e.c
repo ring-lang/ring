@@ -716,8 +716,9 @@ void ring_vm_listfuncs_reverse(void *pPointer) {
 		}
 		for (x = ring_list_getsize_gc(pVM->pRingState, pList2); x >= 1; x--) {
 			if (ring_list_isstring_gc(pVM->pRingState, pList2, x)) {
-				ring_list_addstring_gc(pVM->pRingState, pList,
-						       ring_list_getstring_gc(pVM->pRingState, pList2, x));
+				ring_list_addstring2_gc(pVM->pRingState, pList,
+							ring_list_getstring_gc(pVM->pRingState, pList2, x),
+							ring_list_getstringsize_gc(pVM->pRingState, pList2, x));
 			} else if (ring_list_isnumber_gc(pVM->pRingState, pList2, x)) {
 				ring_list_adddouble_gc(pVM->pRingState, pList,
 						       ring_list_getdouble_gc(pVM->pRingState, pList2, x));
