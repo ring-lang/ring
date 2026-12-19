@@ -231,7 +231,7 @@ VM *ring_vm_delete(VM *pVM) {
 	for (x = 0; x < RING_VM_STACK_SIZE; x++) {
 		ring_item_deletecontent_gc(pVM->pRingState, &(pVM->aStack[x]));
 		/* Delete VM State */
-		if (pVM->aFuncCall[x].pVMState != NULL) {
+		if ((x > 0) && (x <= pVM->nCurrentFuncCall) && (pVM->aFuncCall[x].pVMState != NULL)) {
 			ring_vmstate_delete(pVM->pRingState, pVM->aFuncCall[x].pVMState);
 			pVM->aFuncCall[x].pVMState = NULL;
 		}
