@@ -1,0 +1,5 @@
+Start
+point
+10
+point
+Done

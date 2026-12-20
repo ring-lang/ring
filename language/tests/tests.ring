@@ -234,6 +234,7 @@ aTests = [
 	[ :name = "Object Oriented Programming (Part 204)", :Command = "ring objectoriented/oop204.ring" ],
 	[ :name = "Object Oriented Programming (Part 205)", :Command = "ring objectoriented/oop205.ring" ],
 	[ :name = "Object Oriented Programming (Part 206)", :Command = "ring objectoriented/oop206.ring" ],
+	[ :name = "Object Oriented Programming (Part 207)", :Command = "ring objectoriented/oop207.ring" ],
 	[ :name = "Object Attribute Setter (Part 1)", :Command = "ring setter/setter.ring" ],
 	[ :name = "Object Attribute Setter (Part 2)", :Command = "ring setter/setter2.ring" ],
 	[ :name = "Object Attribute Setter (Part 3)", :Command = "ring setter/setter3.ring" ],
