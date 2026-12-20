@@ -605,7 +605,9 @@ void ring_vm_refmeta_addattribute(void *pPointer) {
 			} else {
 				lError = RING_TRUE;
 			}
-			pVM->nInClassRegion--;
+			if (!pVM->lActiveCatch) {
+				pVM->nInClassRegion--;
+			}
 			if (lError) {
 				RING_API_ERROR(RING_API_BADPARATYPE);
 			}
