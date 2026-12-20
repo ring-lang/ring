@@ -300,8 +300,18 @@ void ring_vm_info_ringvmcallfunc(void *pPointer) {
 	if (RING_API_ISSTRING(1)) {
 		/* We create a string, because the current scope will be deleted by ring_vm_callfunc() */
 		pString = ring_string_new_gc(((VM *)pPointer)->pRingState, RING_API_GETSTRING(1));
-		ring_vm_callfunction(pVM, ring_string_get(pString));
+		/* Load the function */
+		ring_general_lower(ring_string_get(pString));
+		RING_VM_STACK_POP;
+		RING_VM_DELETELASTFUNCCALL;
+		ring_vm_loadfunc2(pVM, ring_string_get(pString), RING_FALSE);
 		ring_string_delete_gc(((VM *)pPointer)->pRingState, pString);
+		/* Call the function */
+		if (pVM->lActiveCatch == RING_FALSE) {
+			ring_vm_call2(pVM);
+			pVM->lActiveCatch = RING_TRUE;
+			pVM->lIgnoreNULL = RING_TRUE;
+		}
 	} else {
 		RING_API_ERROR(RING_API_BADPARATYPE);
 	}
