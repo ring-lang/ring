@@ -1373,7 +1373,6 @@ unsigned int ring_vm_oop_addattribute(VM *pVM, List *pList, char *cStr) {
 		return RING_FALSE;
 	}
 	pList = RING_OBJECT_GETOBJECTDATA(pList);
-	ring_general_lower(cStr);
 	ring_vm_newvar2(pVM, cStr, pList);
 	return RING_TRUE;
 }

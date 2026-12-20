@@ -168,7 +168,7 @@ pList, *pList2
 Type: char *
 cStr
 Type: unsigned int
-x
+x, lError
 Type: VM *
 pVM
 ring_vm_refmeta_addmethod

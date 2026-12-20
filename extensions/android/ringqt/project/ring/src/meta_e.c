@@ -573,7 +573,7 @@ void ring_vm_refmeta_isprivatemethod(void *pPointer) {
 void ring_vm_refmeta_addattribute(void *pPointer) {
 	List *pList, *pList2;
 	char *cStr;
-	unsigned int x;
+	unsigned int x, lError;
 	VM *pVM;
 	pVM = (VM *)pPointer;
 	if (RING_API_PARACOUNT != 2) {
@@ -583,26 +583,32 @@ void ring_vm_refmeta_addattribute(void *pPointer) {
 	if (RING_API_ISLIST(1)) {
 		pList = RING_API_GETLIST(1);
 		if (ring_vm_oop_isobject(pVM, pList)) {
-			((VM *)pPointer)->nInClassRegion++;
+			pVM->nInClassRegion++;
+			lError = RING_FALSE;
 			if (RING_API_ISSTRING(2)) {
-				cStr = RING_API_GETSTRING(2);
-				ring_vm_oop_addattribute((VM *)pPointer, pList, cStr);
+				cStr = ring_general_lower(RING_API_GETSTRING(2));
+				ring_vm_oop_addattribute(pVM, pList, cStr);
 			} else if (RING_API_ISLIST(2)) {
 				pList2 = RING_API_GETLIST(2);
 				for (x = 1; x <= ring_list_getsize(pList2); x++) {
 					if (ring_list_isstring(pList2, x)) {
 						cStr = ring_list_getstring(pList2, x);
-						if (!ring_vm_oop_addattribute((VM *)pPointer, pList, cStr)) {
+						cStr = ring_general_lower(cStr);
+						if (!ring_vm_oop_addattribute(pVM, pList, cStr)) {
 							break;
 						}
+					} else {
+						lError = RING_TRUE;
+						break;
 					}
 				}
 			} else {
-				((VM *)pPointer)->nInClassRegion--;
-				RING_API_ERROR(RING_API_BADPARATYPE);
-				return;
+				lError = RING_TRUE;
 			}
-			((VM *)pPointer)->nInClassRegion--;
+			pVM->nInClassRegion--;
+			if (lError) {
+				RING_API_ERROR(RING_API_BADPARATYPE);
+			}
 		} else {
 			RING_API_ERROR(RING_API_BADPARATYPE);
 		}
