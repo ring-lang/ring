@@ -289,7 +289,7 @@ Better Functions
 * Swap()/SubStr() functions - Better Implementation (When passing fraction as parameter)
 * Dir() function - Check stat() function output
 * AddDays() function - Check year range
-* Reverse() function - Support NULl character in strings
+* Reverse() function - Support NULL character in strings
 * SetAttribute() - Set the attribute type when setting the value
 * Add() function - Support adding the list to itself
 * AddMethod() - Check the lowercase name of the method
