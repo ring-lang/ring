@@ -331,6 +331,7 @@ More Improvements
 * Ring VM - ring_vm_listassignment() - Copy the source first
 * Ring VM - ring_vm_addlisttolist() and ring_vm_info_ringvmgenarray() - Use GC functions
 * Ring VM - ring_vm_oop_callmethodinsideclass() - Check the function type
+* Ring VM - ring_vm_oop_newobj() - Disable BraceError() when creating new objects
 * Ring VM - ring_vm_newfunc() - Free aRefList before printing the runtime error message
 * Ring VM - ring_vm_oop_updateselfpointer() - Use the container variable if it does exist
 * Ring VM - ring_vm_generallib_customprint() - Support printing single quote
