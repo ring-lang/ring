@@ -336,6 +336,9 @@ More Improvements
 * Ring VM - ring_vm_oop_updateselfpointer() - Use the container variable if it does exist
 * Ring VM - ring_vm_generallib_customprint() - Support printing single quote
 * Ring VM - ring_vm_range() - Use double instead of int
+* Ring VM - Object File - Revise numbers support (Precision)
+* Ring VM - Object File - Check lRunVM before writing the object file
+* Ring VM - Object File - Check pListStack size before usage
 * Ring Compiler/VM - ring_list_assignreftoitem_gc() - Better Code
 * Ring Compiler/VM - ring_list_print2_gc() - Use: ring_general_numtostring()
 * Ring Compiler/VM - ring_list_checkrefvarinleftside_gc() function - Better Implementation
