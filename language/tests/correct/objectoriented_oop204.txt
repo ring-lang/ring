@@ -1,0 +1,7 @@
+Start
+1
+age2 size2
+3
+Error (R54) : Object attribute redefinition, attribute is already defined!
+3
+Done
