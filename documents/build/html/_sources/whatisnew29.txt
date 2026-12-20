@@ -291,6 +291,7 @@ Better Functions
 * AddDays() function - Check year range
 * Reverse() function - Support NULL character in strings
 * SetAttribute() - Set the attribute type when setting the value
+* SetAttribute() - Support assigning an attribute to itself or part of its own content
 * Add() function - Support adding the list to itself
 * AddMethod() - Check the lowercase name of the method
 * ringvm_callfunc() function - Support usage from inside Eval()
