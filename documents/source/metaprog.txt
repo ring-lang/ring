@@ -932,6 +932,8 @@ Syntax:
 
 	AddAttribute(object,cAttributeName|aAttributesList)
 
+.. note:: When passing aAttributesList to AddAttribute(), all strings in aAttributesList are converted to lowercase.
+
 Example(1):
 
 .. code-block:: ring
