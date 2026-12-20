@@ -250,14 +250,14 @@ RING_API int ring_state_runfile(RingState *pRingState, char *cFileName) {
 				ring_list_getsize(pRingState->pRingFilesStack));
 	if (lFreeFilesList) {
 		/* Generate the Object File */
-		if (pRingState->lGenObj) {
+		if ((lRunVM == RING_TRUE) && pRingState->lGenObj) {
 			ring_objfile_writefile(pRingState);
 		}
-		if (pRingState->lGenCObj) {
+		if ((lRunVM == RING_TRUE) && pRingState->lGenCObj) {
 			ring_objfile_writeCfile(pRingState);
 		}
 		/* Run the Program */
-		if (lRunVM == 1) {
+		if (lRunVM == RING_TRUE) {
 			ring_state_runprogram(pRingState);
 			return RING_TRUE;
 		}
@@ -426,14 +426,14 @@ RING_API int ring_state_runstring(RingState *pRingState, char *cString) {
 				ring_list_getsize(pRingState->pRingFilesStack));
 	if (lFreeFilesList) {
 		/* Generate the Object File */
-		if (pRingState->lGenObj) {
+		if ((lRunVM == RING_TRUE) && pRingState->lGenObj) {
 			ring_objfile_writefile(pRingState);
 		}
-		if (pRingState->lGenCObj) {
+		if ((lRunVM == RING_TRUE) && pRingState->lGenCObj) {
 			ring_objfile_writeCfile(pRingState);
 		}
 		/* Run the Program */
-		if (lRunVM == 1) {
+		if (lRunVM == RING_TRUE) {
 			ring_state_runprogram(pRingState);
 			return RING_TRUE;
 		}
