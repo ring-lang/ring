@@ -1151,6 +1151,8 @@ Using (new) we can create a new object from a specific class
 
 Using (new from) we provide a variable which contains the class name
 
+.. note:: The class name stored in the variable will be converted to lowercase.
+
 Example:
 
 .. code-block:: ring
