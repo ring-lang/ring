@@ -82,6 +82,8 @@
 
 void ring_vm_oop_newobj(VM *pVM);
 
+void ring_vm_oop_newobj2(VM *pVM);
+
 void ring_vm_oop_property(VM *pVM);
 
 unsigned int ring_vm_oop_isobject(VM *pVM, List *pList);

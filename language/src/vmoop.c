@@ -19,6 +19,12 @@
 #include "ring.h"
 
 void ring_vm_oop_newobj(VM *pVM) {
+	pVM->lCheckBraceError = RING_FALSE;
+	ring_vm_oop_newobj2(pVM);
+	pVM->lCheckBraceError = RING_TRUE;
+}
+
+void ring_vm_oop_newobj2(VM *pVM) {
 	const char *cClassName, *cClassName2;
 	unsigned int x, nLimit, nClassPC, nType;
 	List *pList, *pList2, *pList3, *pList4, *pVar, *pSelf;

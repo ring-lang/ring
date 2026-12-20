@@ -61,6 +61,7 @@ RING_OBJECT_GETOBJECTDATA(pObj)
 RING_OBJECT_GETSELFATTRIBUTE(pObjData)
 RING_OBJECT_ISOBJECT(pObj)
 ring_vm_oop_newobj
+ring_vm_oop_newobj2
 Type: const char *
 cClassName,*cClassName2
 Type: unsigned int
