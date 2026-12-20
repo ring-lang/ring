@@ -708,7 +708,7 @@ void ring_vm_refmeta_getattribute(void *pPointer) {
 }
 
 void ring_vm_refmeta_setattribute(void *pPointer) {
-	List *pList;
+	List *pList, *pList2;
 	char *cStr;
 	unsigned int x;
 	VM *pVM;
@@ -735,12 +735,15 @@ void ring_vm_refmeta_setattribute(void *pPointer) {
 								       RING_API_GETSTRING(3),
 								       RING_API_GETSTRINGSIZE(3));
 					} else if (RING_API_ISLIST(3)) {
+						pList2 = ring_list_new_gc(((VM *)pPointer)->pRingState, RING_ZERO);
+						ring_list_copy_gc(((VM *)pPointer)->pRingState, pList2,
+								  RING_API_GETLIST(3));
 						RING_VAR_SETTYPE(pList, RING_VM_LIST);
 						RING_VAR_SETLIST_GC(((VM *)pPointer)->pRingState, pList);
 						pList = RING_VAR_GETLIST(pList);
 						ring_list_deleteallitems_gc(((VM *)pPointer)->pRingState, pList);
-						ring_list_copy_gc(((VM *)pPointer)->pRingState, pList,
-								  RING_API_GETLIST(3));
+						ring_list_copy_gc(((VM *)pPointer)->pRingState, pList, pList2);
+						ring_list_delete_gc(((VM *)pPointer)->pRingState, pList2);
 					}
 					return;
 				}

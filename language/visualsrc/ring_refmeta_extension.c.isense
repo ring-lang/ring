@@ -191,7 +191,7 @@ Type: VM *
 pVM
 ring_vm_refmeta_setattribute
 Type: List *
-pList
+pList, *pList2
 Type: char *
 cStr
 Type: unsigned int
