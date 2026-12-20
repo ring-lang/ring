@@ -79,7 +79,7 @@ RING_API void ring_objfile_writelist(RingState *pRingState, FILE *fObj, List *pL
 			} else if (ring_list_isint(pList2, x2)) {
 				fprintf(fObj, "I%d", ring_list_getint(pList2, x2));
 			} else if (ring_list_isdouble(pList2, x2)) {
-				fprintf(fObj, "D%f", ring_list_getdouble(pList2, x2));
+				fprintf(fObj, "D%.17g", ring_list_getdouble(pList2, x2));
 			} else if (ring_list_ispointer(pList2, x2)) {
 				fprintf(fObj, "P");
 			} else if (ring_list_islist(pList2, x2)) {
@@ -332,7 +332,7 @@ RING_API int ring_objfile_processstring(RingState *pRingState, char *cContent, s
 			dValue = atof(cData);
 			/* Pass the number digits (double) */
 			c = ring_objfile_getc(pRingState, &cData);
-			while (isdigit(c) || c == '.') {
+			while (isdigit(c) || c == '.' || c == 'e' || c == '+' || c == '-') {
 				c = ring_objfile_getc(pRingState, &cData);
 			}
 			cData--;
@@ -534,7 +534,7 @@ RING_API int ring_objfile_writelistcode(RingState *pRingState, FILE *fCode, List
 				fprintf(fCode, "); \n");
 			} else if (ring_list_isdouble(pList2, x2)) {
 				fprintf(fCode, "\tring_list_adddouble_gc(pRingState,%s,", cList);
-				fprintf(fCode, "%f", ring_list_getdouble(pList2, x2));
+				fprintf(fCode, "%.17g", ring_list_getdouble(pList2, x2));
 				fprintf(fCode, "); \n");
 			} else if (ring_list_ispointer(pList2, x2)) {
 				fprintf(fCode, "\tring_list_addpointer_gc(pRingState,%s,NULL);\n", cList);
@@ -585,7 +585,7 @@ RING_API void ring_objfile_writebytecode(RingState *pRingState, FILE *fCode, Lis
 					ring_list_getint(pIns, x2));
 			} else if (ring_list_isdouble(pIns, x2)) {
 				fprintf(fCode, "RING_VM_REGTYPE_DOUBLE ; \n");
-				fprintf(fCode, "\tpVM->pByteCode[%d].aReg[%d].dNumber = %f ; \n", x - 1, nReg,
+				fprintf(fCode, "\tpVM->pByteCode[%d].aReg[%d].dNumber = %.17g ; \n", x - 1, nReg,
 					ring_list_getdouble(pIns, x2));
 			} else if (ring_list_ispointer(pIns, x2)) {
 				fprintf(fCode, "RING_VM_REGTYPE_POINTER ; \n");
