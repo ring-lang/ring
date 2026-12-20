@@ -265,6 +265,10 @@ RING_API int ring_objfile_processstring(RingState *pRingState, char *cContent, s
 			break;
 		case '}':
 			if (nBraceEnd) {
+				if (ring_list_getsize(pListStack) == RING_ZERO) {
+					printf(RING_OBJFILEWRONGTYPE);
+					return RING_FALSE;
+				}
 				pList = (List *)ring_list_getpointer(pListStack, ring_list_getsize(pListStack));
 				ring_list_deletelastitem_gc(pRingState, pListStack);
 				nBraceEnd--;
