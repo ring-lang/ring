@@ -295,7 +295,8 @@ Better Functions
 * Add() function - Support adding the list to itself
 * AddMethod() function - Check the lowercase name of the method
 * List2Str() function - Better handling for empty lists and nested lists
-* ringvm_callfunc() function - Support usage from inside Eval()
+* Eval() function - Clean up defined functions, classes, and packages if a syntax error occurs
+* RingVM_CallFunc() function - Support usage from inside Eval()
 * NaturalLib - EndCommand() method - Check the index value before usage
 
 .. index::
