@@ -290,10 +290,11 @@ Better Functions
 * Dir() function - Check stat() function output
 * AddDays() function - Check year range
 * Reverse() function - Support NULL character in strings
-* SetAttribute() - Set the attribute type when setting the value
-* SetAttribute() - Support assigning an attribute to itself or part of its own content
+* SetAttribute() function - Set the attribute type when setting the value
+* SetAttribute() function - Support assigning an attribute to itself or part of its own content
 * Add() function - Support adding the list to itself
-* AddMethod() - Check the lowercase name of the method
+* AddMethod() function - Check the lowercase name of the method
+* List2Str() function - Better handling for empty lists and nested lists
 * ringvm_callfunc() function - Support usage from inside Eval()
 * NaturalLib - EndCommand() method - Check the index value before usage
 
