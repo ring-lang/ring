@@ -218,6 +218,7 @@ VM *ring_vm_new(RingState *pRingState) {
 VM *ring_vm_delete(VM *pVM) {
 	unsigned int x;
 	List *pList, *pPrev;
+	ring_vm_deletesavedlists(pVM);
 	ring_vm_gc_removelistprotection(pVM, pVM->pNestedLists, RING_ONE);
 	pVM->pNestedLists = ring_list_delete_gc(pVM->pRingState, pVM->pNestedLists);
 	pVM->pPCBlockFlag = ring_list_delete_gc(pVM->pRingState, pVM->pPCBlockFlag);

@@ -613,3 +613,38 @@ void ring_vm_restorestack(VM *pVM, List *pList) {
 		}
 	}
 }
+
+void ring_vm_addsavedlist(VM *pVM, List *pSavedLists, List *pList) {
+	if ((pList == NULL) || (pList == pVM->pPCBlockFlag) || (pList == pVM->pSetProperty)) {
+		return;
+	}
+	if (ring_list_findpointer_gc(pVM->pRingState, pSavedLists, pList)) {
+		return;
+	}
+	ring_list_addpointer_gc(pVM->pRingState, pSavedLists, pList);
+}
+
+void ring_vm_deletesavedlists(VM *pVM) {
+	unsigned int x, nMax;
+	List *pSavedLists;
+	VMState *pVMState;
+	pSavedLists = ring_list_new_gc(pVM->pRingState, RING_ZERO);
+	for (x = 1; x <= pVM->nCurrentFuncCall; x++) {
+		pVMState = pVM->aFuncCall[x].pVMState;
+		if (pVMState != NULL) {
+			ring_vm_addsavedlist(pVM, pSavedLists, (List *)pVMState->aPointers[2]);
+			ring_vm_addsavedlist(pVM, pSavedLists, (List *)pVMState->aPointers[6]);
+		}
+	}
+	nMax = ring_list_getsize(pVM->pScopeNewObj);
+	for (x = 1; x <= nMax; x++) {
+		pVMState = (VMState *)ring_list_getpointer(pVM->pScopeNewObj, x);
+		ring_vm_addsavedlist(pVM, pSavedLists, (List *)pVMState->aPointers[7]);
+		ring_vm_addsavedlist(pVM, pSavedLists, (List *)pVMState->aPointers[8]);
+	}
+	nMax = ring_list_getsize(pSavedLists);
+	for (x = 1; x <= nMax; x++) {
+		ring_list_delete_gc(pVM->pRingState, (List *)ring_list_getpointer(pSavedLists, x));
+	}
+	ring_list_delete_gc(pVM->pRingState, pSavedLists);
+}

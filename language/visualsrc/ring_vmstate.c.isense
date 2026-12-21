@@ -63,3 +63,11 @@ Type: unsigned int
 x
 Type: Item *
 pItem
+ring_vm_addsavedlist
+ring_vm_deletesavedlists
+Type: unsigned int
+x, nMax
+Type: List *
+pSavedLists
+Type: VMState *
+pVMState

@@ -1047,6 +1047,10 @@ unsigned int ring_vm_newobjectstackpointer(VM *pVM);
 List *ring_vm_savestack(VM *pVM);
 
 void ring_vm_restorestack(VM *pVM, List *pList);
+
+void ring_vm_addsavedlist(VM *pVM, List *pSavedLists, List *pList);
+
+void ring_vm_deletesavedlists(VM *pVM);
 /* Bitwise */
 
 void ring_vm_bitand(VM *pVM);
