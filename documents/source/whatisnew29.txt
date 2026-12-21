@@ -342,6 +342,7 @@ More Improvements
 * Ring VM - ring_vm_range() - Use double instead of int
 * Ring VM - ring_vm_assignment() - Don't use the temporary list when it's not necessary
 * Ring VM - Handle only the first RING_API_ERROR call when calling C functions 
+* Ring VM - Clean Block Flag and Set Property lists when an uncaught error happens inside a class
 * Ring VM - Object File - Revise numbers support (Precision)
 * Ring VM - Object File - Check lRunVM before writing the object file
 * Ring VM - Object File - Check pListStack size before usage
