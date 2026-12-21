@@ -52,7 +52,7 @@ RING_API void ring_list_deletecontent_gc(void *pState, List *pList) {
 
 RING_API void ring_list_copy_gc(void *pState, List *pNewList, List *pList) {
 	unsigned int x, nMax;
-	List *pNewList2;
+	List *pNewList2, *pSubList;
 	/*
 	**  This function don't add a new list before copying items
 	**  if you want to add a list to another one, create new list in the target then copy to it
@@ -75,8 +75,13 @@ RING_API void ring_list_copy_gc(void *pState, List *pNewList, List *pList) {
 		} else if (ring_list_isfuncpointer(pList, x)) {
 			ring_list_addfuncpointer_gc(pState, pNewList, ring_list_getfuncpointer(pList, x));
 		} else if (ring_list_islist(pList, x)) {
+			pSubList = ring_list_getlist(pList, x);
 			pNewList2 = ring_list_newlist_gc(pState, pNewList);
-			ring_list_copy_gc(pState, pNewList2, ring_list_getlist(pList, x));
+			if ((pState != NULL) && ring_list_isref_gc(pState, pSubList)) {
+				ring_list_setlistbyref_gc(pState, pNewList, ring_list_getsize(pNewList), pSubList);
+			} else {
+				ring_list_copy_gc(pState, pNewList2, pSubList);
+			}
 		}
 	}
 }
@@ -85,6 +90,11 @@ RING_API void ring_list_deleteallitems_gc(void *pState, List *pList) {
 	Items *pItems, *pItemsNext;
 	pItems = pList->pLast;
 	if (pItems != NULL) {
+		/* Deleting an items may delete a sub list that contains this item (ref and cycle) */
+		pList->pFirst = NULL;
+		pList->pLast = NULL;
+		pList->nSize = RING_ZERO;
+		ring_list_clearcache_gc(pState, pList);
 		pItemsNext = pItems;
 		/* Delete Items */
 		while (pItemsNext != NULL) {

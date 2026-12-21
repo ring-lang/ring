@@ -109,7 +109,7 @@ ring_list_copy_gc
 Type: unsigned int
 x,nMax
 Type: List *
-pNewList2
+pNewList2, *pSubList
 ring_list_deleteallitems_gc
 Type: Items *
 pItems,*pItemsNext
