@@ -1,0 +1,10 @@
+
+errormsg/duppara.ring Line (1) Error (C30) : Argument redefinition, argument is already defined!
+
+errormsg/duppara.ring Line (4) Error (C30) : Argument redefinition, argument is already defined!
+
+errormsg/duppara.ring Line (7) Error (C30) : Argument redefinition, argument is already defined!
+
+errormsg/duppara.ring Line (10) Error (C30) : Argument redefinition, argument is already defined!
+
+errormsg/duppara.ring errors count : 4 
