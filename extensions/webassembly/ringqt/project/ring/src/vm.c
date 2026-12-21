@@ -217,6 +217,7 @@ VM *ring_vm_new(RingState *pRingState) {
 
 VM *ring_vm_delete(VM *pVM) {
 	unsigned int x;
+	List *pList, *pPrev;
 	ring_vm_gc_removelistprotection(pVM, pVM->pNestedLists, RING_ONE);
 	pVM->pNestedLists = ring_list_delete_gc(pVM->pRingState, pVM->pNestedLists);
 	pVM->pPCBlockFlag = ring_list_delete_gc(pVM->pRingState, pVM->pPCBlockFlag);
@@ -262,6 +263,18 @@ VM *ring_vm_delete(VM *pVM) {
 	ring_vm_dll_closealllibs(pVM);
 #endif
 	pVM->pCLibraries = ring_list_delete_gc(pVM->pRingState, pVM->pCLibraries);
+	/* Clean pDeleteLater */
+	pPrev = NULL;
+	while (ring_list_getsize(pVM->pDeleteLater) > 0) {
+		pList = (List *)ring_list_getpointer(pVM->pDeleteLater, ring_list_getsize(pVM->pDeleteLater));
+		if (pList == pPrev) {
+			break;
+		}
+		pPrev = pList;
+		ring_list_deleteitem_gc(pVM->pRingState, pVM->pDeleteLater, ring_list_getsize(pVM->pDeleteLater));
+		ring_list_disablelnewref_gc(pVM->pRingState, pList);
+		ring_list_delete_gc(pVM->pRingState, pList);
+	}
 	pVM->pDeleteLater = ring_list_delete_gc(pVM->pRingState, pVM->pDeleteLater);
 	pVM->pDefinedGlobals = ring_list_delete_gc(pVM->pRingState, pVM->pDefinedGlobals);
 	/*

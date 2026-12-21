@@ -351,6 +351,8 @@ Type: unsigned int
 lSubStringToNumError: 1
 Type: unsigned int
 lOptionalLoop: 1
+Type: unsigned int
+lInsideCFunc: 1
 Type: Item
 aStack[RING_VM_STACK_SIZE]
 Type: FuncCall
@@ -365,8 +367,6 @@ Type: ObjState
 aObjState[RING_VM_STACK_SIZE]
 Type: ObjState
 aBeforeObjState[RING_VM_STACK_SIZE]
-Type: unsigned int
-lOptionalLoop: 1
 END:
 Type: VM
 struct VM
@@ -698,6 +698,8 @@ pActiveMem
 ring_vm_delete
 Type: unsigned int
 x
+Type: List *
+pList, *pPrev
 ring_vm_start
 ring_vm_towardsmainloop
 Type: VM *
