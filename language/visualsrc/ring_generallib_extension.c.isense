@@ -87,7 +87,7 @@ pList
 Type: String *
 pString
 Type: unsigned int
-x,nStart,nMax
+x,nStart,nMax,lFirst
 Type: double
 dStart,dMax
 cStr

@@ -563,7 +563,7 @@ void ring_vm_generallib_str2list(void *pPointer) {
 void ring_vm_generallib_list2str(void *pPointer) {
 	List *pList;
 	String *pString;
-	unsigned int x, nStart, nMax;
+	unsigned int x, nStart, nMax, lFirst;
 	double dStart, dMax;
 	char cStr[RING_MEDIUMBUF];
 	if ((RING_API_PARACOUNT < 1) || (RING_API_PARACOUNT > 3)) {
@@ -575,6 +575,11 @@ void ring_vm_generallib_list2str(void *pPointer) {
 		return;
 	}
 	pList = RING_API_GETLIST(1);
+	/* Check if the list is empty */
+	if ((ring_list_getsize(pList) == RING_ZERO) && (RING_API_PARACOUNT == RING_ONE)) {
+		RING_API_RETSTRING(RING_CSTR_EMPTY);
+		return;
+	}
 	/* Set nStart */
 	nStart = 1;
 	if (RING_API_PARACOUNT >= 2) {
@@ -613,17 +618,20 @@ void ring_vm_generallib_list2str(void *pPointer) {
 		RING_API_ERROR(RING_API_BADPARARANGE);
 		return;
 	}
+	lFirst = RING_TRUE;
 	pString = ring_string_new_gc(((VM *)pPointer)->pRingState, RING_CSTR_EMPTY);
 	for (x = nStart; x <= nMax; x++) {
 		if (ring_list_isstring(pList, x)) {
-			if (x != nStart) {
+			if (!lFirst) {
 				ring_string_add_gc(((VM *)pPointer)->pRingState, pString, "\n");
 			}
+			lFirst = RING_FALSE;
 			ring_string_add_gc(((VM *)pPointer)->pRingState, pString, ring_list_getstring(pList, x));
 		} else if (ring_list_isnumber(pList, x)) {
-			if (x != nStart) {
+			if (!lFirst) {
 				ring_string_add_gc(((VM *)pPointer)->pRingState, pString, "\n");
 			}
+			lFirst = RING_FALSE;
 			ring_vm_numtostring((VM *)pPointer, ring_list_getdouble(pList, x), cStr);
 			ring_string_add_gc(((VM *)pPointer)->pRingState, pString, cStr);
 		}
