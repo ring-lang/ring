@@ -1,0 +1,22 @@
+Start
+
+eval Line (1) Error (C27) : Syntax Error!
+
+eval errors count : 1 
+
+eval Line (1) Error (C27) : Syntax Error!
+
+eval errors count : 1 
+
+eval Line (1) Error (C27) : Syntax Error!
+
+eval errors count : 1 
+bad1 failed (expected): Error (R3) : Calling Function without definition: bad1
+bad3 failed (expected): Error (R3) : Calling Function without definition: bad3
+
+eval Line (1) Error (C27) : Syntax Error!
+
+eval errors count : 1 
+another eval works
+myf failed (expected): Error (R3) : Calling Function without definition: myf
+Done
