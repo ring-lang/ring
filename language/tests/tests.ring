@@ -994,6 +994,8 @@ aTests = [
 	[ :name = "Using References (Part 137)", :Command = "ring references/refandlists1.ring" ],
 	[ :name = "Using References (Part 138)", :Command = "ring references/refandlists2.ring" ],
 	[ :name = "Using References (Part 139)", :Command = "ring references/refandlists3.ring" ],
+	[ :name = "Using References (Part 140)", :Command = "ring references/cyclecopy.ring" ],
+	[ :name = "Using References (Part 141)", :Command = "ring references/cycledelete.ring" ],
 	[ :name = "Memory Usage (Part 1)", :Command = "ring memory/ismempool.ring" ],
 	[ :name = "Memory Usage (Part 2)", :Command = "ring memory/leak1.ring" ],
 	[ :name = "Memory Usage (Part 3)", :Command = "ring memory/leak2.ring" ],
