@@ -12,7 +12,7 @@ Type: unsigned int
 x,lFound
 ring_vm_assignment
 Type: List *
-pVar,*pList
+pVar,*pList,*pTempList
 Type: String *
 pStr1, *pString
 Type: double

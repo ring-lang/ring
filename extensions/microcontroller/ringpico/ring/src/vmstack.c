@@ -153,7 +153,7 @@ void ring_vm_loadaddress(VM *pVM) {
 }
 
 void ring_vm_assignment(VM *pVM) {
-	List *pVar, *pList;
+	List *pVar, *pList, *pTempList;
 	String *pStr1, *pString;
 	double nNum1;
 	Item *pItem;
@@ -251,19 +251,27 @@ void ring_vm_assignment(VM *pVM) {
 				if (RING_VAR_GETLIST((List *)RING_VM_STACK_READP) == pVar) {
 					return;
 				}
+				pTempList = NULL;
 				if (ring_list_isref_gc(pVM->pRingState, pVar) ||
 				    ring_list_iscopybyref_gc(pVM->pRingState, pVar)) {
 					pList = pVar;
-				} else {
+				} else if (nBeforeEqual == OP_EQUAL) {
 					/* We use (Temp) List - to avoid problems when coping from parent list to child
 					 * list */
-					pList = ring_list_new_gc(pVM->pRingState, RING_ZERO);
-					ring_vm_listcopy(pVM, pList, pVar);
+					pTempList = ring_list_new_gc(pVM->pRingState, RING_ZERO);
+					ring_vm_listcopy(pVM, pTempList, pVar);
+					pList = pTempList;
+				} else {
+					/* Operators like += and -= don't use the copy */
+					pList = NULL;
 				}
 				pVar = (List *)RING_VM_STACK_READP;
 				RING_VM_STACK_POP;
 				/* Check Before Assignment */
 				if (ring_vm_gc_checkbeforeassignment(pVM, pVar)) {
+					if (pTempList != NULL) {
+						ring_list_delete_gc(pVM->pRingState, pTempList);
+					}
 					return;
 				}
 				if (nBeforeEqual == OP_EQUAL) {
