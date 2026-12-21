@@ -11,7 +11,7 @@ Type: List *
 pStackList
 ring_vm_eval
 Type: unsigned int
-nPC,nCont,nLastPC,nRunVM,x,nSize,nMark,nIns,lUpdate
+nPC,nCont,nLastPC,nRunVM,x,nSize,nMark,nIns,lUpdate,nFunctions,nClasses,nPackages
 Type: unsigned int
 aPara[2]
 Type: Scanner *

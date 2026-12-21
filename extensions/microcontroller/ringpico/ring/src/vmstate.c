@@ -559,8 +559,13 @@ void ring_vmstate_deleteforbraces(void *pState, void *pMemory) {
 }
 
 void ring_vm_backstate(VM *pVM, List *pList, unsigned int nToSize) {
-	while (ring_list_getsize(pList) > nToSize) {
-		ring_list_deleteitem_gc(pVM->pRingState, pList, ring_list_getsize(pList));
+	if (ring_list_getsize(pList) > nToSize) {
+		while (ring_list_getsize(pList) > nToSize) {
+			ring_list_deleteitem_gc(pVM->pRingState, pList, ring_list_getsize(pList));
+		}
+		if (ring_list_gethashtable(pList) != NULL) {
+			ring_list_genhashtable2_gc(pVM->pRingState, pList);
+		}
 	}
 }
 

@@ -93,7 +93,7 @@ RING_API void ring_vm_runcode(VM *pVM, const char *cStr) {
 /* Eval Functions */
 
 int ring_vm_eval(VM *pVM, const char *cStr) {
-	unsigned int nPC, nCont, nLastPC, nRunVM, x, nSize, nMark, nIns, lUpdate;
+	unsigned int nPC, nCont, nLastPC, nRunVM, x, nSize, nMark, nIns, lUpdate, nFunctions, nClasses, nPackages;
 	unsigned int aPara[2];
 	Scanner *pScanner;
 	List *pIR;
@@ -118,6 +118,9 @@ int ring_vm_eval(VM *pVM, const char *cStr) {
 	aPara[0] = nLastPC;
 	aPara[1] = ring_list_getsize(pVM->pFunctionsMap) + ring_list_getsize(pVM->pClassesMap) +
 		   ring_list_getsize(pVM->pPackagesMap) + ring_list_getsize(pVM->pPCBlockFlag);
+	nFunctions = ring_list_getsize(pVM->pFunctionsMap);
+	nClasses = ring_list_getsize(pVM->pClassesMap);
+	nPackages = ring_list_getsize(pVM->pPackagesMap);
 	/* Call Parser */
 	if (nCont == 1) {
 		pVM->pRingState->lNoLineNumber = 1;
@@ -195,6 +198,11 @@ int ring_vm_eval(VM *pVM, const char *cStr) {
 		*/
 	}
 	/* Clean Memory */
+	if ((nCont == 1) && (nRunVM == 0)) {
+		ring_vm_backstate(pVM, pVM->pFunctionsMap, nFunctions);
+		ring_vm_backstate(pVM, pVM->pClassesMap, nClasses);
+		ring_vm_backstate(pVM, pVM->pPackagesMap, nPackages);
+	}
 	ring_scanner_delete(pScanner);
 	/*
 	**  Since we may have a Syntax Error, We must delete the generated code
