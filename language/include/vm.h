@@ -197,6 +197,7 @@ typedef struct VM {
 	unsigned int lFullStringToNum : 1;
 	unsigned int lSubStringToNumError : 1;
 	unsigned int lOptionalLoop : 1;
+	unsigned int lInsideCFunc : 1;
 	Item aStack[RING_VM_STACK_SIZE];
 	FuncCall aFuncCall[RING_VM_STACK_SIZE];
 	List aScopes[RING_VM_STACK_SIZE];

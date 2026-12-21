@@ -4,7 +4,7 @@
 
 RING_API void ring_vm_error(VM *pVM, const char *cStr) {
 	/* Check if we have active error */
-	if (pVM->lActiveError) {
+	if ((pVM->lActiveError) || (pVM->lInsideCFunc && pVM->lActiveCatch)) {
 		return;
 	}
 	pVM->lActiveError = RING_TRUE;

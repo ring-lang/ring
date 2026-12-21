@@ -202,6 +202,7 @@ void ring_vm_call(VM *pVM) {
 RING_API void ring_vm_call2(VM *pVM) {
 	List *pList;
 	FuncCall *pFuncCall;
+	unsigned int lInsideCFunc;
 	pFuncCall = RING_VM_LASTFUNCCALL;
 	pFuncCall->nStatus = RING_FUNCSTATUS_CALL;
 	/* Restore nLoadAddressScope from pFuncCall */
@@ -248,7 +249,10 @@ RING_API void ring_vm_call2(VM *pVM) {
 		/* Enable C Pointer Type Check */
 		pVM->lIgnoreCPointerTypeCheck = 0;
 		/* Call Function */
+		lInsideCFunc = pVM->lInsideCFunc;
+		pVM->lInsideCFunc = RING_TRUE;
 		pFuncCall->pFunc(pVM);
+		pVM->lInsideCFunc = lInsideCFunc;
 		/* After calling a C function */
 		ring_vm_aftercfunction(pVM, pFuncCall);
 	}

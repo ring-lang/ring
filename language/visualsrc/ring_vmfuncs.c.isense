@@ -18,6 +18,8 @@ Type: List *
 pList
 Type: FuncCall *
 pFuncCall
+Type: unsigned int
+lInsideCFunc
 ring_vm_aftercfunction
 ring_vm_preparecallmethod
 Type: List *

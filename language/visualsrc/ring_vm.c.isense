@@ -365,6 +365,8 @@ Type: ObjState
 aObjState[RING_VM_STACK_SIZE]
 Type: ObjState
 aBeforeObjState[RING_VM_STACK_SIZE]
+Type: unsigned int
+lOptionalLoop: 1
 END:
 Type: VM
 struct VM

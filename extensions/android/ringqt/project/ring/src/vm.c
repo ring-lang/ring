@@ -204,6 +204,8 @@ VM *ring_vm_new(RingState *pRingState) {
 	pVM->lOptionalLoop = 0;
 	/* Use to register the PC when we stop the VM */
 	pVM->nPausePC = 1;
+	/* Flag that we are inside a C function */
+	pVM->lInsideCFunc = 0;
 	/* Tracked List of Variables - Each variable is a pointer to a List item */
 	pVM->pTrackedVariables = ring_list_new_gc(pVM->pRingState, RING_ZERO);
 	/* List of literals - Used when translating C functions */
