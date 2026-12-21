@@ -1224,9 +1224,9 @@ int ring_parser_stmt(Parser *pParser) {
 
 int ring_parser_paralist(Parser *pParser) {
 	int nStart, nParaCount, lDuplication;
+	unsigned int nTokenSize;
 	const char *cToken, *cArguments;
 	char *cPos;
-	char cChar;
 	/* Check ( */
 	nStart = 0;
 	nParaCount = 0;
@@ -1266,26 +1266,18 @@ int ring_parser_paralist(Parser *pParser) {
 				}
 				/* Check Duplication */
 				cArguments = ring_parser_icg_getlaststring(pParser);
-				lDuplication = (strcmp(cToken, cArguments) == 0);
-				if (!lDuplication) {
-					cPos = ring_general_find3((char *)cArguments, strlen(cArguments),
-								  (char *)cToken, strlen(cToken));
-					if (cPos != NULL) {
-						cChar = cPos[strlen(cToken)];
-						/* We must get space after the argument or \0 character */
-						if ((cChar == ' ') || (cChar == '\0')) {
-							if (cPos == cArguments) {
-								lDuplication = 1;
-							} else {
-								/* We must have space before the argument (We already
-								 * know it's not the first) */
-								cPos--;
-								if (cPos[0] == ' ') {
-									lDuplication = 1;
-								}
-							}
-						}
+				/* Check String */
+				nTokenSize = strlen(cToken);
+				lDuplication = RING_FALSE;
+				cPos = (char *)cArguments;
+				while ((cPos = ring_general_find3(cPos, strlen(cPos), (char *)cToken, nTokenSize)) !=
+				       NULL) {
+					if (((cPos == cArguments) || (cPos[-1] == ' ')) &&
+					    ((cPos[nTokenSize] == ' ') || (cPos[nTokenSize] == '\0'))) {
+						lDuplication = RING_TRUE;
+						break;
 					}
+					cPos++;
 				}
 				if (lDuplication) {
 					ring_parser_error(pParser, RING_PARSER_ERROR_ARGREDEFINE);

@@ -29,8 +29,6 @@ Type: const char *
 cToken, *cArguments
 Type: char *
 cPos
-Type: char
-cChar
 ring_parser_list
 ring_parser_epsilon
 ring_parser_passepsilon
