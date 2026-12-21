@@ -638,6 +638,10 @@ Natural code.</p>
 <span id="index-10"></span><h2>BraceError() Method<a class="headerlink" href="#braceerror-method" title="Permalink to this heading"></a></h2>
 <p>The next examples demonstrates how to use the “BraceError” method to handle errors when accessing
 the object using braces {}.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>BraceError() doesn’t handle errors caused by creating a new object or using braces to access a nonexistent object.</p>
+</div>
 <p>Example:</p>
 <div class="highlight-ring notranslate"><div class="highlight"><pre><span></span><span class="kd">func</span> <span class="nf">main</span>
         <span class="n">o1</span> <span class="o">=</span> <span class="kp">new</span> <span class="nc">point</span> <span class="p">{</span>

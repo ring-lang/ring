@@ -493,6 +493,8 @@ BraceError() Method
 The next examples demonstrates how to use the "BraceError" method to handle errors when accessing
 the object using braces {}.
 
+.. note:: BraceError() doesn't handle errors caused by creating a new object or using braces to access a nonexistent object.
+
 Example:
 
 .. code-block:: ring
