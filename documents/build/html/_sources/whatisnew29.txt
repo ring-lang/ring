@@ -311,6 +311,7 @@ More Improvements
 * Ring Compiler - ring_parser_factor() - Assignment inside Braces - Check RHS output
 * Ring Compiler - ring_parser_paralist() - Support Multi-line Parameters
 * Ring Compiler - ring_parser_paralist() - Check parentheses count
+* Ring Compiler - ring_parser_paralist() - Check for duplicates accurately
 * Ring Compiler - ring_parser_expr() - Generate error messages for previously unreported cases
 * Ring Compiler - Using a left parenthesis after a right brace/bracket starts a new expression
 * Ring Compiler - Assignment - Check number of factors parsed in the active expression
