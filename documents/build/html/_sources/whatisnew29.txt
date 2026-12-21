@@ -328,6 +328,7 @@ More Improvements
 * Ring VM - ring_vm_gc_killreference() - Use: ring_vm_gc_setfreefunc()
 * Ring VM - ring_vm_delete() - Use: ring_vm_gc_removelistprotection()
 * Ring VM - ring_vm_delete() - Delete argument cache before deleting the tracked variables
+* Ring VM - ring_vm_delete() - Clean references in the pDeleteLater list
 * Ring VM - ring_vm_api_newlistusingblocks() - Better code
 * Ring VM - ring_vm_restorestate() - Better Code
 * Ring VM - ring_vm_loadfunc2() - Better Code
