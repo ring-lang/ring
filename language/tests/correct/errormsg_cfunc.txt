@@ -1,0 +1,12 @@
+Start
+one
+Error in parameter, not pointer!
+two
+Error in parameter, not pointer!
+three
+Error in parameter, not pointer!
+four
+Error (R1) : Can't divide by zero
+five
+ERROR
+Done
