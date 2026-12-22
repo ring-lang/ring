@@ -125,9 +125,9 @@ RING_API int ring_state_runfile(RingState *pRingState, char *cFileName) {
 	RING_FILE pFile;
 	char cStartup[RING_SMALLBUF];
 	char cFileName2[RING_PATHSIZE];
-	int lCont, lRunVM, lFreeFilesList, x, nSize;
-	int c;
-	lFreeFilesList = 0;
+	int lCont, lRunVM, lFreeFilesList, x, nSize, c;
+	c = RING_ZERO;
+	lFreeFilesList = RING_FALSE;
 	/* Check Path Size */
 	if (strlen(cFileName) > RING_PATHLIMIT) {
 		printf("%s %s %s %d \n", RING_CANTOPENFILE, cFileName, RING_VERYLONGPATH, RING_PATHLIMIT);
@@ -352,9 +352,9 @@ RING_API void ring_state_runbytecode(RingState *pRingState) {
 RING_API int ring_state_runstring(RingState *pRingState, char *cString) {
 	Scanner *pScanner;
 	const char *cFileName = "runstring";
-	int x, lCont, lRunVM, lFreeFilesList, nFileSize;
-	int c;
-	lFreeFilesList = 0;
+	int c, x, lCont, lRunVM, lFreeFilesList, nFileSize;
+	lFreeFilesList = RING_FALSE;
+	c = RING_ZERO;
 	/* Check file */
 	if (pRingState->pRingFilesList == NULL) {
 		pRingState->pRingFilesList = ring_list_new_gc(pRingState, RING_ZERO);

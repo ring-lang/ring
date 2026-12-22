@@ -308,7 +308,6 @@ Type: char *
 cFileName
 Type: RING_FILE
 fp
-c
 Type: unsigned int
 x,nSize,nLine,lEnableTokensOutput,nTokensCount,nKeyword
 Type: char
@@ -319,6 +318,7 @@ Type: char
 cFileName3[RING_PATHSIZE]
 Type: List *
 pList
+c
 ring_scanner_setandgenendofline
 ring_scanner_readtwoparameters
 Type: unsigned int

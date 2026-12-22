@@ -155,8 +155,7 @@ cStartup
 Type: char
 cFileName2[RING_PATHSIZE]
 Type: int
-lCont,lRunVM,lFreeFilesList,x,nSize
-c
+lCont,lRunVM,lFreeFilesList,x,nSize,c
 ring_state_runobjectfile
 ring_state_runobjectstring
 ring_state_runprogram
@@ -175,8 +174,7 @@ pScanner
 Type: const char *
 cFileName
 Type: int
-x,lCont,lRunVM,lFreeFilesList,nFileSize
-c
+c,x,lCont,lRunVM,lFreeFilesList,nFileSize
 ring_state_exit
 ring_state_cgiheader
 ring_state_main

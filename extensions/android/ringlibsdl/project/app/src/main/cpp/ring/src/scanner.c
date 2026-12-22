@@ -697,6 +697,7 @@ void ring_scanner_loadsyntax(Scanner *pScanner) {
 	char cCurrentDir[RING_PATHSIZE];
 	char cFileName3[RING_PATHSIZE];
 	List *pList;
+	c = RING_ZERO;
 	lEnableTokensOutput = pScanner->lEnableTokensOutput;
 	cFileName = ring_string_get(pScanner->pActiveToken);
 	/* Check File Name/Path size */
