@@ -288,6 +288,8 @@ Type: char **
 keys
 Type: long *
 idx
+Type: unsigned int *
+sizes
 Type: long
 i,count
 ring_list_binarysearchnum_gc

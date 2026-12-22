@@ -938,6 +938,7 @@ RING_API void ring_list_sortstr_gc(void *pState, List *pList, long low, long hig
 	List *pList2, *pList3;
 	char **keys;
 	long *idx;
+	unsigned int *sizes;
 	long i, count;
 	count = ring_list_getsize(pList);
 	if (count <= 1) {
@@ -947,9 +948,16 @@ RING_API void ring_list_sortstr_gc(void *pState, List *pList, long low, long hig
 	keys = (char **)ring_state_malloc(pState, count * sizeof(char *));
 	idx = (long *)ring_state_malloc(pState, count * sizeof(long));
 	;
+	sizes = (unsigned int *)ring_state_malloc(pState, count * sizeof(unsigned int));
 	for (i = 0; i < count; i++) {
-		keys[i] = ring_string_strdup_gc(
-		    pState, ring_list_getstringcolumn_gc(pState, pList, i + 1, nColumn, cAttribute));
+		if (ring_list_isstring_gc(pState, pList, i + 1)) {
+			sizes[i] = ring_list_getstringsize_gc(pState, pList, i + 1);
+		} else {
+			sizes[i] = RING_ZERO;
+		}
+		keys[i] = (char *)ring_state_malloc(pState, sizes[i] + 1);
+		memcpy(keys[i], ring_list_getstringcolumn_gc(pState, pList, i + 1, nColumn, cAttribute), sizes[i]);
+		keys[i][sizes[i]] = '\0';
 		idx[i] = i;
 	}
 	/* Sort index array */
@@ -960,7 +968,7 @@ RING_API void ring_list_sortstr_gc(void *pState, List *pList, long low, long hig
 	pList2 = ring_list_new_gc(pState, 0);
 	for (i = 0; i < count; i++) {
 		if (nColumn == 0) {
-			ring_list_setstring_gc(pState, pList, i + 1, keys[idx[i]]);
+			ring_list_setstring2_gc(pState, pList, i + 1, keys[idx[i]], sizes[idx[i]]);
 		} else {
 			pList3 = ring_list_newlist_gc(pState, pList2);
 			ring_list_swaptwolists_gc(pState, pList3, ring_list_getlist(pList, idx[i] + 1));
@@ -976,6 +984,7 @@ RING_API void ring_list_sortstr_gc(void *pState, List *pList, long low, long hig
 	}
 	ring_state_free(pState, keys);
 	ring_state_free(pState, idx);
+	ring_state_free(pState, sizes);
 }
 
 RING_API unsigned int ring_list_binarysearchnum_gc(void *pState, List *pList, double nNum1, unsigned int nColumn,
