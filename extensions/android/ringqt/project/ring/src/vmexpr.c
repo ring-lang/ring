@@ -706,11 +706,10 @@ void ring_vm_bitand(VM *pVM) {
 		nNum1 = RING_VM_STACK_READN;
 		RING_VM_STACK_POP;
 		if (RING_VM_STACK_ISNUMBER) {
-			RING_VM_STACK_SETNVALUE((RING_LONGLONG)nNum1 & (RING_LONGLONG)(RING_VM_STACK_READN));
+			nNum2 = RING_VM_STACK_READN;
 		} else if (RING_VM_STACK_ISSTRING) {
 			nNum2 = ring_vm_stringtonum(pVM, RING_VM_STACK_READC);
 			RING_VM_RETURNIFACTIVECATCH;
-			RING_VM_STACK_SETNVALUE(((RING_LONGLONG)nNum1 & (RING_LONGLONG)nNum2));
 		} else if (RING_VM_STACK_ISPOINTER) {
 			ring_vm_exprnpoo(pVM, "&", nNum1);
 			return;
@@ -723,18 +722,23 @@ void ring_vm_bitand(VM *pVM) {
 		}
 		RING_VM_STACK_POP;
 		if (RING_VM_STACK_ISNUMBER) {
-			RING_VM_STACK_SETNVALUE(((RING_LONGLONG)nNum1 & (RING_LONGLONG)(RING_VM_STACK_READN)));
+			nNum2 = RING_VM_STACK_READN;
 		} else if (RING_VM_STACK_ISSTRING) {
 			nNum2 = ring_vm_stringtonum(pVM, RING_VM_STACK_READC);
 			RING_VM_RETURNIFACTIVECATCH;
-			RING_VM_STACK_SETNVALUE(((RING_LONGLONG)nNum1 & (RING_LONGLONG)nNum2));
 		} else if (RING_VM_STACK_ISPOINTER) {
 			ring_vm_exprspoo(pVM, "&", ring_string_get(pStr1), ring_string_size(pStr1));
 			return;
 		}
 	} else if (RING_VM_STACK_ISPOINTER) {
 		ring_vm_exprppoo(pVM, "&");
+		return;
 	}
+	if (RING_VM_OUTOFINT64(nNum1) || RING_VM_OUTOFINT64(nNum2)) {
+		ring_vm_error(pVM, RING_VM_ERROR_VALUEERROR);
+		return;
+	}
+	RING_VM_STACK_SETNVALUE((RING_LONGLONG)nNum1 & (RING_LONGLONG)nNum2);
 }
 
 void ring_vm_bitor(VM *pVM) {
@@ -745,11 +749,10 @@ void ring_vm_bitor(VM *pVM) {
 		nNum1 = RING_VM_STACK_READN;
 		RING_VM_STACK_POP;
 		if (RING_VM_STACK_ISNUMBER) {
-			RING_VM_STACK_SETNVALUE(((RING_LONGLONG)nNum1 | (RING_LONGLONG)(RING_VM_STACK_READN)));
+			nNum2 = RING_VM_STACK_READN;
 		} else if (RING_VM_STACK_ISSTRING) {
 			nNum2 = ring_vm_stringtonum(pVM, RING_VM_STACK_READC);
 			RING_VM_RETURNIFACTIVECATCH;
-			RING_VM_STACK_SETNVALUE(((RING_LONGLONG)nNum1 | (RING_LONGLONG)nNum2));
 		} else if (RING_VM_STACK_ISPOINTER) {
 			ring_vm_exprnpoo(pVM, "|", nNum1);
 			return;
@@ -762,18 +765,23 @@ void ring_vm_bitor(VM *pVM) {
 		}
 		RING_VM_STACK_POP;
 		if (RING_VM_STACK_ISNUMBER) {
-			RING_VM_STACK_SETNVALUE(((RING_LONGLONG)nNum1 | (RING_LONGLONG)(RING_VM_STACK_READN)));
+			nNum2 = RING_VM_STACK_READN;
 		} else if (RING_VM_STACK_ISSTRING) {
 			nNum2 = ring_vm_stringtonum(pVM, RING_VM_STACK_READC);
 			RING_VM_RETURNIFACTIVECATCH;
-			RING_VM_STACK_SETNVALUE(((RING_LONGLONG)nNum1 | (RING_LONGLONG)nNum2));
 		} else if (RING_VM_STACK_ISPOINTER) {
 			ring_vm_exprspoo(pVM, "|", ring_string_get(pStr1), ring_string_size(pStr1));
 			return;
 		}
 	} else if (RING_VM_STACK_ISPOINTER) {
 		ring_vm_exprppoo(pVM, "|");
+		return;
 	}
+	if (RING_VM_OUTOFINT64(nNum1) || RING_VM_OUTOFINT64(nNum2)) {
+		ring_vm_error(pVM, RING_VM_ERROR_VALUEERROR);
+		return;
+	}
+	RING_VM_STACK_SETNVALUE((RING_LONGLONG)nNum1 | (RING_LONGLONG)nNum2);
 }
 
 void ring_vm_bitshl(VM *pVM) { ring_vm_bitshift(pVM, "<<"); }
@@ -816,6 +824,10 @@ void ring_vm_bitshift(VM *pVM, const char *cOperator) {
 		ring_vm_exprppoo(pVM, cOperator);
 		return;
 	}
+	if (RING_VM_OUTOFINT64(nNum1) || RING_VM_OUTOFINT64(nNum2)) {
+		ring_vm_error(pVM, RING_VM_ERROR_VALUEERROR);
+		return;
+	}
 	if (nNum1 < 0) {
 		ring_vm_error(pVM, RING_VM_ERROR_VALUEERROR);
 	} else if (nNum1 == 0) {
@@ -824,7 +836,8 @@ void ring_vm_bitshift(VM *pVM, const char *cOperator) {
 		RING_VM_STACK_SETNVALUE(0.0);
 	} else {
 		if (strcmp(cOperator, "<<") == 0) {
-			RING_VM_STACK_SETNVALUE((RING_LONGLONG)((RING_UNSIGNEDLONGLONG)nNum2 << (RING_LONGLONG)nNum1));
+			RING_VM_STACK_SETNVALUE(
+			    (RING_LONGLONG)((RING_UNSIGNEDLONGLONG)(RING_LONGLONG)nNum2 << (RING_LONGLONG)nNum1));
 		} else {
 			RING_VM_STACK_SETNVALUE(((RING_LONGLONG)nNum2 >> (RING_LONGLONG)nNum1));
 		}
@@ -839,11 +852,10 @@ void ring_vm_bitxor(VM *pVM) {
 		nNum1 = RING_VM_STACK_READN;
 		RING_VM_STACK_POP;
 		if (RING_VM_STACK_ISNUMBER) {
-			RING_VM_STACK_SETNVALUE(((RING_LONGLONG)nNum1 ^ (RING_LONGLONG)(RING_VM_STACK_READN)));
+			nNum2 = RING_VM_STACK_READN;
 		} else if (RING_VM_STACK_ISSTRING) {
 			nNum2 = ring_vm_stringtonum(pVM, RING_VM_STACK_READC);
 			RING_VM_RETURNIFACTIVECATCH;
-			RING_VM_STACK_SETNVALUE(((RING_LONGLONG)nNum1 ^ (RING_LONGLONG)nNum2));
 		} else if (RING_VM_STACK_ISPOINTER) {
 			ring_vm_exprnpoo(pVM, "^", nNum1);
 			return;
@@ -856,33 +868,42 @@ void ring_vm_bitxor(VM *pVM) {
 		}
 		RING_VM_STACK_POP;
 		if (RING_VM_STACK_ISNUMBER) {
-			RING_VM_STACK_SETNVALUE(((RING_LONGLONG)nNum1 ^ (RING_LONGLONG)(RING_VM_STACK_READN)));
+			nNum2 = RING_VM_STACK_READN;
 		} else if (RING_VM_STACK_ISSTRING) {
 			nNum2 = ring_vm_stringtonum(pVM, RING_VM_STACK_READC);
 			RING_VM_RETURNIFACTIVECATCH;
-			RING_VM_STACK_SETNVALUE(((RING_LONGLONG)nNum1 ^ (RING_LONGLONG)nNum2));
 		} else if (RING_VM_STACK_ISPOINTER) {
 			ring_vm_exprspoo(pVM, "^", ring_string_get(pStr1), ring_string_size(pStr1));
 			return;
 		}
 	} else if (RING_VM_STACK_ISPOINTER) {
 		ring_vm_exprppoo(pVM, "^");
+		return;
 	}
+	if (RING_VM_OUTOFINT64(nNum1) || RING_VM_OUTOFINT64(nNum2)) {
+		ring_vm_error(pVM, RING_VM_ERROR_VALUEERROR);
+		return;
+	}
+	RING_VM_STACK_SETNVALUE((RING_LONGLONG)nNum1 ^ (RING_LONGLONG)nNum2);
 }
 
 void ring_vm_bitnot(VM *pVM) {
 	double nNum1;
 	RING_LIST_CHECKOPERATIONONSUBLIST;
 	if (RING_VM_STACK_ISNUMBER) {
-		RING_VM_STACK_SETNVALUE(~(RING_LONGLONG)RING_VM_STACK_READN);
+		nNum1 = RING_VM_STACK_READN;
 	} else if (RING_VM_STACK_ISSTRING) {
 		nNum1 = ring_vm_stringtonum(pVM, RING_VM_STACK_READC);
 		RING_VM_RETURNIFACTIVECATCH;
-		RING_VM_STACK_SETNVALUE(~(RING_LONGLONG)nNum1);
 	} else if (RING_VM_STACK_ISPOINTER) {
 		ring_vm_exprnpoo(pVM, "~", RING_NOVALUE);
 		return;
 	}
+	if (RING_VM_OUTOFINT64(nNum1)) {
+		ring_vm_error(pVM, RING_VM_ERROR_VALUEERROR);
+		return;
+	}
+	RING_VM_STACK_SETNVALUE(~(RING_LONGLONG)nNum1);
 }
 
 RING_API char *ring_vm_numtostring(VM *pVM, double nNum1, char *cStr) {
