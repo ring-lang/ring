@@ -1,0 +1,10 @@
+Start
+Error: 5 & big
+Error: big | 1
+Error: n ^ 1
+Error: ~i
+Error: 1 << n
+1024
+128
+2
+Done
