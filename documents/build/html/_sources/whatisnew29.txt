@@ -297,6 +297,8 @@ Better Functions
 * List2Str() function - Better handling for empty lists and nested lists
 * Eval() function - Clean up defined functions, classes, and packages if a syntax error occurs
 * RingVM_CallFunc() function - Support usage from inside Eval()
+* Ring_State_FileTokens() function - Support reusing the same state multiple times
+* Ring_State_StringTokens() function - Support reusing the same state multiple times
 * NaturalLib - EndCommand() method - Check the index value before usage
 
 .. index::
