@@ -830,7 +830,7 @@ void ring_vm_file_dir(void *pPointer) {
 				if (strcmp(pDirent->d_name, ".") != 0 && strcmp(pDirent->d_name, "..") != 0) {
 					pList2 = ring_list_newlist_gc(((VM *)pPointer)->pRingState, pList);
 					ring_list_addstring_gc(((VM *)pPointer)->pRingState, pList2, pDirent->d_name);
-					if ((fstatat(nFd, pDirent->d_name, &st, 0) == 0) && S_ISDIR(st.st_mode)) {
+					if ((fstatat(nFD, pDirent->d_name, &st, 0) == 0) && S_ISDIR(st.st_mode)) {
 						ring_list_adddouble_gc(((VM *)pPointer)->pRingState, pList2,
 								       RING_TRUEF);
 					} else {
