@@ -1,0 +1,8 @@
+Start
+5
+5
+
+
+Error (E9) : Can't open file no_such_file_xyz.ring 
+0
+Done

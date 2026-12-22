@@ -281,6 +281,7 @@ aTests = [
 	[ :name = "Eval() Function (Part 36)", :Command = "ring eval/evalinscope.ring" ],
 	[ :name = "Eval() Function (Part 37)", :Command = "ring eval/privateineval.ring" ],
 	[ :name = "Eval() Function (Part 38)", :Command = "ring eval/evalerror.ring" ],
+	[ :name = "Eval() Function (Part 39)", :Command = "ring eval/state4.ring" ],
 	[ :name = "Using Self (Part 1)"	, :Command = "ring self/self1.ring" ],
 	[ :name = "Using Self (Part 2)"	, :Command = "ring self/self2.ring" ],
 	[ :name = "Using Self (Part 3)"	, :Command = "ring self/self3.ring" ],
