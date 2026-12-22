@@ -788,6 +788,7 @@ aTests = [
 	[ :name = "General Tests (Part 251)", :Command = "ring general/nanlistindex.ring" ],
 	[ :name = "General Tests (Part 252)", :Command = "ring general/hexfirstdigit.ring" ],
 	[ :name = "General Tests (Part 253)", :Command = "ring general/adddays.ring" ],
+	[ :name = "General Tests (Part 254)", :Command = "ring general/compoundbitassignment.ring" ],
 	[ :name = "Using lists during definition (Part 1)", :Command = "ring listsduringdef/usinglistduringdef.ring" ],
 	[ :name = "Using lists during definition (Part 2)", :Command = "ring listsduringdef/usinglistduringdef2.ring" ],
 	[ :name = "Using lists during definition (Part 3)", :Command = "ring listsduringdef/usinglistduringdef3.ring" ],
