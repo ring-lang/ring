@@ -52,7 +52,7 @@ Type: String *
 pString
 Type: char
 cStr[RING_MEDIUMBUF]
-Type: int
+Type: RING_LONGLONG
 nOutput
 Type: List *
 pObj
@@ -63,7 +63,7 @@ Type: String *
 pString
 Type: char
 cStr[RING_MEDIUMBUF]
-Type: int
+Type: RING_LONGLONG
 nOutput
 Type: List *
 pObj

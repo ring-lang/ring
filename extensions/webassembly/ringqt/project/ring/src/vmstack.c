@@ -483,9 +483,15 @@ void ring_vm_setreference(VM *pVM) {
 void ring_vm_beforeequallist(VM *pVM, List *pVar, double nNum1, int nBeforeEqual) {
 	String *pString;
 	char cStr[RING_MEDIUMBUF];
-	int nOutput;
+	RING_LONGLONG nOutput;
 	List *pObj;
 	const char *cOP;
+	if ((nBeforeEqual >= OP_BITANDEQUAL) && (nBeforeEqual <= OP_SHREQUAL) && RING_VAR_ISNUMBER(pVar)) {
+		if (RING_VM_OUTOFINT64(nNum1) || RING_VM_OUTOFINT64(RING_VAR_GETNUMBER(pVar))) {
+			ring_vm_error(pVM, RING_VM_ERROR_VALUEERROR);
+			return;
+		}
+	}
 	if (RING_VAR_ISNUMBER(pVar)) {
 		switch (nBeforeEqual) {
 		case OP_PLUSEQUAL:
@@ -512,13 +518,16 @@ void ring_vm_beforeequallist(VM *pVM, List *pVar, double nNum1, int nBeforeEqual
 			RING_VAR_SETNUMBER_GC(pVM->pRingState, pVar, fmod(RING_VAR_GETNUMBER(pVar), nNum1));
 			break;
 		case OP_BITANDEQUAL:
-			RING_VAR_SETNUMBER_GC(pVM->pRingState, pVar, (int)RING_VAR_GETNUMBER(pVar) & (int)nNum1);
+			RING_VAR_SETNUMBER_GC(pVM->pRingState, pVar,
+					      (double)((RING_LONGLONG)RING_VAR_GETNUMBER(pVar) & (RING_LONGLONG)nNum1));
 			break;
 		case OP_BITOREQUAL:
-			RING_VAR_SETNUMBER_GC(pVM->pRingState, pVar, (int)RING_VAR_GETNUMBER(pVar) | (int)nNum1);
+			RING_VAR_SETNUMBER_GC(pVM->pRingState, pVar,
+					      (double)((RING_LONGLONG)RING_VAR_GETNUMBER(pVar) | (RING_LONGLONG)nNum1));
 			break;
 		case OP_BITXOREQUAL:
-			RING_VAR_SETNUMBER_GC(pVM->pRingState, pVar, (int)RING_VAR_GETNUMBER(pVar) ^ (int)nNum1);
+			RING_VAR_SETNUMBER_GC(pVM->pRingState, pVar,
+					      (double)((RING_LONGLONG)RING_VAR_GETNUMBER(pVar) ^ (RING_LONGLONG)nNum1));
 			break;
 		case OP_SHLEQUAL:
 			/* Check values */
@@ -529,7 +538,7 @@ void ring_vm_beforeequallist(VM *pVM, List *pVar, double nNum1, int nBeforeEqual
 			} else if (nNum1 >= (sizeof(RING_LONGLONG) * RING_BYTEBITS)) {
 				RING_VAR_SETNUMBER_GC(pVM->pRingState, pVar, RING_ZERO);
 			} else {
-				nOutput = (RING_LONGLONG)((RING_UNSIGNEDLONGLONG)RING_VAR_GETNUMBER(pVar)
+				nOutput = (RING_LONGLONG)((RING_UNSIGNEDLONGLONG)(RING_LONGLONG)RING_VAR_GETNUMBER(pVar)
 							  << (RING_LONGLONG)nNum1);
 				RING_VAR_SETNUMBER_GC(pVM->pRingState, pVar, (double)nOutput);
 			}
@@ -567,9 +576,15 @@ void ring_vm_beforeequallist(VM *pVM, List *pVar, double nNum1, int nBeforeEqual
 void ring_vm_beforeequalitem(VM *pVM, Item *pItem, double nNum1, int nBeforeEqual) {
 	String *pString;
 	char cStr[RING_MEDIUMBUF];
-	int nOutput;
+	RING_LONGLONG nOutput;
 	List *pObj;
 	const char *cOP;
+	if ((nBeforeEqual >= OP_BITANDEQUAL) && (nBeforeEqual <= OP_SHREQUAL) && ring_item_isdouble(pItem)) {
+		if (RING_VM_OUTOFINT64(nNum1) || RING_VM_OUTOFINT64(ring_item_getdouble(pItem))) {
+			ring_vm_error(pVM, RING_VM_ERROR_VALUEERROR);
+			return;
+		}
+	}
 	if (ring_item_isdouble(pItem)) {
 		switch (nBeforeEqual) {
 		case OP_PLUSEQUAL:
@@ -596,13 +611,19 @@ void ring_vm_beforeequalitem(VM *pVM, Item *pItem, double nNum1, int nBeforeEqua
 			ring_item_setdouble_gc(pVM->pRingState, pItem, fmod(ring_item_getdouble(pItem), nNum1));
 			break;
 		case OP_BITANDEQUAL:
-			ring_item_setdouble_gc(pVM->pRingState, pItem, (int)ring_item_getdouble(pItem) & (int)nNum1);
+			ring_item_setdouble_gc(
+			    pVM->pRingState, pItem,
+			    (double)((RING_LONGLONG)ring_item_getdouble(pItem) & (RING_LONGLONG)nNum1));
 			break;
 		case OP_BITOREQUAL:
-			ring_item_setdouble_gc(pVM->pRingState, pItem, (int)ring_item_getdouble(pItem) | (int)nNum1);
+			ring_item_setdouble_gc(
+			    pVM->pRingState, pItem,
+			    (double)((RING_LONGLONG)ring_item_getdouble(pItem) | (RING_LONGLONG)nNum1));
 			break;
 		case OP_BITXOREQUAL:
-			ring_item_setdouble_gc(pVM->pRingState, pItem, (int)ring_item_getdouble(pItem) ^ (int)nNum1);
+			ring_item_setdouble_gc(
+			    pVM->pRingState, pItem,
+			    (double)((RING_LONGLONG)ring_item_getdouble(pItem) ^ (RING_LONGLONG)nNum1));
 			break;
 		case OP_SHLEQUAL:
 			/* Check values */
@@ -613,8 +634,9 @@ void ring_vm_beforeequalitem(VM *pVM, Item *pItem, double nNum1, int nBeforeEqua
 			} else if (nNum1 >= (sizeof(RING_LONGLONG) * RING_BYTEBITS)) {
 				ring_item_setdouble_gc(pVM->pRingState, pItem, RING_ZERO);
 			} else {
-				nOutput = (RING_LONGLONG)((RING_UNSIGNEDLONGLONG)ring_item_getdouble(pItem)
-							  << (RING_LONGLONG)nNum1);
+				nOutput =
+				    (RING_LONGLONG)((RING_UNSIGNEDLONGLONG)(RING_LONGLONG)ring_item_getdouble(pItem)
+						    << (RING_LONGLONG)nNum1);
 				ring_item_setdouble_gc(pVM->pRingState, pItem, (double)nOutput);
 			}
 			break;

@@ -558,6 +558,7 @@ typedef struct VM {
 #define RING_VM_CHECKOVERFLOW(nNum1, nNum2)                                                                            \
 	if (pVM->lCheckOverFlow && ring_vm_checkoverflow(pVM, nNum1, nNum2))                                           \
 		return;
+#define RING_VM_OUTOFINT64(x) (!(((x) >= -9223372036854775808.0) && ((x) < 9223372036854775808.0)))
 /* Extra Byte Code Generation */
 #define RING_VM_BYTECODE_START List *pByteCodeIns;
 #define RING_VM_BYTECODE_END ring_vm_useextrabytecode(pVM);
