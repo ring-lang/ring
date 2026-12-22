@@ -287,7 +287,7 @@ Better Functions
 * BinarySearch() function - Better Error Handling
 * Sort() function - Check List Structure and Element Types
 * Swap()/SubStr() functions - Better Implementation (When passing fraction as parameter)
-* Dir() function - Check stat() function output
+* Dir() function - Check stat() function output and better implementation on Linux
 * AddDays() function - Check year range
 * Reverse() function - Support NULL character in strings
 * SetAttribute() function - Set the attribute type when setting the value
