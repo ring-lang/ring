@@ -47,10 +47,8 @@ nResult
 Type: double
 nNum
 ring_vm_math_random
-Type: int
-nNum1
 Type: unsigned int
-nRandS
+nNum1
 Type: double
 nNum2
 ring_vm_math_srandom

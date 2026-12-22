@@ -457,15 +457,12 @@ void ring_vm_math_murmur3hash(void *pPointer) {
 /* 31 bit thread unsafe random generator using the seed (srand) */
 
 void ring_vm_math_random(void *pPointer) {
-	int nNum1 = 0;
-	unsigned int nRandS = 0;
-	double nNum2 = 0;
-	nNum1 = rand();
-#ifdef _MSC_VER
-	#ifdef rand_s
-	rand_s(&nRandS);
-	nNum1 |= (nRandS & 0xFFFF) << 15;
-	#endif
+	unsigned int nNum1 = RING_ZERO;
+	double nNum2 = RING_ZEROF;
+	nNum1 = (unsigned int)rand();
+#if RAND_MAX == 32767
+	nNum1 |= ((unsigned int)rand()) << 15;
+	nNum1 |= (((unsigned int)rand()) & 1) << 30;
 #endif
 	if (RING_API_PARACOUNT == 0) {
 		RING_API_RETNUMBER(nNum1);
@@ -481,7 +478,7 @@ void ring_vm_math_random(void *pPointer) {
 					RING_API_ERROR(RING_API_BADPARARANGE);
 					return;
 				}
-				RING_API_RETNUMBER(nNum1 % ((int)nNum2 + 1));
+				RING_API_RETNUMBER(nNum1 % ((unsigned int)nNum2 + 1U));
 			} else if (nNum2 == 0) {
 				RING_API_RETNUMBER(RING_ZEROF);
 			} else {
@@ -489,7 +486,7 @@ void ring_vm_math_random(void *pPointer) {
 					RING_API_ERROR(RING_API_BADPARARANGE);
 					return;
 				}
-				RING_API_RETNUMBER(-(nNum1 % ((int)(-nNum2) + 1)));
+				RING_API_RETNUMBER(RING_ZEROF - (double)(nNum1 % ((unsigned int)(-nNum2) + 1U)));
 			}
 		} else {
 			RING_API_ERROR(RING_API_BADPARATYPE);
