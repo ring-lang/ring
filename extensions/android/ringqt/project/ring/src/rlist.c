@@ -950,14 +950,21 @@ RING_API void ring_list_sortstr_gc(void *pState, List *pList, long low, long hig
 	;
 	sizes = (unsigned int *)ring_state_malloc(pState, count * sizeof(unsigned int));
 	for (i = 0; i < count; i++) {
-		if (ring_list_isstring_gc(pState, pList, i + 1)) {
-			sizes[i] = ring_list_getstringsize_gc(pState, pList, i + 1);
+		if (nColumn == RING_ZERO) {
+			if (ring_list_isstring_gc(pState, pList, i + 1)) {
+				sizes[i] = ring_list_getstringsize_gc(pState, pList, i + 1);
+			} else {
+				sizes[i] = RING_ZERO;
+			}
+			keys[i] = (char *)ring_state_malloc(pState, sizes[i] + 1);
+			memcpy(keys[i], ring_list_getstringcolumn_gc(pState, pList, i + 1, nColumn, cAttribute),
+			       sizes[i]);
+			keys[i][sizes[i]] = '\0';
 		} else {
 			sizes[i] = RING_ZERO;
+			keys[i] = ring_string_strdup_gc(
+			    pState, ring_list_getstringcolumn_gc(pState, pList, i + 1, nColumn, cAttribute));
 		}
-		keys[i] = (char *)ring_state_malloc(pState, sizes[i] + 1);
-		memcpy(keys[i], ring_list_getstringcolumn_gc(pState, pList, i + 1, nColumn, cAttribute), sizes[i]);
-		keys[i][sizes[i]] = '\0';
 		idx[i] = i;
 	}
 	/* Sort index array */
