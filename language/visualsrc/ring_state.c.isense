@@ -191,5 +191,6 @@ Type: RingState *
 pRingState
 Type: unsigned int
 lCont
+ring_state_freefileslist
 ring_state_segfaultaction
 ring_state_usageinfo

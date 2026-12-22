@@ -153,6 +153,8 @@ RING_API void ring_state_main(int nArgc, char *pArgv[]);
 RING_API void ring_state_execute(char *cFileName, int lISCGI, int lRun, int lPrintIC, int lPrintICFinal, int lTokens,
 				 int lRules, int lIns, int lGenObj, int lGenCObj, int lWarn, int nArgc, char *pArgv[]);
 
+RING_API void ring_state_freefileslist(RingState *pRingState, unsigned int lFree);
+
 RING_API void ring_state_segfaultaction(int nSig);
 
 RING_API void ring_state_usageinfo(void);

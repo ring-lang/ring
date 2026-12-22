@@ -1851,9 +1851,11 @@ void ring_vm_generallib_state_filetokens(void *pPointer) {
 	pState->lScannerCommandsAsTokens = RING_FALSE;
 	/* Copy The List */
 	pList = RING_API_NEWLIST;
-	ring_list_copy_tohighlevel_gc(((VM *)pPointer)->pRingState, pList, pState->pRingFileTokens);
+	if (pState->pRingFileTokens != NULL) {
+		ring_list_copy_tohighlevel_gc(((VM *)pPointer)->pRingState, pList, pState->pRingFileTokens);
+		pState->pRingFileTokens = ring_list_delete_gc(pState, pState->pRingFileTokens);
+	}
 	RING_API_RETLISTBYREF(pList);
-	pState->pRingFileTokens = ring_list_delete_gc(pState, pState->pRingFileTokens);
 }
 
 void ring_vm_generallib_state_stringtokens(void *pPointer) {
@@ -1929,9 +1931,11 @@ void ring_vm_generallib_state_stringtokens(void *pPointer) {
 	pState->lScannerCommandsAsTokens = RING_FALSE;
 	/* Copy The List */
 	pList = RING_API_NEWLIST;
-	ring_list_copy_tohighlevel_gc(((VM *)pPointer)->pRingState, pList, pState->pRingFileTokens);
+	if (pState->pRingFileTokens != NULL) {
+		ring_list_copy_tohighlevel_gc(((VM *)pPointer)->pRingState, pList, pState->pRingFileTokens);
+		pState->pRingFileTokens = ring_list_delete_gc(pState, pState->pRingFileTokens);
+	}
 	RING_API_RETLISTBYREF(pList);
-	pState->pRingFileTokens = ring_list_delete_gc(pState, pState->pRingFileTokens);
 }
 
 void ring_vm_generallib_state_scannererror(void *pPointer) {

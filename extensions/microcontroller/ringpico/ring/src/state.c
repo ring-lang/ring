@@ -170,6 +170,7 @@ RING_API int ring_state_runfile(RingState *pRingState, char *cFileName) {
 		printf("\n%s %s \n", RING_CANTOPENFILE, cFileName);
 		ring_list_deleteitem_gc(pRingState, pRingState->pRingFilesStack,
 					ring_list_getsize(pRingState->pRingFilesStack));
+		ring_state_freefileslist(pRingState, lFreeFilesList);
 		return RING_FALSE;
 	}
 	RING_READCHAR(pFile, c, nSize);
@@ -242,6 +243,7 @@ RING_API int ring_state_runfile(RingState *pRingState, char *cFileName) {
 			ring_list_swaptwolists(pRingState->pRingFileTokens, pScanner->pTokens);
 		}
 		ring_scanner_delete(pScanner);
+		ring_state_freefileslist(pRingState, lFreeFilesList && pRingState->lOnlyTokens);
 		return RING_FALSE;
 	}
 	ring_scanner_delete(pScanner);
@@ -418,6 +420,7 @@ RING_API int ring_state_runstring(RingState *pRingState, char *cString) {
 			ring_list_swaptwolists(pRingState->pRingFileTokens, pScanner->pTokens);
 		}
 		ring_scanner_delete(pScanner);
+		ring_state_freefileslist(pRingState, lFreeFilesList && pRingState->lOnlyTokens);
 		return RING_FALSE;
 	}
 	ring_scanner_delete(pScanner);
@@ -570,6 +573,13 @@ RING_API void ring_state_execute(char *cFileName, int lISCGI, int lRun, int lPri
 	ring_state_delete(pRingState);
 	if (!lCont) {
 		exit(RING_EXIT_FAIL);
+	}
+}
+
+RING_API void ring_state_freefileslist(RingState *pRingState, unsigned int lFree) {
+	if (lFree) {
+		pRingState->pRingFilesList = ring_list_delete_gc(pRingState, pRingState->pRingFilesList);
+		pRingState->pRingFilesStack = ring_list_delete_gc(pRingState, pRingState->pRingFilesStack);
 	}
 }
 
