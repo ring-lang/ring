@@ -126,8 +126,7 @@ RING_API int ring_state_runfile(RingState *pRingState, char *cFileName) {
 	char cStartup[RING_SMALLBUF];
 	char cFileName2[RING_PATHSIZE];
 	int lCont, lRunVM, lFreeFilesList, x, nSize;
-	/* Must be signed char to work fine on Android. */
-	signed char c;
+	int c;
 	lFreeFilesList = 0;
 	/* Check Path Size */
 	if (strlen(cFileName) > RING_PATHLIMIT) {
@@ -354,7 +353,7 @@ RING_API int ring_state_runstring(RingState *pRingState, char *cString) {
 	Scanner *pScanner;
 	const char *cFileName = "runstring";
 	int x, lCont, lRunVM, lFreeFilesList, nFileSize;
-	signed char c;
+	int c;
 	lFreeFilesList = 0;
 	/* Check file */
 	if (pRingState->pRingFilesList == NULL) {

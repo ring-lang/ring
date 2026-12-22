@@ -690,8 +690,8 @@ void ring_scanner_changeoperator(Scanner *pScanner) {
 void ring_scanner_loadsyntax(Scanner *pScanner) {
 	char *cFileName;
 	RING_FILE fp;
-	/* Must be signed char to work fine on Android, because it uses -1 as NULL instead of Zero */
-	signed char c;
+	/* We use int (not char) so the byte 0xff is not the same as EOF */
+	int c;
 	unsigned int x, nSize, nLine, lEnableTokensOutput, nTokensCount, nKeyword;
 	char cFileName2[RING_PATHSIZE];
 	char cCurrentDir[RING_PATHSIZE];
