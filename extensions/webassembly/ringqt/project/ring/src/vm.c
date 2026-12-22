@@ -259,11 +259,6 @@ VM *ring_vm_delete(VM *pVM) {
 	/* Custom Global Scope (using Load Package) */
 	pVM->pGlobalScopes = ring_list_delete_gc(pVM->pRingState, pVM->pGlobalScopes);
 	pVM->pActiveGlobalScopes = ring_list_delete_gc(pVM->pRingState, pVM->pActiveGlobalScopes);
-/* Dynamic Libraries */
-#if RING_VM_DLL
-	ring_vm_dll_closealllibs(pVM);
-#endif
-	pVM->pCLibraries = ring_list_delete_gc(pVM->pRingState, pVM->pCLibraries);
 	/* Clean pDeleteLater */
 	pPrev = NULL;
 	while (ring_list_getsize(pVM->pDeleteLater) > 0) {
@@ -285,6 +280,11 @@ VM *ring_vm_delete(VM *pVM) {
 	ring_vm_deleteargcache(pVM);
 	pVM->pTrackedVariables = ring_list_delete_gc(pVM->pRingState, pVM->pTrackedVariables);
 	pVM->pLiterals = ring_list_delete_gc(pVM->pRingState, pVM->pLiterals);
+/* Dynamic Libraries */
+#if RING_VM_DLL
+	ring_vm_dll_closealllibs(pVM);
+#endif
+	pVM->pCLibraries = ring_list_delete_gc(pVM->pRingState, pVM->pCLibraries);
 	/* Delete C Functions */
 	ring_vm_deletecfunctions(pVM);
 	pVM->pRingState->pVM = NULL;
