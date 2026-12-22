@@ -445,14 +445,10 @@ dDay
 ring_vm_generallib_diffdays
 Type: const unsigned char *
 cStr, *cStr2
-Type: struct tm
-vTimeInfo,vTimeInfo2
-Type: time_t
-vTimer,vTimer2
 Type: char
 cBuffer[RING_SMALLBUF]
-Type: double
-nResult
+Type: int
+nDay, nMonth, nYear, nDay2, nMonth2, nYear2
 ring_vm_generallib_adddays_isleapyear
 ring_vm_generallib_datefuncs_isdate
 Type: char
@@ -461,3 +457,6 @@ Type: int
 nDay,nMonth,nYear
 Type: int
 aDaysInMonth[12]
+ring_vm_generallib_datefuncs_daynumber
+Type: RING_LONGLONG
+nEra, nYearOfEra, nDayOfYear, nDayOfEra, nInc

@@ -206,4 +206,6 @@ void ring_vm_generallib_diffdays(void *pPointer);
 int ring_vm_generallib_adddays_isleapyear(int nYear);
 
 int ring_vm_generallib_datefuncs_isdate(const unsigned char *cStr);
+
+RING_LONGLONG ring_vm_generallib_datefuncs_daynumber(int nDay, int nMonth, int nYear);
 #endif

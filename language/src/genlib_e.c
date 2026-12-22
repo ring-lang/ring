@@ -2584,10 +2584,8 @@ void ring_vm_generallib_adddays(void *pPointer) {
 
 void ring_vm_generallib_diffdays(void *pPointer) {
 	const unsigned char *cStr, *cStr2;
-	struct tm vTimeInfo, vTimeInfo2;
-	time_t vTimer, vTimer2;
 	char cBuffer[RING_SMALLBUF];
-	double nResult;
+	int nDay, nMonth, nYear, nDay2, nMonth2, nYear2;
 	if (RING_API_PARACOUNT != 2) {
 		RING_API_ERROR(RING_API_BADPARACOUNT);
 		return;
@@ -2596,51 +2594,24 @@ void ring_vm_generallib_diffdays(void *pPointer) {
 		RING_API_ERROR(RING_API_BADPARATYPE);
 		return;
 	}
-	memset(&vTimeInfo, 0, sizeof(struct tm));
-	memset(&vTimeInfo2, 0, sizeof(struct tm));
 	cStr = (const unsigned char *)RING_API_GETSTRING(1);
 	cStr2 = (const unsigned char *)RING_API_GETSTRING(2);
 	if (ring_vm_generallib_datefuncs_isdate(cStr)) {
-		vTimeInfo.tm_hour = 0;
-		vTimeInfo.tm_min = 0;
-		vTimeInfo.tm_sec = 0;
-		sprintf(cBuffer, "%c%c", cStr[0], cStr[1]);
-		vTimeInfo.tm_mday = atoi(cBuffer);
-		sprintf(cBuffer, "%c%c", cStr[3], cStr[4]);
-		vTimeInfo.tm_mon = atoi(cBuffer) - 1;
-		sprintf(cBuffer, "%c%c%c%c", cStr[6], cStr[7], cStr[8], cStr[9]);
-		vTimeInfo.tm_year = atoi(cBuffer) - 1900;
-		vTimer = mktime(&vTimeInfo);
-		if ((vTimer == (time_t)-1) || (vTimeInfo.tm_year > 1097)) {
-			/*
-			**  1097 + 1900 = 2997
-			**  Values over limit may cause crash
-			*/
-			RING_API_ERROR(RING_API_BADPARARANGE);
-			return;
-		}
 		if (ring_vm_generallib_datefuncs_isdate(cStr2)) {
-			vTimeInfo2.tm_hour = 0;
-			vTimeInfo2.tm_min = 0;
-			vTimeInfo2.tm_sec = 0;
+			sprintf(cBuffer, "%c%c", cStr[0], cStr[1]);
+			nDay = atoi(cBuffer);
+			sprintf(cBuffer, "%c%c", cStr[3], cStr[4]);
+			nMonth = atoi(cBuffer);
+			sprintf(cBuffer, "%c%c%c%c", cStr[6], cStr[7], cStr[8], cStr[9]);
+			nYear = atoi(cBuffer);
 			sprintf(cBuffer, "%c%c", cStr2[0], cStr2[1]);
-			vTimeInfo2.tm_mday = atoi(cBuffer);
+			nDay2 = atoi(cBuffer);
 			sprintf(cBuffer, "%c%c", cStr2[3], cStr2[4]);
-			vTimeInfo2.tm_mon = atoi(cBuffer) - 1;
+			nMonth2 = atoi(cBuffer);
 			sprintf(cBuffer, "%c%c%c%c", cStr2[6], cStr2[7], cStr2[8], cStr2[9]);
-			vTimeInfo2.tm_year = atoi(cBuffer) - 1900;
-			vTimer2 = mktime(&vTimeInfo2);
-			if ((vTimer2 == (time_t)-1) || (vTimeInfo2.tm_year > 1097)) {
-				/*
-				**  1097 + 1900 = 2997
-				**  Values over limit may cause crash
-				*/
-				RING_API_ERROR(RING_API_BADPARARANGE);
-				return;
-			}
-			nResult = difftime(vTimer, vTimer2);
-			nResult = ceil(ceil(nResult) / 86400);
-			RING_API_RETNUMBER(nResult);
+			nYear2 = atoi(cBuffer);
+			RING_API_RETNUMBER((double)(ring_vm_generallib_datefuncs_daynumber(nDay, nMonth, nYear) -
+						    ring_vm_generallib_datefuncs_daynumber(nDay2, nMonth2, nYear2)));
 			return;
 		}
 	}
@@ -2687,4 +2658,19 @@ int ring_vm_generallib_datefuncs_isdate(const unsigned char *cStr) {
 		}
 	}
 	return RING_FALSE;
+}
+
+RING_LONGLONG ring_vm_generallib_datefuncs_daynumber(int nDay, int nMonth, int nYear) {
+	RING_LONGLONG nEra, nYearOfEra, nDayOfYear, nDayOfEra, nInc;
+	if (nMonth <= 2) {
+		nYear--;
+		nInc = 9;
+	} else {
+		nInc = -3;
+	}
+	nEra = nYear / 400;
+	nYearOfEra = nYear - (nEra * 400);
+	nDayOfYear = ((153 * (nMonth + nInc) + 2) / 5) + nDay - 1;
+	nDayOfEra = (nYearOfEra * 365) + (nYearOfEra / 4) - (nYearOfEra / 100) + nDayOfYear;
+	return (nEra * 146097) + nDayOfEra - 719468;
 }
