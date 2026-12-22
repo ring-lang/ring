@@ -318,6 +318,7 @@ More Improvements
 * Ring Compiler - ring_parser_expr() - Generate error messages for previously unreported cases
 * Ring Compiler - Using a left parenthesis after a right brace/bracket starts a new expression
 * Ring Compiler - Assignment - Check number of factors parsed in the active expression
+* Ring Compiler - Support reading the 0xFF character in the source code 
 * Ring VM - Memory Management - ring_vm_freetemplists() function - Better Code
 * Ring VM - Better implementation for the ICO_ASSIGNMENTPOINTER instruction
 * Ring VM - List/String index - Revise conditions (Reject NaN)
