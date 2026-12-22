@@ -289,6 +289,7 @@ Better Functions
 * Swap()/SubStr() functions - Better Implementation (When passing fraction as parameter)
 * Dir() function - Check stat() function output and better implementation on Linux
 * AddDays() function - Check year range
+* DiffDays() function - No maximum year limit other than the four digits of the date format
 * Reverse() function - Support NULL character in strings
 * SetAttribute() function - Set the attribute type when setting the value
 * SetAttribute() function - Support assigning an attribute to itself or part of its own content
