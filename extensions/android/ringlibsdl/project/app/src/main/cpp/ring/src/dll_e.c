@@ -77,9 +77,6 @@ void ring_vm_dll_loadlib(void *pPointer) {
 
 void ring_vm_dll_closelib(void *pPointer) {
 	LpHandleType pHandle;
-	int nIndex;
-	VM *pVM;
-	pVM = (VM *)pPointer;
 	if (RING_API_PARACOUNT != 1) {
 		RING_API_ERROR(RING_API_MISS1PARA);
 		return;
