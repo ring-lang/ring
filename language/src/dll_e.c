@@ -53,6 +53,11 @@ void ring_vm_dll_loadlib(void *pPointer) {
 			RING_API_ERROR(RING_VM_ERROR_LIBLOADERROR);
 			return;
 		}
+		if (ring_list_findpointer_gc(pRingState, pVM->pCLibraries, pHandle)) {
+			CloseDLL(pHandle);
+			RING_API_RETCPOINTER(pHandle, RING_VM_POINTER_DLL);
+			return;
+		}
 		pFunc = (loadlibfuncptr)GetDLLFunc(pHandle, RING_DLL_INITFUNC);
 		if (pFunc == NULL) {
 			printf("\n%s%s", RING_DLL_LIBFILEMSG, RING_API_GETSTRING(1));
@@ -82,13 +87,11 @@ void ring_vm_dll_closelib(void *pPointer) {
 	if (RING_API_ISPOINTER(1)) {
 		pHandle = RING_API_GETCPOINTER(1, RING_VM_POINTER_DLL);
 		RING_API_CHECKNULLPOINTER(pHandle);
-		CloseDLL(pHandle);
+		/*
+		**  We don't call CloseDLL() because the VM could point to the functions (Names, Managed Pointers, etc.)
+		**  It's closed when the VM ends
+		*/
 		RING_API_SETNULLPOINTER(1);
-		/* Remove the pointer */
-		nIndex = ring_list_findpointer_gc(pVM->pRingState, pVM->pCLibraries, pHandle);
-		if (nIndex) {
-			ring_list_deleteitem_gc(pVM->pRingState, pVM->pCLibraries, nIndex);
-		}
 	} else {
 		RING_API_ERROR(RING_API_BADPARATYPE);
 	}
