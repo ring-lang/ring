@@ -171,7 +171,7 @@ Functions Count: 258
         clearerr(FileHandle)
         clock() ---> The number of clock ticks from program start
         clockspersecond() ---> Number of clocks in one second
-        closelib(pDLL)
+        closelib(pDLL) ---> Clear the handle but the library stays loaded until the program ends
 	copy(string,nCount) ---> string replicated nCount times
         cos(x) ---> The cosine of an angle of x radians
         cosh(x) ---> The hyperbolic cosine of x radians
