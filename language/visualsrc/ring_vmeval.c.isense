@@ -7,8 +7,6 @@ nCurrentFuncCall
 ring_vm_runcode
 Type: unsigned int
 nEvalReturnPC,lEvalReallocationFlag,nPC,nRunVM,nSP,nFuncSP,nCFuncSP,nCFuncParaCount,nLineNumber
-Type: List *
-pStackList
 ring_vm_eval
 Type: unsigned int
 nPC,nCont,nLastPC,nRunVM,x,nSize,nMark,nIns,lUpdate,nFunctions,nClasses,nPackages
@@ -23,9 +21,7 @@ Type: unsigned int
 aPara[2]
 ring_vm_mainloopforeval
 Type: unsigned int
-nDontDelete,nType,nOut,nSP,nFuncSP,nCFuncSP,nCFuncParaCount,nInClassRegion,nInsideEval,nStartPC
-Type: List *
-pStackList
+nDontDelete,nType,nOut,nSP,nFuncSP,nCFuncSP,nCFuncParaCount,nInClassRegion,nInsideEval,nStartPC,nEvalSP
 Type: double
 nNumber
 Type: String *

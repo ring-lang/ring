@@ -569,51 +569,6 @@ void ring_vm_backstate(VM *pVM, List *pList, unsigned int nToSize) {
 	}
 }
 
-List *ring_vm_savestack(VM *pVM) {
-	int nSP;
-	List *pList;
-	Item *pItem;
-	nSP = pVM->nSP;
-	/* Create List */
-	pList = ring_list_new_gc(pVM->pRingState, RING_ZERO);
-	while (pVM->nSP != RING_ZERO) {
-		if (RING_VM_STACK_ISSTRING) {
-			ring_list_addstring2_gc(pVM->pRingState, pList, RING_VM_STACK_READC, RING_VM_STACK_STRINGSIZE);
-		} else if (RING_VM_STACK_ISNUMBER) {
-			ring_list_adddouble_gc(pVM->pRingState, pList, RING_VM_STACK_READN);
-		} else if (RING_VM_STACK_ISPOINTER) {
-			ring_list_addpointer_gc(pVM->pRingState, pList, RING_VM_STACK_READP);
-			pItem = ring_list_getitem_gc(pVM->pRingState, pList, ring_list_getsize(pList));
-			pItem->nObjectType = RING_VM_STACK_OBJTYPE;
-			pItem->lAssignment = RING_VM_STACK_ASSIGNMENTFLAG;
-		}
-		RING_VM_STACK_POP;
-	}
-	pVM->nSP = nSP;
-	return pList;
-}
-
-void ring_vm_restorestack(VM *pVM, List *pList) {
-	unsigned int x;
-	Item *pItem;
-	pVM->nSP = RING_ZERO;
-	if (ring_list_getsize(pList) == RING_ZERO) {
-		return;
-	}
-	for (x = ring_list_getsize(pList); x >= RING_ONE; x--) {
-		if (ring_list_isstring(pList, x)) {
-			RING_VM_STACK_PUSHCVALUE2(ring_list_getstring(pList, x), ring_list_getstringsize(pList, x));
-		} else if (ring_list_isnumber(pList, x)) {
-			RING_VM_STACK_PUSHNVALUE(ring_list_getdouble(pList, x));
-		} else if (ring_list_ispointer(pList, x)) {
-			RING_VM_STACK_PUSHPVALUE(ring_list_getpointer(pList, x));
-			pItem = ring_list_getitem_gc(pVM->pRingState, pList, x);
-			RING_VM_STACK_OBJTYPE = pItem->nObjectType;
-			RING_VM_STACK_ASSIGNMENTFLAG = pItem->lAssignment;
-		}
-	}
-}
-
 void ring_vm_addsavedlist(VM *pVM, List *pSavedLists, List *pList) {
 	if ((pList == NULL) || (pList == pVM->pPCBlockFlag) || (pList == pVM->pSetProperty)) {
 		return;

@@ -56,6 +56,7 @@ VM *ring_vm_new(RingState *pRingState) {
 	pVM->nBlockCounter = 0;
 	pVM->pPCBlockFlag = ring_list_new_gc(pVM->pRingState, RING_ZERO);
 	/* Calling Functions */
+	pVM->nEvalSP = 0;
 	pVM->nFuncSP = 0;
 	pVM->lCallMainFunction = 0;
 	pVM->pCFunction = NULL;

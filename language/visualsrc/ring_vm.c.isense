@@ -282,6 +282,8 @@ nCurrentObjState
 Type: unsigned int
 nBeforeObjStateCount
 Type: unsigned int
+nEvalSP
+Type: unsigned int
 nInsideEval: 8
 Type: unsigned int
 nInClassRegion: 8

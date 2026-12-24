@@ -434,7 +434,7 @@ void ring_vm_return(VM *pVM) {
 		/* Call Main Function */
 		if (pVM->lCallMainFunction == 0) {
 			pVM->nPC--;
-			pVM->nSP = 0;
+			pVM->nSP = pVM->nEvalSP;
 			if (ring_vm_loadfunc2(pVM, RING_CSTR_MAIN, RING_FALSE)) {
 				ring_vm_call(pVM);
 				pVM->lCallMainFunction = 1;

@@ -380,9 +380,7 @@ void ring_vm_freestack(VM *pVM) {
 		if (pVM->nSP > nSP + RING_VM_FREE_STACK_IN_CLASS_REGION_AFTER) {
 			pVM->nSP = nSP + RING_VM_FREE_STACK_IN_CLASS_REGION_AFTER;
 		}
-		return;
-	}
-	if ((RING_VM_FUNCCALLSCOUNT == 0) && (pVM->lInsideBraceFlag == 0)) {
+	} else if ((RING_VM_FUNCCALLSCOUNT == 0) && (pVM->lInsideBraceFlag == 0)) {
 		pVM->nSP = 0;
 		pVM->nFuncSP = 0;
 	} else {
@@ -391,6 +389,10 @@ void ring_vm_freestack(VM *pVM) {
 		} else {
 			ring_vm_oop_bracestack(pVM);
 		}
+	}
+	/* Take in mind calling Eval() */
+	if (pVM->nSP < pVM->nEvalSP) {
+		pVM->nSP = pVM->nEvalSP;
 	}
 }
 

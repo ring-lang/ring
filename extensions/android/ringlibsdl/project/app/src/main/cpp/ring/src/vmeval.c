@@ -48,7 +48,6 @@ RING_API void ring_vm_callfunction(VM *pVM, char *cFuncName) {
 RING_API void ring_vm_runcode(VM *pVM, const char *cStr) {
 	unsigned int nEvalReturnPC, lEvalReallocationFlag, nPC, nRunVM, nSP, nFuncSP, nCFuncSP, nCFuncParaCount,
 	    nLineNumber;
-	List *pStackList;
 	/* Save state to take in mind nested events execution */
 	pVM->nRunCode++;
 	nEvalReturnPC = pVM->nEvalReturnPC;
@@ -58,7 +57,6 @@ RING_API void ring_vm_runcode(VM *pVM, const char *cStr) {
 	nFuncSP = pVM->nFuncSP;
 	nCFuncSP = pVM->nCFuncSP;
 	nCFuncParaCount = pVM->nCFuncParaCount;
-	pStackList = ring_vm_savestack(pVM);
 	nLineNumber = RING_VM_IR_GETLINENUMBER;
 	ring_vm_mutexlock(pVM);
 	pVM->lEvalCalledFromRingCode = 1;
@@ -77,12 +75,6 @@ RING_API void ring_vm_runcode(VM *pVM, const char *cStr) {
 	pVM->nEvalReturnPC = nEvalReturnPC;
 	pVM->lEvalReallocationFlag = lEvalReallocationFlag;
 	pVM->nPC = nPC;
-	if (pVM->nRunCode != 0) {
-		/* It's a nested event (Here we don't care about the output and we can restore the stack) */
-		ring_vm_restorestack(pVM, pStackList);
-	}
-	/* Here we free the list because, restorestack() don't free it */
-	ring_list_delete_gc(pVM->pRingState, pStackList);
 	/* Restore Stack to avoid Stack Overflow */
 	pVM->nSP = nSP;
 	pVM->nFuncSP = nFuncSP;
@@ -258,8 +250,7 @@ void ring_vm_returneval(VM *pVM) {
 
 void ring_vm_mainloopforeval(VM *pVM) {
 	unsigned int nDontDelete, nType, nOut, nSP, nFuncSP, nCFuncSP, nCFuncParaCount, nInClassRegion, nInsideEval,
-	    nStartPC;
-	List *pStackList;
+	    nStartPC, nEvalSP;
 	double nNumber;
 	String *pString;
 	void *pPointer, *pAssignment;
@@ -277,7 +268,8 @@ void ring_vm_mainloopforeval(VM *pVM) {
 	nFuncSP = pVM->nFuncSP;
 	nCFuncSP = pVM->nCFuncSP;
 	nCFuncParaCount = pVM->nCFuncParaCount;
-	pStackList = ring_vm_savestack(pVM);
+	nEvalSP = pVM->nEvalSP;
+	pVM->nEvalSP = nSP;
 	pAssignment = pVM->pAssignment;
 	nInClassRegion = pVM->nInClassRegion;
 	nInsideEval = pVM->nInsideEval;
@@ -314,29 +306,30 @@ void ring_vm_mainloopforeval(VM *pVM) {
 	pVM->lRetEvalDontDelete = nDontDelete;
 	/* Save Output */
 	nOut = RING_EVALOUTPUT_NULL;
-	if (RING_VM_STACK_ISNUMBER) {
-		nOut = RING_EVALOUTPUT_NUMBER;
-		nNumber = RING_VM_STACK_READN;
-	} else if (RING_VM_STACK_ISSTRING) {
-		nOut = RING_EVALOUTPUT_STRING;
-		pString = ring_string_new2_gc(pVM->pRingState, RING_VM_STACK_READC, RING_VM_STACK_STRINGSIZE);
-	} else if (RING_VM_STACK_ISPOINTER) {
-		nOut = RING_EVALOUTPUT_POINTER;
-		pPointer = RING_VM_STACK_READP;
-		nType = RING_VM_STACK_OBJTYPE;
-		if (nType == RING_OBJTYPE_VARIABLE) {
-			if (ring_vm_checknull(pVM, RING_CHECKNULL_NOERROR)) {
-				nOut = RING_EVALOUTPUT_NULL;
+	if (pVM->nSP > nSP) {
+		if (RING_VM_STACK_ISNUMBER) {
+			nOut = RING_EVALOUTPUT_NUMBER;
+			nNumber = RING_VM_STACK_READN;
+		} else if (RING_VM_STACK_ISSTRING) {
+			nOut = RING_EVALOUTPUT_STRING;
+			pString = ring_string_new2_gc(pVM->pRingState, RING_VM_STACK_READC, RING_VM_STACK_STRINGSIZE);
+		} else if (RING_VM_STACK_ISPOINTER) {
+			nOut = RING_EVALOUTPUT_POINTER;
+			pPointer = RING_VM_STACK_READP;
+			nType = RING_VM_STACK_OBJTYPE;
+			if (nType == RING_OBJTYPE_VARIABLE) {
+				if (ring_vm_checknull(pVM, RING_CHECKNULL_NOERROR)) {
+					nOut = RING_EVALOUTPUT_NULL;
+				}
 			}
 		}
 	}
 	/* Restore Stack */
-	ring_vm_restorestack(pVM, pStackList);
-	ring_list_delete_gc(pVM->pRingState, pStackList);
 	pVM->nSP = nSP;
 	pVM->nFuncSP = nFuncSP;
 	pVM->nCFuncSP = nCFuncSP;
 	pVM->nCFuncParaCount = nCFuncParaCount;
+	pVM->nEvalSP = nEvalSP;
 	pVM->pAssignment = pAssignment;
 	pVM->nInClassRegion = nInClassRegion;
 	/* Push Output */

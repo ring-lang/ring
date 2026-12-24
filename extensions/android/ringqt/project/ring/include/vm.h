@@ -162,6 +162,7 @@ typedef struct VM {
 	unsigned int nArgCacheCount;
 	unsigned int nCurrentObjState;
 	unsigned int nBeforeObjStateCount;
+	unsigned int nEvalSP;
 	unsigned int nInsideEval : 8;
 	unsigned int nInClassRegion : 8;
 	unsigned int nGetSetObjType : 8;
@@ -1044,10 +1045,6 @@ void ring_vm_restorestateforbraces(VM *pVM, VMState *pVMState);
 void ring_vmstate_deleteforbraces(void *pState, void *pMemory);
 
 unsigned int ring_vm_newobjectstackpointer(VM *pVM);
-
-List *ring_vm_savestack(VM *pVM);
-
-void ring_vm_restorestack(VM *pVM, List *pList);
 
 void ring_vm_addsavedlist(VM *pVM, List *pSavedLists, List *pList);
 
