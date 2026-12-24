@@ -83,8 +83,7 @@ RING_API void ring_vm_gc_checknewreference(VM *pVM, void *pPointer, int nType, L
 	Item *pItem;
 	/*
 	**  Called when we create new pointer (new reference)
-	**  The reference may be to a list or a sublist (list item)
-	**  We care only about list items (sublists)
+	**  The reference may be to a list or a sublist (list item) or string char
 	*/
 	if (nType == RING_OBJTYPE_LISTITEM) {
 		pItem = (Item *)pPointer;
@@ -99,6 +98,9 @@ RING_API void ring_vm_gc_checknewreference(VM *pVM, void *pPointer, int nType, L
 			ring_list_addpointer_gc(pVM->pRingState, pVM->pTrackedVariables, pContainer);
 		}
 		ring_vm_custmutexunlock(pVM, pVM->aCustomMutex[RING_VM_CUSTOMMUTEX_ITEMREFCOUNT]);
+	} else if ((nType == RING_OBJTYPE_SUBSTRING) && (!pContainer->vGC.lTrackedList)) {
+		ring_list_addpointer_gc(pVM->pRingState, pVM->pTrackedVariables, pContainer);
+		pContainer->vGC.lTrackedList = RING_TRUE;
 	}
 }
 
@@ -760,6 +762,40 @@ RING_API int ring_list_isdontdelete_gc(void *pState, List *pList) { return pList
 RING_API void ring_list_enabledontdelete_gc(void *pState, List *pList) { pList->vGC.lDontDelete = RING_TRUE; }
 
 RING_API void ring_list_disabledontdelete_gc(void *pState, List *pList) { pList->vGC.lDontDelete = RING_FALSE; }
+/* SubString GC Functions */
+
+RING_API void ring_vm_gc_movesubstringpointers(void *pState, char *pOld, unsigned int nOldSize, char *pNew,
+					       unsigned int nNewSize) {
+	VM *pVM;
+	List *pVar;
+	char *pChar;
+	unsigned int x, nIndex;
+	if ((pState == NULL) || (nOldSize == 0)) {
+		return;
+	}
+	pVM = ((RingState *)pState)->pVM;
+	if ((pVM == NULL) || (pVM->pTrackedVariables == NULL)) {
+		return;
+	}
+	for (x = 1; x <= ring_list_getsize(pVM->pTrackedVariables); x++) {
+		pVar = (List *)ring_list_getpointer(pVM->pTrackedVariables, x);
+		if ((RING_VAR_GETTYPE(pVar) != RING_VM_POINTER) ||
+		    (RING_VAR_GETPVALUETYPE(pVar) != RING_OBJTYPE_SUBSTRING)) {
+			continue;
+		}
+		pChar = (char *)RING_VAR_GETPOINTER(pVar);
+		if ((pChar < pOld) || (pChar >= pOld + nOldSize)) {
+			continue;
+		}
+		nIndex = (unsigned int)(pChar - pOld);
+		if (nIndex < nNewSize) {
+			RING_VAR_SETPOINTER_GC(pVM->pRingState, pVar, pNew + nIndex);
+		} else {
+			RING_VAR_SETTYPE(pVar, RING_VM_STRING);
+			RING_VAR_SETSTRING_GC(pVM->pRingState, pVar, RING_CSTR_EMPTY);
+		}
+	}
+}
 /* Memory Functions (General) */
 
 RING_API void *ring_malloc(size_t nSize) {

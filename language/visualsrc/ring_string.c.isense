@@ -41,6 +41,8 @@ x
 ring_string_set2_gc
 Type: unsigned int
 x, nNewCapacity
+Type: char *
+pOldStr
 ring_string_add_gc
 Type: unsigned int
 x
@@ -48,7 +50,7 @@ ring_string_add2_gc
 Type: unsigned int
 x, nOriginalSize, nRequiredSize, nNewCapacity
 Type: char *
-pNewStr
+pNewStr, *pOldStr
 ring_string_setfromint_gc
 cStr[RING_SMALLBUF]
 ring_string_size_gc

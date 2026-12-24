@@ -144,6 +144,10 @@ RING_API int ring_list_isdontdelete_gc(void *pState, List *pList);
 RING_API void ring_list_enabledontdelete_gc(void *pState, List *pList);
 
 RING_API void ring_list_disabledontdelete_gc(void *pState, List *pList);
+/* SubString GC Functions */
+
+RING_API void ring_vm_gc_movesubstringpointers(void *pState, char *pOld, unsigned int nOldSize, char *pNew,
+					       unsigned int nNewSize);
 /* Memory Functions (General) */
 
 RING_API void *ring_malloc(size_t nSize);

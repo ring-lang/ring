@@ -210,7 +210,7 @@ PoolManager *
 ring_gc_h
 RING_LISTREF_INC
 RING_LISTREF_DEC
-RING_REF_WILLDELETECONTAINER(pVar)
+RING_REF_WILLDELETECONTAINER(pRef)
 RING_REF_GETCONTAINER(pRef)
 ring_vm_gc_setfreefunc
 ring_vm_gc_removetrack
@@ -333,6 +333,15 @@ ring_list_enableargcache_gc
 ring_list_isdontdelete_gc
 ring_list_enabledontdelete_gc
 ring_list_disabledontdelete_gc
+ring_vm_gc_movesubstringpointers
+Type: VM *
+pVM
+Type: List *
+pVar
+Type: char *
+pChar
+Type: unsigned int
+x,nIndex
 ring_malloc
 Type: void *
 pMemory

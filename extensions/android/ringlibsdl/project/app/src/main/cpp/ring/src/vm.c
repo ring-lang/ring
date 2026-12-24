@@ -42,6 +42,7 @@ VM *ring_vm_new(RingState *pRingState) {
 	*/
 	pVM->nInClassRegion = 0;
 	/* Global variables defined by Ring - Specific copy for each thread */
+	pVM->pTrackedVariables = NULL;
 	pVM->pDefinedGlobals = ring_list_new_gc(pVM->pRingState, RING_ZERO);
 	/* Add Variables */
 	pActiveMem = pVM->pActiveMem;

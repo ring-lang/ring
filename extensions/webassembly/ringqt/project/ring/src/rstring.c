@@ -33,6 +33,7 @@ RING_API String *ring_string_new2_gc(void *pState, const char *cStr, unsigned in
 }
 
 RING_API String *ring_string_delete_gc(void *pState, String *pString) {
+	ring_vm_gc_movesubstringpointers(pState, pString->cStr, pString->nSize, NULL, 0);
 	if (pString->cStr != pString->cStrArray) {
 		ring_state_free(pState, pString->cStr);
 	}
@@ -53,6 +54,7 @@ RING_API void ring_string_set_gc(void *pState, String *pString, const char *cStr
 
 RING_API void ring_string_set2_gc(void *pState, String *pString, const char *cStr, unsigned int nStrSize) {
 	unsigned int x, nNewCapacity;
+	char *pOldStr;
 	if (nStrSize == UINT_MAX) {
 		printf(RING_STRINGSIZEOVERFLOW);
 		exit(RING_EXIT_FAIL);
@@ -64,6 +66,7 @@ RING_API void ring_string_set2_gc(void *pState, String *pString, const char *cSt
 	/* Check if we need to reallocate or delete large buffers when the string is empty */
 	nNewCapacity = nStrSize + 1;
 	if ((nNewCapacity > pString->nCapacity) || (nStrSize == 0)) {
+		pOldStr = pString->cStr;
 		/* Free the old heap buffer if it exists */
 		if (pString->cStr != pString->cStrArray) {
 			ring_state_free(pState, pString->cStr);
@@ -76,6 +79,7 @@ RING_API void ring_string_set2_gc(void *pState, String *pString, const char *cSt
 			pString->cStr = (char *)ring_state_malloc(pState, nNewCapacity);
 			pString->nCapacity = nNewCapacity;
 		}
+		ring_vm_gc_movesubstringpointers(pState, pOldStr, pString->nSize, pString->cStr, nStrSize);
 	}
 	/* Now we have enough capacity, copy the data. */
 	if (cStr) {
@@ -93,7 +97,7 @@ RING_API void ring_string_add_gc(void *pState, String *pString, const char *cStr
 
 RING_API void ring_string_add2_gc(void *pState, String *pString, const char *cStr, unsigned int nStrSize) {
 	unsigned int x, nOriginalSize, nRequiredSize, nNewCapacity;
-	char *pNewStr;
+	char *pNewStr, *pOldStr;
 	if (nStrSize == 0) {
 		/* Adding empty string ---> Do Nothing! */
 		return;
@@ -121,6 +125,7 @@ RING_API void ring_string_add2_gc(void *pState, String *pString, const char *cSt
 			nNewCapacity *= 2;
 		}
 		/* Perform the actual reallocation */
+		pOldStr = pString->cStr;
 		if (pString->cStr == pString->cStrArray) {
 			pNewStr = (char *)ring_state_malloc(pState, nNewCapacity);
 			RING_MEMCPY(pNewStr, pString->cStr, nOriginalSize);
@@ -129,6 +134,7 @@ RING_API void ring_string_add2_gc(void *pState, String *pString, const char *cSt
 		}
 		pString->cStr = pNewStr;
 		pString->nCapacity = nNewCapacity;
+		ring_vm_gc_movesubstringpointers(pState, pOldStr, nOriginalSize, pNewStr, nRequiredSize);
 	}
 	/* We have enough capacity. Just copy the new data. */
 	RING_MEMCPY(pString->cStr + nOriginalSize, cStr, nStrSize);
