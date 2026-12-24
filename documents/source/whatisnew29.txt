@@ -302,6 +302,7 @@ Better Functions
 * Ring_State_StringTokens() function - Support reusing the same state multiple times
 * LoadLib() function - Loads of the same library add no functions
 * CloseLib() function - Clear the handle but the library stays loaded until the program ends
+* Eval() function - Avoid ring_vm_savestack() and ring_vm_restorestack()
 * NaturalLib - EndCommand() method - Check the index value before usage
 
 .. index::
