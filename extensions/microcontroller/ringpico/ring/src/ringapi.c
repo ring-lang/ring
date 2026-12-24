@@ -517,42 +517,41 @@ RING_API List *ring_vm_api_newlistusingblocks(void *pPointer, unsigned int nSize
 	lUseBlocks = pVM->pRingState->lCreateListsUsingBlocks && (nSize >= RING_API_MINLISTSIZEFORUSINGBLOCKS) &&
 		     (nSize2 == RING_API_IGNORETHISDIMENSION);
 	if (lUseBlocks) {
-		if ((nSize > 0) && (nSize2 == RING_API_IGNORETHISDIMENSION)) {
+		/*
+		**  Create the list
+		**  Allocate Memory
+		**  We allocate an extra item (nSize+1) to avoid using the block address as the first item
+		**  Because we may delete the first item (And we need to avoid deleting the block too)
+		*/
+		pItems = (Items *)ring_calloc(nSize + 1, sizeof(Items));
+		pItem = (Item *)ring_calloc(nSize + 1, sizeof(Item));
+		ring_list_addblock_gc(pVM->pRingState, pList, pItems, RING_LISTBLOCKTYPE_ITEMS);
+		ring_list_addblock_gc(pVM->pRingState, pList, pItem, RING_LISTBLOCKTYPE_ITEM);
+		ring_state_registerblock(pVM->pRingState, pItems + 1, pItems + nSize);
+		ring_state_registerblock(pVM->pRingState, pItem + 1, pItem + nSize);
+		for (x = 1; x <= nSize; x++) {
 			/*
-			**  Allocate Memory
-			**  We allocate an extra item (nSize+1) to avoid using the block address as the first item
-			**  Because we may delete the first item (And we need to avoid deleting the block too)
+			**  Add the Items
+			**  Prepare the Item pointer
 			*/
-			pItems = (Items *)ring_calloc(nSize + 1, sizeof(Items));
-			pItem = (Item *)ring_calloc(nSize + 1, sizeof(Item));
-			ring_list_addblock_gc(pVM->pRingState, pList, pItems, RING_LISTBLOCKTYPE_ITEMS);
-			ring_list_addblock_gc(pVM->pRingState, pList, pItem, RING_LISTBLOCKTYPE_ITEM);
-			ring_state_registerblock(pVM->pRingState, pItems + 1, pItems + nSize);
-			ring_state_registerblock(pVM->pRingState, pItem + 1, pItem + nSize);
-			for (x = 1; x <= nSize; x++) {
-				/*
-				**  Add the Items
-				**  Prepare the Item pointer
-				*/
-				pItems++;
-				pItem++;
-				/* Add Item */
-				if (x > 1) {
-					pList->pLast->pNext = pItems;
-					pItems->pPrev = pList->pLast;
-					pList->pLast = pItems;
-				} else {
-					pList->pFirst = pItems;
-					pList->pLast = pItems;
-				}
-				/* Add Item Value */
-				pItems->pValue = pItem;
-				pItem->nType = ITEMTYPE_NUMBER;
-				pItem->data.dNumber = 0;
-				pItem->nNumberType = ITEM_NUMBERTYPE_DOUBLE;
+			pItems++;
+			pItem++;
+			/* Add Item */
+			if (x > 1) {
+				pList->pLast->pNext = pItems;
+				pItems->pPrev = pList->pLast;
+				pList->pLast = pItems;
+			} else {
+				pList->pFirst = pItems;
+				pList->pLast = pItems;
 			}
-			pList->nSize = nSize;
+			/* Add Item Value */
+			pItems->pValue = pItem;
+			pItem->nType = ITEMTYPE_NUMBER;
+			pItem->data.dNumber = 0;
+			pItem->nNumberType = ITEM_NUMBERTYPE_DOUBLE;
 		}
+		pList->nSize = nSize;
 		/* Set the List Cache */
 		ring_list_clearcache_gc(pVM->pRingState, pList);
 		ring_list_genarray(pList);
