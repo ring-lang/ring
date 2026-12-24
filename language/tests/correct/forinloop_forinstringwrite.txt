@@ -1,0 +1,11 @@
+Start
+a
+Z
+b
+Z
+c
+Z
+300010
+4
+d
+Done
