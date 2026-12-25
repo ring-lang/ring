@@ -115,3 +115,6 @@ Type: List *
 pList
 Type: VM *
 pVM
+ring_vm_listfuncs_updateself
+Type: List *
+pObject

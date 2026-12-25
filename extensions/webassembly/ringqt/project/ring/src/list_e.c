@@ -156,6 +156,8 @@ void ring_vm_listfuncs_swap(void *pPointer) {
 			if ((nNum1 >= 1) && (nNum2 >= 1) && (nNum1 <= nSize) && (nNum2 <= nSize) &&
 			    ((unsigned int)nNum1 != (unsigned int)nNum2)) {
 				ring_list_swap_gc(pVM->pRingState, pList, (unsigned int)nNum1, (unsigned int)nNum2);
+				ring_vm_listfuncs_updateself(pVM, pList, (unsigned int)nNum1);
+				ring_vm_listfuncs_updateself(pVM, pList, (unsigned int)nNum2);
 			} else {
 				RING_API_ERROR(RING_API_BADPARARANGE);
 			}
@@ -636,6 +638,9 @@ void ring_vm_listfuncs_sort(void *pPointer) {
 			RING_API_ERROR(RING_API_BADPARATYPE);
 			return;
 		}
+		for (x = 1; x <= ring_list_getsize_gc(pVM->pRingState, pList); x++) {
+			ring_vm_listfuncs_updateself(pVM, pList, x);
+		}
 		RING_API_RETLISTBYREF(pList);
 	} else {
 		RING_API_ERROR(RING_API_BADPARATYPE);
@@ -784,4 +789,15 @@ void ring_vm_listfuncs_refcount(void *pPointer) {
 		return;
 	}
 	RING_API_ERROR(RING_API_BADPARACOUNT);
+}
+
+void ring_vm_listfuncs_updateself(VM *pVM, List *pList, unsigned int nPos) {
+	List *pObject;
+	if (ring_list_islist_gc(pVM->pRingState, pList, nPos)) {
+		pObject = ring_list_getlist_gc(pVM->pRingState, pList, nPos);
+		if (ring_vm_oop_isobject(pVM, pObject)) {
+			ring_vm_oop_updateselfpointer(pVM, pObject, RING_OBJTYPE_LISTITEM,
+						      ring_list_getitem_gc(pVM->pRingState, pList, nPos));
+		}
+	}
 }
