@@ -17,4 +17,4 @@ class point
 
 	func set x
 
-		v = x
+		self.v = x
