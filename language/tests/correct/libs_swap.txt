@@ -1,0 +1,4 @@
+Start
+aList[1].v = 99
+aList[2].v = 10
+Done
