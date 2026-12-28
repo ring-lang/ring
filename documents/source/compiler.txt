@@ -22,6 +22,7 @@ Option		Description
 -go			Generate Object File
 -geo		Generate embedded object file (C source code)
 -w			Display Warnings 
+-v			Display Version 
 ============	=======================================================
 
 .. index:: 
