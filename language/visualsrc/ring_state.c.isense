@@ -183,7 +183,7 @@ cStr
 Type: char
 cFileName[RING_SMALLBUF]
 Type: int
-x,lCGI,lRun,lPrintIC,lPrintICFinal,lTokens,lRules,lIns,lPerformance,lSrc,lGenObj,lGenCObj,lWarn
+x,lCGI,lRun,lPrintIC,lPrintICFinal,lTokens,lRules,lIns,lPerformance,lSrc,lGenObj,lGenCObj,lWarn,lVersion
 ring_state_execute
 Type: RingState *
 pRingState

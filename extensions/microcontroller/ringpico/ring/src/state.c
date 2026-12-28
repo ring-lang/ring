@@ -457,7 +457,8 @@ RING_API void ring_state_cgiheader(RingState *pRingState) {
 RING_API void ring_state_main(int nArgc, char *pArgv[]) {
 	char *cStr;
 	char cFileName[RING_SMALLBUF];
-	int x, lCGI, lRun, lPrintIC, lPrintICFinal, lTokens, lRules, lIns, lPerformance, lSrc, lGenObj, lGenCObj, lWarn;
+	int x, lCGI, lRun, lPrintIC, lPrintICFinal, lTokens, lRules, lIns, lPerformance, lSrc, lGenObj, lGenCObj, lWarn,
+	    lVersion;
 	/* Init Values */
 	lCGI = 0;
 	lRun = 1;
@@ -474,6 +475,7 @@ RING_API void ring_state_main(int nArgc, char *pArgv[]) {
 	lWarn = 0;
 	lRingStateDebugSegFault = 0;
 	lRingStateCGI = 0;
+	lVersion = 0;
 	signal(SIGSEGV, ring_state_segfaultaction);
 	/* Check Startup files (ring.ring and ring.ringo) */
 	if (ring_general_fexists(RING_FILES_AUTOLOADSRC)) {
@@ -511,6 +513,9 @@ RING_API void ring_state_main(int nArgc, char *pArgv[]) {
 			} else if (strcmp(pArgv[x], "-w") == 0) {
 				lWarn = 1;
 				lRingStateDebugSegFault = 1;
+			} else if ((strcmp(pArgv[x], "-v") == 0) || (strcmp(pArgv[x], "-version") == 0) ||
+				   (strcmp(pArgv[x], "--version") == 0)) {
+				lVersion = 1;
 			} else if ((ring_general_issourcefile(pArgv[x]) || ring_general_isobjectfile(pArgv[x])) &&
 				   lSrc == 0) {
 				cStr = pArgv[x];
@@ -532,17 +537,21 @@ RING_API void ring_state_main(int nArgc, char *pArgv[]) {
 		ring_general_showtime();
 	}
 	srand(time(NULL));
-	/* Print Version */
-	if (((nArgc == 1) && (lSrc == RING_FALSE)) || (cStr == NULL)) {
-		ring_state_usageinfo();
+	/* Print Usage Info */
+	if (((nArgc == RING_ONE) && (lSrc == RING_FALSE)) || (cStr == NULL)) {
+		if (lVersion) {
+			printf("%s\n", RING_STATE_VERSIONANDPATCH);
+		} else {
+			ring_state_usageinfo();
+		}
 	}
 	/* Execute source file */
 	else {
 		ring_state_execute(cStr, lCGI, lRun, lPrintIC, lPrintICFinal, lTokens, lRules, lIns, lGenObj, lGenCObj,
 				   lWarn, nArgc, pArgv);
-		if (lPerformance) {
-			ring_general_showtime();
-		}
+	}
+	if (lPerformance) {
+		ring_general_showtime();
 	}
 }
 
@@ -612,5 +621,6 @@ RING_API void ring_state_usageinfo(void) {
 	puts("-geo      :  Generate embedded object file (C source code)");
 #endif
 	puts("-w        :  Display Warnings");
+	puts("-v        :  Display Version");
 	ring_general_printline();
 }
