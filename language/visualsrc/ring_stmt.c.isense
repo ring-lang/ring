@@ -7,7 +7,7 @@ Type: String *
 pString
 ring_parser_stmt
 Type: unsigned int
-x,nMark1,nMark2,nMark3,nStart,nEnd
+x, nMark1, nMark2, nMark3, nStart, nEnd, nMark4
 Type: unsigned int
 nLoadPackage,lLoopOrExitCommand,nLoadAgain,nForInVarsCount
 Type: unsigned int
@@ -25,6 +25,8 @@ cCurrentDir[RING_PATHSIZE]
 ring_parser_paralist
 Type: int
 nStart, nParaCount, lDuplication
+Type: unsigned int
+nTokenSize
 Type: const char *
 cToken, *cArguments
 Type: char *

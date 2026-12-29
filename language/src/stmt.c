@@ -246,7 +246,7 @@ int ring_parser_class(Parser *pParser) {
 }
 
 int ring_parser_stmt(Parser *pParser) {
-	unsigned int x, nMark1, nMark2, nMark3, nStart, nEnd;
+	unsigned int x, nMark1, nMark2, nMark3, nStart, nEnd, nMark4;
 	unsigned int nLoadPackage, lLoopOrExitCommand, nLoadAgain, nForInVarsCount;
 	unsigned int nVar, nLine, nLine2, lRetItemRef, nRequiredSize;
 	String *pString;
@@ -882,6 +882,8 @@ int ring_parser_stmt(Parser *pParser) {
 		if (ring_parser_iskeyword(pParser, K_AGAIN)) {
 			ring_parser_nexttoken(pParser);
 			RING_PARSER_IGNORENEWLINE;
+			/* The Loop command jumps to the condition */
+			nMark4 = ring_parser_icg_newlabel(pParser);
 			pParser->lAssignmentFlag = 0;
 			if (ring_parser_expr(pParser)) {
 				/* Generate Code (Test Condition) */
@@ -897,7 +899,7 @@ int ring_parser_stmt(Parser *pParser) {
 					/* Set Exit Mark */
 					ring_parser_icg_addoperandint(pParser, pMark3, nMark2);
 					/* Set Loop Mark */
-					ring_parser_icg_addoperandint(pParser, pMark3, nMark1);
+					ring_parser_icg_addoperandint(pParser, pMark3, nMark4);
 					/* End Loop (Remove Exit Mark) */
 					ring_parser_icg_newoperation(pParser, ICO_POPEXITMARK);
 				} else {
