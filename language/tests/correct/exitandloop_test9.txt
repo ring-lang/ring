@@ -64,10 +64,5 @@ three
 four
 five
 ******************** x = 1
-one
-two
-three
-four
-five
 ==========
 done
