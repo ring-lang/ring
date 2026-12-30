@@ -18,6 +18,10 @@ class myclass
 		y = srandom(1)
 		? "y=[" + y + "]"
 
+		for x in self
+			? x
+		next
+
 	func operator op, v
 		if op = "len"
 			return 2

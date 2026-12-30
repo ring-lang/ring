@@ -9,6 +9,10 @@ done
 
 eval("x = [1]")
 
+? type(x)
+? len(x)
+? x
+
 ? "Done"
 
 class point
