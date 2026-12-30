@@ -315,7 +315,7 @@ void ring_vm_oop_property(VM *pVM) {
 	/* Get Object State */
 	pScope = pVM->pActiveMem;
 	pVM->pActiveMem = RING_OBJECT_GETOBJECTDATA(pVar);
-	pVM->lGetSetProperty = 1;
+	pVM->lGetSetProperty = RING_TRUE;
 	if (ring_vm_findvar(pVM, RING_VM_IR_READC) == 0) {
 		/* Create the attribute if we are in the class region after the class name */
 		if (pVM->nInClassRegion) {
@@ -325,14 +325,14 @@ void ring_vm_oop_property(VM *pVM) {
 			RING_VM_STACK_POP;
 			ring_vm_findvar(pVM, RING_VM_IR_READC);
 			pVM->pActiveMem = pScope;
-			pVM->lGetSetProperty = 0;
-			pVM->pGetSetObject = NULL;
+			/* We keep pGetSetObject because ICO_DUPLICATE could use it */
+			pVM->lGetSetProperty = RING_FALSE;
 			return;
 		}
 		pVM->pActiveMem = pScope;
-		pVM->lGetSetProperty = 0;
+		pVM->lGetSetProperty = RING_FALSE;
 		pVM->pGetSetObject = NULL;
-		if (pVM->lActiveCatch == 0) {
+		if (pVM->lActiveCatch == RING_FALSE) {
 			/*
 			**  We check lActiveCatch because we may have error "accessing private attribute'
 			**  while we are using ring_vm_findvar
@@ -347,7 +347,7 @@ void ring_vm_oop_property(VM *pVM) {
 	}
 	pVM->pActiveMem = pScope;
 	/* Note: We don't set pVM->pGetSetObject to NULL because it could be used by ICO_DUPLICATE */
-	pVM->lGetSetProperty = 0;
+	pVM->lGetSetProperty = RING_FALSE;
 }
 
 void ring_vm_oop_loadmethod(VM *pVM) { ring_vm_oop_loadmethod2(pVM, RING_VM_IR_READC); }
