@@ -525,6 +525,7 @@ aTests = [
 	[ :name = "For-In Loop (Part 39)", :Command = "ring forinloop/forinstringrealloc.ring" ],
 	[ :name = "For-In Loop (Part 40)", :Command = "ring forinloop/test12.ring" ],
 	[ :name = "For-In Loop (Part 41)", :Command = "ring forinloop/test13.ring" ],
+	[ :name = "For-In Loop (Part 42)", :Command = "ring forinloop/test14.ring" ],
 	[ :name = "Standard Functions (Part 1)", :Command = "ring libs/substr1.ring" ],
 	[ :name = "Standard Functions (Part 2)", :Command = "ring libs/substr2.ring" ],
 	[ :name = "Standard Functions (Part 3)", :Command = "ring libs/substr3.ring" ],
