@@ -4,7 +4,8 @@
 
 int ring_vm_pushvarptr(VM *pVM) {
 	/* Check Scope Life Time */
-	if (RING_VM_IR_GETINTREG != pVM->nActiveScopeID) {
+	if ((RING_VM_IR_GETINTREG != pVM->nActiveScopeID) ||
+	    (RING_VAR_GETTYPE((List *)RING_VM_IR_READPVALUE(RING_VM_IR_REG2)) == RING_VM_POINTER)) {
 		/* Reset register used for the pointer */
 		RING_VM_IR_READIVALUE(RING_VM_IR_REG2) = 0;
 		RING_VM_IR_SETREG2TYPE(RING_VM_REGTYPE_INT);
@@ -33,7 +34,8 @@ void ring_vm_pusharg(VM *pVM) {
 	List *pList;
 	pList = ring_list_getlist(pVM->pActiveMem, RING_VM_IR_GETINTREG);
 	/* Check if the variable list contains another type */
-	if (ring_list_getlisttype_gc(pVM->pRingState, pList) != RING_VM_IR_GETSMALLINTREG) {
+	if ((ring_list_getlisttype_gc(pVM->pRingState, pList) != RING_VM_IR_GETSMALLINTREG) ||
+	    (RING_VAR_GETTYPE(pList) == RING_VM_POINTER)) {
 		RING_VM_IR_OPCODE = ICO_LOADADDRESS;
 		RING_VM_IR_SETFLAGREG(RING_FALSE);
 		ring_vm_loadaddress(pVM);
