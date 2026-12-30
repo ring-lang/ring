@@ -346,9 +346,9 @@ RING_API void ring_list_acceptlistbyref_gc(void *pState, List *pList, unsigned i
 }
 
 RING_API void ring_list_setlistbyref_gc(void *pState, List *pList, unsigned int index, List *pRef) {
-	ring_list_acceptlistbyref_gc(pState, pList, index, pRef);
-	/* Increment the Reference */
+	/* Increment the Reference before the old list is deleted (pRef could be inside it) */
 	ring_list_updaterefcount_gc(pState, pRef, RING_LISTREF_INC);
+	ring_list_acceptlistbyref_gc(pState, pList, index, pRef);
 }
 
 RING_API void ring_list_updaterefcount_gc(void *pState, List *pList, int nChange) {
