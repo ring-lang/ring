@@ -7,7 +7,7 @@ ring_vm_newscope
 ring_vm_newscopeid
 ring_vm_deletescope
 Type: List *
-pList
+pList, *pScope
 Type: unsigned int
 x
 ring_vm_findvar
@@ -41,9 +41,6 @@ ring_vm_addnewnumbervar
 Type: List *
 pList
 ring_vm_addnewstringvar
-Type: List *
-pList
-ring_vm_addnewstringvar2
 Type: List *
 pList
 ring_vm_addnewpointervar

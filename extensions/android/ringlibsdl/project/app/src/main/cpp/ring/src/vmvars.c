@@ -64,16 +64,20 @@ void ring_vm_newscopeid(VM *pVM) {
 }
 
 void ring_vm_deletescope(VM *pVM) {
-	List *pList;
+	List *pList, *pScope;
 	unsigned int x;
 	if (RING_VM_SCOPESCOUNT < 2) {
 		ring_vm_error(pVM, RING_NOSCOPE);
 		ring_state_exit(pVM->pRingState, RING_EXIT_FAIL);
 	}
-	/* Process Lists */
-	for (x = ring_list_getsize(pVM->pActiveMem); x >= 1; x--) {
-		if (ring_list_islist(pVM->pActiveMem, x)) {
-			pList = ring_list_getlist(pVM->pActiveMem, x);
+	/*
+	**  Process Lists
+	**  Note: pVM->pActiveMem is not the last scope when we are inside braces or the class region
+	*/
+	pScope = RING_VM_GETLASTSCOPE;
+	for (x = ring_list_getsize(pScope); x >= 1; x--) {
+		if (ring_list_islist(pScope, x)) {
+			pList = ring_list_getlist(pScope, x);
 			/* Check adding numeric arguments to the cache */
 			if (ring_list_isargcache_gc(pVM->pRingState, pList)) {
 				/*
