@@ -12,21 +12,19 @@ Type: unsigned int
 x,lFound
 ring_vm_assignment
 Type: List *
-pVar,*pList,*pTempList
-Type: String *
-pStr1, *pString
-Type: double
-nNum1
+pVar,*pList,*pTempList,*pObj
 Type: Item *
 pItem
-Type: unsigned int
-nBeforeEqual, nType
-Type: List *
-pObj
+Type: String *
+pStr1, *pString
 Type: const char *
 cOP
 Type: void *
 pPtr
+Type: double
+nNum1
+Type: unsigned int
+nBeforeEqual, nType
 ring_vm_inc
 Type: List *
 pVar

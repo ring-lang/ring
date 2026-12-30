@@ -153,14 +153,13 @@ void ring_vm_loadaddress(VM *pVM) {
 }
 
 void ring_vm_assignment(VM *pVM) {
-	List *pVar, *pList, *pTempList;
-	String *pStr1, *pString;
-	double nNum1;
+	List *pVar, *pList, *pTempList, *pObj;
 	Item *pItem;
-	unsigned int nBeforeEqual, nType;
-	List *pObj;
+	String *pStr1, *pString;
 	const char *cOP;
 	void *pPtr;
+	double nNum1;
+	unsigned int nBeforeEqual, nType;
 	nBeforeEqual = pVM->nBeforeEqual;
 	pVM->nBeforeEqual = OP_EQUAL;
 	switch (RING_VM_STACK_PREVOBJTYPE) {
@@ -185,6 +184,7 @@ void ring_vm_assignment(VM *pVM) {
 				return;
 			}
 			if (nBeforeEqual == OP_EQUAL) {
+				ring_vm_gc_checkupdatereference(pVM, pVar);
 				RING_VAR_SETTYPE(pVar, RING_VM_STRING);
 				RING_VAR_SETSTRING2_GC(pVM->pRingState, pVar, ring_string_get(pStr1),
 						       ring_string_size(pStr1));
@@ -224,6 +224,7 @@ void ring_vm_assignment(VM *pVM) {
 				return;
 			}
 			if (nBeforeEqual == OP_EQUAL) {
+				ring_vm_gc_checkupdatereference(pVM, pVar);
 				RING_VAR_SETTYPE(pVar, RING_VM_NUMBER);
 				RING_VAR_SETNUMBER_GC(pVM->pRingState, pVar, nNum1);
 			} else {
