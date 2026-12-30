@@ -231,6 +231,7 @@ RING_API void ring_vm_call2(VM *pVM) {
 		pFuncCall->nForStep = ring_list_getsize(pVM->pForStep);
 		pFuncCall->nExitMark = ring_list_getsize(pVM->pExitMark);
 		pFuncCall->nLoopMark = ring_list_getsize(pVM->pLoopMark);
+		pFuncCall->nTry = ring_list_getsize(pVM->pTry);
 		pFuncCall->nActiveScopeID = pVM->nActiveScopeID;
 		/* Clear nLoadAddressScope */
 		pVM->nLoadAddressScope = RING_VARSCOPE_NOTHING;
@@ -370,6 +371,7 @@ void ring_vm_return(VM *pVM) {
 		ring_vm_backstate(pVM, pVM->pForStep, pFuncCall->nForStep);
 		ring_vm_backstate(pVM, pVM->pExitMark, pFuncCall->nExitMark);
 		ring_vm_backstate(pVM, pVM->pLoopMark, pFuncCall->nLoopMark);
+		ring_vm_backstate(pVM, pVM->pTry, pFuncCall->nTry);
 		pVM->nActiveScopeID = pFuncCall->nActiveScopeID;
 		/* Avoid wrong Stack Pointer Value */
 		if (pVM->nSP > pVM->nFuncSP + 1) {
@@ -435,6 +437,7 @@ void ring_vm_return(VM *pVM) {
 		if (pVM->lCallMainFunction == 0) {
 			pVM->nPC--;
 			pVM->nSP = pVM->nEvalSP;
+			ring_vm_backstate(pVM, pVM->pTry, 0);
 			if (ring_vm_loadfunc2(pVM, RING_CSTR_MAIN, RING_FALSE)) {
 				ring_vm_call(pVM);
 				pVM->lCallMainFunction = 1;

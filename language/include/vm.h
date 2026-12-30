@@ -78,6 +78,7 @@ typedef struct FuncCall {
 	unsigned int nForStep;
 	unsigned int nExitMark;
 	unsigned int nLoopMark;
+	unsigned int nTry;
 	unsigned int nCurrentGlobalScope;
 	unsigned int nActiveScopeID;
 	unsigned int nNestedLists;

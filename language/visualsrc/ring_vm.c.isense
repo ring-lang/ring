@@ -110,6 +110,8 @@ nExitMark
 Type: unsigned int
 nLoopMark
 Type: unsigned int
+nTry
+Type: unsigned int
 nCurrentGlobalScope
 Type: unsigned int
 nActiveScopeID
