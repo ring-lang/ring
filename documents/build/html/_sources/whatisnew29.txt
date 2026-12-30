@@ -341,6 +341,7 @@ More Improvements
 * Ring VM - ring_vm_delete() - Clean references in the pDeleteLater list
 * Ring VM - ring_vm_delete() - Close C libs after cleaning the pDeleteLater list
 * Ring VM - ring_vm_api_newlistusingblocks() - Better code
+* Ring VM - ring_vm_savestate() - Better Code
 * Ring VM - ring_vm_restorestate() - Better Code
 * Ring VM - ring_vm_loadfunc2() - Better Code
 * Ring VM - ring_vm_listassignment() - Copy the source first
