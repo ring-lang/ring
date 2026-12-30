@@ -1015,6 +1015,7 @@ aTests = [
 	[ :name = "Using References (Part 139)", :Command = "ring references/refandlists3.ring" ],
 	[ :name = "Using References (Part 140)", :Command = "ring references/cyclecopy.ring" ],
 	[ :name = "Using References (Part 141)", :Command = "ring references/cycledelete.ring" ],
+	[ :name = "Using References (Part 142)", :Command = "ring references/refanditem.ring" ],
 	[ :name = "Memory Usage (Part 1)", :Command = "ring memory/ismempool.ring" ],
 	[ :name = "Memory Usage (Part 2)", :Command = "ring memory/leak1.ring" ],
 	[ :name = "Memory Usage (Part 3)", :Command = "ring memory/leak2.ring" ],
