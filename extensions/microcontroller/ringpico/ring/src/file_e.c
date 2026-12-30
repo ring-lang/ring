@@ -101,8 +101,14 @@ void ring_vm_file_freopen(void *pPointer) {
 		pFile = (FILE *)RING_API_GETCPOINTER(3, RING_VM_POINTER_FILE);
 		RING_API_CHECKNULLPOINTER(pFile);
 		pFile2 = freopen(RING_API_GETSTRING(1), RING_API_GETSTRING(2), pFile);
+		/* The stream is closed when freopen() fails (Don't close it again) */
+		if ((pFile2 == NULL) && (pFile != stdin) && (pFile != stdout) && (pFile != stderr)) {
+			ring_list_setpointer_gc(((VM *)pPointer)->pRingState, RING_API_GETLIST(3),
+						RING_CPOINTER_POINTER, NULL);
+		}
 		RING_API_CHECKNULLPOINTER(pFile2);
-		RING_API_RETCPOINTER(pFile2, RING_VM_POINTER_FILE);
+		/* We return the same handle (To close it once) */
+		RING_API_RETLIST(RING_API_GETLIST(3));
 	} else {
 		RING_API_ERROR(RING_API_BADPARATYPE);
 	}
