@@ -1,0 +1,8 @@
+Start
+Error (R24) : Using uninitialized variable: apple
+Error (R24) : Using uninitialized variable: apple
+Error (R24) : Using uninitialized variable: apple
+Error (R24) : Using uninitialized variable: apple
+Error (R24) : Using uninitialized variable: apple
+Error (R24) : Using uninitialized variable: apple
+Done

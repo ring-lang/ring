@@ -873,6 +873,7 @@ aTests = [
 	[ :name = "Error Message (Part 27)", :Command = "ring errormsg/call7.ring" ],
 	[ :name = "Error Message (Part 28)", :Command = "ring errormsg/cfunc.ring" ],
 	[ :name = "Error Message (Part 29)", :Command = "ring errormsg/duppara.ring" ],
+	[ :name = "Error Message (Part 30)", :Command = "ring errormsg/trycatch.ring" ],
 	[ :name = "Using Ring Object (Part 1)", :Command = "ring ringo/app.ring" ],
 	[ :name = "Using Ring Object (Part 2)", :Command = "ring ringo/test.ring" ],
 	[ :name = "Using References (Part 1)", :Command = "ring references/pointer.ring" ],
