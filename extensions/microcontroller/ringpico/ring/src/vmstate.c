@@ -47,6 +47,7 @@ void ring_vm_savestate(VM *pVM, List *pList) {
 	pVMState->aPointers[4] = pVM->pPCBlockFlag;
 	pVMState->aPointers[5] = pVM->pGetSetObject;
 	pVMState->aPointers[6] = pVM->pAssignment;
+	pVMState->aPointers[7] = pVM->pSetProperty;
 }
 
 void ring_vm_restorestate(VM *pVM, List *pList, unsigned int nPos, unsigned int nFlag) {
@@ -90,6 +91,10 @@ void ring_vm_restorestate(VM *pVM, List *pList, unsigned int nPos, unsigned int 
 		pVM->pPCBlockFlag = (List *)pVMState->aPointers[4];
 	}
 	ring_vm_backstate(pVM, pVM->pPCBlockFlag, pVMState->aNumbers[7]);
+	if (((List *)pVMState->aPointers[7]) != pVM->pSetProperty) {
+		ring_list_addpointer_gc(pVM->pRingState, aListsToDelete, pVM->pSetProperty);
+		pVM->pSetProperty = (List *)pVMState->aPointers[7];
+	}
 	pVM->nBlockCounter = pVMState->aNumbers[8];
 	ring_vm_backstate(pVM, pVM->pActivePackage, pVMState->aNumbers[10]);
 	pVM->nNoSetterMethod = pVMState->aNumbers[11];

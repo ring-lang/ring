@@ -51,18 +51,6 @@ pVMState
 Type: List *
 pSetProperty
 ring_vm_backstate
-ring_vm_savestack
-Type: int
-nSP
-Type: List *
-pList
-Type: Item *
-pItem
-ring_vm_restorestack
-Type: unsigned int
-x
-Type: Item *
-pItem
 ring_vm_addsavedlist
 ring_vm_deletesavedlists
 Type: unsigned int
