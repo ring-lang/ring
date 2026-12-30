@@ -105,7 +105,8 @@ void ring_vm_loadaddress(VM *pVM) {
 		ring_vm_setvarprivateflag(pVM, (List *)RING_VM_STACK_READP, pVM->lPrivateFlag);
 	}
 	/* Don't change instruction if it's LoadAFirst */
-	if ((pVM->lFirstAddress == 1) || (lFound == 0)) {
+	if ((pVM->lFirstAddress == 1) || (lFound == 0) ||
+	    ((RING_VM_STACK_OBJTYPE == RING_OBJTYPE_VARIABLE) && ring_vm_checknull(pVM, RING_CHECKNULL_NOERROR))) {
 		return;
 	}
 	if (pVM->nVarScope == RING_VARSCOPE_GLOBAL) {
@@ -337,7 +338,8 @@ void ring_vm_loadapushv(VM *pVM) {
 		/* Support for private attributes */
 		ring_vm_setvarprivateflag(pVM, (List *)RING_VM_STACK_READP, pVM->lPrivateFlag);
 	}
-	if (pVM->nVarScope == RING_VARSCOPE_GLOBAL) {
+	if ((pVM->nVarScope == RING_VARSCOPE_GLOBAL) &&
+	    !((RING_VM_STACK_OBJTYPE == RING_OBJTYPE_VARIABLE) && ring_vm_checknull(pVM, RING_CHECKNULL_NOERROR))) {
 		/* Replace LoadAPushV with PUSHPV for better performance */
 		RING_VM_IR_OPCODE = ICO_PUSHPV;
 		RING_VM_IR_ITEMSETPOINTER(RING_VM_IR_ITEM(RING_VM_IR_REG2), RING_VM_STACK_READP);
