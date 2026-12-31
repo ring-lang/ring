@@ -327,6 +327,7 @@ void ring_vm_listassignment(VM *pVM, unsigned int nBeforeEqual) {
 	void *pPtr;
 	unsigned int nType;
 	pVar = NULL;
+	pTempList = NULL;
 	if (RING_VM_STACK_ISSTRING) {
 		pStr1 = RING_VM_STACK_GETSTRINGRAW;
 		RING_VM_STACK_POP;
@@ -393,7 +394,15 @@ void ring_vm_listassignment(VM *pVM, unsigned int nBeforeEqual) {
 		}
 		if (nBeforeEqual == OP_EQUAL) {
 			if (ring_item_gettype(pItem) != ITEMTYPE_LIST) {
-				/* We check the type to avoid deleting the current list if it's a reference */
+				/*
+				**  We check the type to avoid deleting the current list if it's a reference
+				**  We copy the source because the item could be inside the source
+				*/
+				if (!ring_list_isref_gc(pVM->pRingState, pVar) &&
+				    !ring_list_iscopybyref_gc(pVM->pRingState, pVar)) {
+					pTempList = ring_list_new_gc(pVM->pRingState, RING_ZERO);
+					ring_vm_listcopy(pVM, pTempList, pVar);
+				}
 				ring_item_settype_gc(pVM->pRingState, pItem, ITEMTYPE_LIST);
 			}
 			pList = ring_item_getlist(pItem);
@@ -415,8 +424,10 @@ void ring_vm_listassignment(VM *pVM, unsigned int nBeforeEqual) {
 					ring_list_swaptwolists_gc(pVM->pRingState, pList, pVar);
 				} else {
 					/* We copy source first (could be inside the list that we are going to empty) */
-					pTempList = ring_list_new_gc(pVM->pRingState, RING_ZERO);
-					ring_vm_listcopy(pVM, pTempList, pVar);
+					if (pTempList == NULL) {
+						pTempList = ring_list_new_gc(pVM->pRingState, RING_ZERO);
+						ring_vm_listcopy(pVM, pTempList, pVar);
+					}
 					ring_list_deleteallitems_gc(pVM->pRingState, pList);
 					ring_list_swaptwolists(pList, pTempList);
 					ring_list_delete_gc(pVM->pRingState, pTempList);
