@@ -385,6 +385,7 @@ aTests = [
 	[ :name = "Assignment (Part 11)", :Command = "ring assignment/strindex.ring" ],
 	[ :name = "Assignment (Part 12)", :Command = "ring assignment/assignsublist1.ring" ],
 	[ :name = "Assignment (Part 13)", :Command = "ring assignment/assignsublist2.ring" ],
+	[ :name = "Assignment (Part 14)", :Command = "ring assignment/test9.ring" ],
 	[ :name = "New Line (Part 1)", :Command = "ring newline/new.ring" ],
 	[ :name = "New Line (Part 2)", :Command = "ring newline/comma.ring" ],
 	[ :name = "New Object (Part 1)", :Command = "ring new/new.ring" ],
