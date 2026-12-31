@@ -32,7 +32,9 @@ RING_API void ring_vm_error(VM *pVM, const char *cStr) {
 			pVM->lInErrorHandler = RING_FALSE;
 			if (pVM->lPassError == RING_TRUE) {
 				pVM->lPassError = RING_FALSE;
-				return;
+				if (strcmp(cStr, RING_VM_ERROR_STACKOVERFLOW) != 0) {
+					return;
+				}
 			}
 		}
 		if (pVM->lHideErrorMsg == RING_FALSE) {
@@ -41,7 +43,8 @@ RING_API void ring_vm_error(VM *pVM, const char *cStr) {
 		/* Trace */
 		pVM->lActiveError = RING_FALSE;
 		RING_VM_TRACEEVENT(RING_VM_TRACEEVENT_ERROR);
-		if ((pVM->lPassError == RING_TRUE) && (!pVM->lInErrorHandler)) {
+		if ((pVM->lPassError == RING_TRUE) && (!pVM->lInErrorHandler) &&
+		    (strcmp(cStr, RING_VM_ERROR_STACKOVERFLOW) != 0)) {
 			pVM->lPassError = RING_FALSE;
 			return;
 		}
