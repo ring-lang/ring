@@ -1,0 +1,4 @@
+
+errormsg/fortint.ring Line (6) Error (C13) : Error in variable name
+
+errormsg/fortint.ring errors count : 1 
