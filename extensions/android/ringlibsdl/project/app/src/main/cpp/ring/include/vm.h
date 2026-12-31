@@ -197,6 +197,7 @@ typedef struct VM {
 	unsigned int lTraceActive : 1;
 	unsigned int lPassError : 1;
 	unsigned int lHideErrorMsg : 1;
+	unsigned int lInErrorHandler : 1;
 	unsigned int lFullStringToNum : 1;
 	unsigned int lSubStringToNumError : 1;
 	unsigned int lOptionalLoop : 1;

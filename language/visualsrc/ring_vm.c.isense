@@ -352,6 +352,8 @@ lPassError: 1
 Type: unsigned int
 lHideErrorMsg: 1
 Type: unsigned int
+lInErrorHandler : 1
+Type: unsigned int
 lFullStringToNum: 1
 Type: unsigned int
 lSubStringToNumError: 1

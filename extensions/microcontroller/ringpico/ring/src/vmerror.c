@@ -21,11 +21,17 @@ RING_API void ring_vm_error(VM *pVM, const char *cStr) {
 	}
 	pVM->lCheckBraceError = RING_TRUE;
 	if (ring_list_getsize(pVM->pTry) == RING_ZERO) {
-		if (ring_list_findstring_gc(pVM->pRingState, pVM->pFunctionsMap, RING_CSTR_RINGVMERRORHANDLER,
+		/* An error inside ringvm_errorhandler() doesn't call it again */
+		if ((!pVM->lInErrorHandler) &&
+		    ring_list_findstring_gc(pVM->pRingState, pVM->pFunctionsMap, RING_CSTR_RINGVMERRORHANDLER,
 					    RING_FUNCMAP_NAME)) {
+			pVM->lInErrorHandler = RING_TRUE;
+			pVM->lActiveError = RING_FALSE;
 			ring_vm_callfuncwithouteval(pVM, RING_CSTR_RINGVMERRORHANDLER, RING_FALSE);
-			if (pVM->lPassError == 1) {
-				pVM->lPassError = 0;
+			pVM->lActiveError = RING_TRUE;
+			pVM->lInErrorHandler = RING_FALSE;
+			if (pVM->lPassError == RING_TRUE) {
+				pVM->lPassError = RING_FALSE;
 				return;
 			}
 		}
@@ -35,7 +41,7 @@ RING_API void ring_vm_error(VM *pVM, const char *cStr) {
 		/* Trace */
 		pVM->lActiveError = RING_FALSE;
 		RING_VM_TRACEEVENT(RING_VM_TRACEEVENT_ERROR);
-		if (pVM->lPassError == RING_TRUE) {
+		if ((pVM->lPassError == RING_TRUE) && (!pVM->lInErrorHandler)) {
 			pVM->lPassError = RING_FALSE;
 			return;
 		}

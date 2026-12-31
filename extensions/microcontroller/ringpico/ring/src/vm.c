@@ -176,6 +176,7 @@ VM *ring_vm_new(RingState *pRingState) {
 	pVM->lPassError = 0;
 	/* Hide Error message - don't display it in ring_vm_error() */
 	pVM->lHideErrorMsg = 0;
+	pVM->lInErrorHandler = 0;
 	/* Custom Global Scopes (using load package) */
 	pVM->pGlobalScopes = ring_list_new_gc(pVM->pRingState, RING_ZERO);
 	pVM->pActiveGlobalScopes = ring_list_new_gc(pVM->pRingState, RING_ZERO);
