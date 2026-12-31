@@ -1,8 +1,6 @@
 ring_vm_callfuncwithouteval
 Type: unsigned int
-nCFuncSP, nCFuncParaCount, lEvalCalledFromRingCode
-Type: unsigned int
-nPC
+nCFuncSP, nCFuncParaCount, lEvalCalledFromRingCode, nPC, nTry
 ring_vm_callfunction
 Type: unsigned int
 nCurrentFuncCall

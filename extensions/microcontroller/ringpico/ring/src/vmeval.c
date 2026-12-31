@@ -1,12 +1,12 @@
-/* Copyright (c) 2013-2026 Mahmoud Fayed <msfclipper@yahoo.com> */
+/* Copyright (c) 2013-2027 Mahmoud Fayed <msfclipper@yahoo.com> */
 
 #include "ring.h"
 /* Fast Function Call for Ring VM (Without Eval) */
 
 RING_API void ring_vm_callfuncwithouteval(VM *pVM, const char *cFunc, unsigned int lMethod) {
-	unsigned int nCFuncSP, nCFuncParaCount, lEvalCalledFromRingCode;
-	unsigned int nPC;
+	unsigned int nCFuncSP, nCFuncParaCount, lEvalCalledFromRingCode, nPC, nTry;
 	nPC = pVM->nPC;
+	nTry = ring_list_getsize(pVM->pTry);
 	nCFuncSP = pVM->nCFuncSP;
 	nCFuncParaCount = pVM->nCFuncParaCount;
 	lEvalCalledFromRingCode = pVM->lEvalCalledFromRingCode;
@@ -21,12 +21,18 @@ RING_API void ring_vm_callfuncwithouteval(VM *pVM, const char *cFunc, unsigned i
 	/* Execute the function */
 	do {
 		ring_vm_fetch(pVM);
-		if (pVM->nPC == nPC) {
+		/* If we have active Catch block then continue in the main loop */
+		if ((ring_list_getsize(pVM->pTry) < nTry) || (pVM->nPC == nPC)) {
 			break;
 		}
 	} while (pVM->nPC <= RING_VM_INSTRUCTIONSCOUNT);
-	/* Prepare the function output as a value */
-	ring_vm_pushv(pVM);
+	/*
+	**  Prepare the function output as a value
+	**  Don't return a value if we have active Catch block
+	*/
+	if (ring_list_getsize(pVM->pTry) >= nTry) {
+		ring_vm_pushv(pVM);
+	}
 	pVM->nCFuncSP = nCFuncSP;
 	pVM->nCFuncParaCount = nCFuncParaCount;
 	pVM->lEvalCalledFromRingCode = lEvalCalledFromRingCode;

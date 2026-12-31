@@ -273,4 +273,6 @@ Type: VMState *
 pVMState
 Type: int
 nBraceNewLine
+Type: unsigned int
+nTry
 ring_vm_oop_pushobjstate

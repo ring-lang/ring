@@ -1,5 +1,5 @@
 /*
-**  Copyright (c) 2013-2026 Mahmoud Fayed <msfclipper@yahoo.com>
+**  Copyright (c) 2013-2027 Mahmoud Fayed <msfclipper@yahoo.com>
 **  pClassesMap ( cClass Name ,  iPC , cParentClass, aMethodsList , nFlagIsParentClassInformation, PointerToPackage )
 **  pClassesMap ( cClass Name, Pointer to List that represent class inside a Package, Pointer to File )
 **  pFunctionsMap ( Name, PC, FileName, Private Flag )
@@ -1395,6 +1395,7 @@ void ring_vm_oop_cleansetpropertylist(VM *pVM) {
 int ring_vm_oop_internalcallforbracemethod(VM *pVM, const char *cMethod) {
 	VMState *pVMState;
 	int nBraceNewLine;
+	unsigned int nTry;
 	if (pVM->nCurrentObjState && ring_list_getsize(pVM->pBraceObjects) && (pVM->lCallMethod == 0) &&
 	    (ring_vm_oop_callmethodinsideclass(pVM) == 0)) {
 		pVMState = (VMState *)ring_list_getpointer(pVM->pBraceObjects, ring_list_getsize(pVM->pBraceObjects));
@@ -1403,8 +1404,10 @@ int ring_vm_oop_internalcallforbracemethod(VM *pVM, const char *cMethod) {
 			if (nBraceNewLine != 0) {
 				RING_VM_STACK_POP;
 			}
+			nTry = ring_list_getsize(pVM->pTry);
 			ring_vm_callfuncwithouteval(pVM, cMethod, RING_TRUE);
-			if (nBraceNewLine == 0) {
+			/* If have a Catch block then no value to return */
+			if ((nBraceNewLine == 0) && (ring_list_getsize(pVM->pTry) >= nTry)) {
 				RING_VM_STACK_POP;
 			}
 			return RING_TRUE;
