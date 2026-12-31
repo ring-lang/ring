@@ -1,5 +1,7 @@
 ring_vm_callfuncwithouteval
 Type: unsigned int
+nCFuncSP, nCFuncParaCount, lEvalCalledFromRingCode
+Type: unsigned int
 nPC
 ring_vm_callfunction
 Type: unsigned int
@@ -9,19 +11,19 @@ Type: unsigned int
 nEvalReturnPC,lEvalReallocationFlag,nPC,nRunVM,nSP,nFuncSP,nCFuncSP,nCFuncParaCount,nLineNumber
 ring_vm_eval
 Type: unsigned int
-nPC,nCont,nLastPC,nRunVM,x,nSize,nMark,nIns,lUpdate,nFunctions,nClasses,nPackages
+nPC, nCont, nLastPC, nRunVM, x, nSize, nMark, nIns, lUpdate, nFunctions, nClasses, nPackages, nFiles
 Type: unsigned int
 aPara[2]
 Type: Scanner *
 pScanner
 Type: List *
-pIR
+pIR, *pList, *pSizes
 ring_vm_returneval
 Type: unsigned int
 aPara[2]
 ring_vm_mainloopforeval
 Type: unsigned int
-nDontDelete,nType,nOut,nSP,nFuncSP,nCFuncSP,nCFuncParaCount,nInClassRegion,nInsideEval,nStartPC,nEvalSP
+nDontDelete, nType, nOut, nSP, nFuncSP, nCFuncSP, nCFuncParaCount, nInClassRegion, nInsideEval, nStartPC, nEvalSP, lCatchErrorOutsideEval
 Type: double
 nNumber
 Type: String *

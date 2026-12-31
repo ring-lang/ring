@@ -4,8 +4,13 @@
 /* Fast Function Call for Ring VM (Without Eval) */
 
 RING_API void ring_vm_callfuncwithouteval(VM *pVM, const char *cFunc, unsigned int lMethod) {
+	unsigned int nCFuncSP, nCFuncParaCount, lEvalCalledFromRingCode;
 	unsigned int nPC;
 	nPC = pVM->nPC;
+	nCFuncSP = pVM->nCFuncSP;
+	nCFuncParaCount = pVM->nCFuncParaCount;
+	lEvalCalledFromRingCode = pVM->lEvalCalledFromRingCode;
+	pVM->lEvalCalledFromRingCode = 0;
 	/* Load the function and call it */
 	ring_vm_loadfunc2(pVM, cFunc, RING_FALSE);
 	ring_vm_call2(pVM);
@@ -22,6 +27,9 @@ RING_API void ring_vm_callfuncwithouteval(VM *pVM, const char *cFunc, unsigned i
 	} while (pVM->nPC <= RING_VM_INSTRUCTIONSCOUNT);
 	/* Prepare the function output as a value */
 	ring_vm_pushv(pVM);
+	pVM->nCFuncSP = nCFuncSP;
+	pVM->nCFuncParaCount = nCFuncParaCount;
+	pVM->lEvalCalledFromRingCode = lEvalCalledFromRingCode;
 }
 /* Fast Function Call for Extensions (Without Eval) */
 
@@ -85,15 +93,17 @@ RING_API void ring_vm_runcode(VM *pVM, const char *cStr) {
 /* Eval Functions */
 
 int ring_vm_eval(VM *pVM, const char *cStr) {
-	unsigned int nPC, nCont, nLastPC, nRunVM, x, nSize, nMark, nIns, lUpdate, nFunctions, nClasses, nPackages;
+	unsigned int nPC, nCont, nLastPC, nRunVM, x, nSize, nMark, nIns, lUpdate, nFunctions, nClasses, nPackages,
+	    nFiles;
 	unsigned int aPara[2];
 	Scanner *pScanner;
-	List *pIR;
+	List *pIR, *pList, *pSizes;
 	nSize = strlen(cStr);
 	if (nSize == 0) {
 		return RING_FALSE;
 	}
 	nPC = pVM->nPC;
+	nFiles = ring_list_getsize(pVM->pRingState->pRingFilesList);
 	/* Add virtual file name */
 	ring_list_addstring_gc(pVM->pRingState, pVM->pRingState->pRingFilesList, RING_CSTR_EVAL);
 	ring_list_addstring_gc(pVM->pRingState, pVM->pRingState->pRingFilesStack, RING_CSTR_EVAL);
@@ -113,7 +123,16 @@ int ring_vm_eval(VM *pVM, const char *cStr) {
 	nFunctions = ring_list_getsize(pVM->pFunctionsMap);
 	nClasses = ring_list_getsize(pVM->pClassesMap);
 	nPackages = ring_list_getsize(pVM->pPackagesMap);
-	/* Call Parser */
+	/*
+	**  Call Parser
+	**  The new code could add classes to packages that already exist
+	*/
+	pSizes = ring_list_new_gc(pVM->pRingState, RING_ZERO);
+	for (x = 1; x <= nPackages; x++) {
+		pList = ring_list_getlist(pVM->pPackagesMap, x);
+		pList = ring_list_getlist(pList, RING_PACKAGES_CLASSESLIST);
+		ring_list_addint_gc(pVM->pRingState, pSizes, ring_list_getsize(pList));
+	}
 	if (nCont == 1) {
 		pVM->pRingState->lNoLineNumber = 1;
 		nRunVM = ring_parser_start(pVM->pRingState, pScanner->pTokens);
@@ -194,7 +213,15 @@ int ring_vm_eval(VM *pVM, const char *cStr) {
 		ring_vm_backstate(pVM, pVM->pFunctionsMap, nFunctions);
 		ring_vm_backstate(pVM, pVM->pClassesMap, nClasses);
 		ring_vm_backstate(pVM, pVM->pPackagesMap, nPackages);
+		for (x = 1; x <= nPackages; x++) {
+			pList = ring_list_getlist(pVM->pPackagesMap, x);
+			pList = ring_list_getlist(pList, RING_PACKAGES_CLASSESLIST);
+			ring_vm_backstate(pVM, pList, ring_list_getint(pSizes, x));
+		}
+		/* The files loaded by the failed code could be loaded again */
+		ring_vm_backstate(pVM, pVM->pRingState->pRingFilesList, nFiles + 1);
 	}
+	ring_list_delete_gc(pVM->pRingState, pSizes);
 	ring_scanner_delete(pScanner);
 	/*
 	**  Since we may have a Syntax Error, We must delete the generated code
@@ -250,7 +277,7 @@ void ring_vm_returneval(VM *pVM) {
 
 void ring_vm_mainloopforeval(VM *pVM) {
 	unsigned int nDontDelete, nType, nOut, nSP, nFuncSP, nCFuncSP, nCFuncParaCount, nInClassRegion, nInsideEval,
-	    nStartPC, nEvalSP;
+	    nStartPC, nEvalSP, lCatchErrorOutsideEval;
 	double nNumber;
 	String *pString;
 	void *pPointer, *pAssignment;
@@ -300,13 +327,14 @@ void ring_vm_mainloopforeval(VM *pVM) {
 			}
 		} while (pVM->nPC <= RING_VM_INSTRUCTIONSCOUNT);
 	}
+	lCatchErrorOutsideEval = pVM->nInsideEval != nInsideEval;
 	if (pVM->nInsideEval == nInsideEval) {
 		pVM->nInsideEval--;
 	}
 	pVM->lRetEvalDontDelete = nDontDelete;
 	/* Save Output */
 	nOut = RING_EVALOUTPUT_NULL;
-	if (pVM->nSP > nSP) {
+	if (!lCatchErrorOutsideEval && (pVM->nSP > nSP)) {
 		if (RING_VM_STACK_ISNUMBER) {
 			nOut = RING_EVALOUTPUT_NUMBER;
 			nNumber = RING_VM_STACK_READN;
@@ -331,7 +359,10 @@ void ring_vm_mainloopforeval(VM *pVM) {
 	pVM->nCFuncParaCount = nCFuncParaCount;
 	pVM->nEvalSP = nEvalSP;
 	pVM->pAssignment = pAssignment;
-	pVM->nInClassRegion = nInClassRegion;
+	/* When an error is caught outside eval(), catch already restored the class region counter */
+	if (!lCatchErrorOutsideEval) {
+		pVM->nInClassRegion = nInClassRegion;
+	}
 	/* Push Output */
 	if (nOut == RING_EVALOUTPUT_NUMBER) {
 		RING_VM_STACK_PUSHNVALUE(nNumber);
