@@ -27,6 +27,10 @@ ring_vm_inclpjump
 ring_vm_loadfuncp
 Type: FuncCall *
 pFuncCall
+Type: List *
+pMethods
+Type: unsigned int
+lConvert
 ring_vm_incpjumpstep1
 Type: Item *
 pItem
