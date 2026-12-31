@@ -414,6 +414,11 @@ void ring_vm_return(VM *pVM) {
 			if (pVM->nCurrentObjState) {
 				RING_VM_CLEANOBJSTATE;
 			}
+			/* Close the braces opened by the function because '}' will not be executed */
+			if (ring_list_getsize(pVM->pBraceObjects)) {
+				ring_vm_backstate(pVM, pVM->pBraceObjects, RING_ZERO);
+				pVM->lInsideBraceFlag = RING_FALSE;
+			}
 		}
 		RING_VM_DELETELASTFUNCCALL;
 		/* Restore nFuncSP value */
