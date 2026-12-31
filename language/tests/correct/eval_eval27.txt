@@ -1,0 +1,26 @@
+Start
+
+eval Line (1) Error (C27) : Syntax Error!
+
+eval errors count : 1 
+error: Error (R42) : Error in eval() function
+after list in function : 2
+
+eval Line (1) Error (C27) : Syntax Error!
+
+eval errors count : 1 
+after list in expression : 2
+
+eval Line (1) Error (C27) : Syntax Error!
+
+eval errors count : 1 
+
+eval Line (1) Error (C27) : Syntax Error!
+
+eval errors count : 1 
+
+eval Line (1) Error (C27) : Syntax Error!
+
+eval errors count : 1 
+Done
+after loop : 4
