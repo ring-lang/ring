@@ -1,0 +1,7 @@
+Value : 5
+Result : 1
+
+Line 34 error in trace 
+In raise() In function mytrace() in file tracelib/test9.ring
+
+Called from line 18 in file tracelib/test9.ring 

@@ -1,6 +1,6 @@
 /*
 	Tests For Ring programming language
-	2018-2026, Mahmoud Fayed
+	2018-2027, Mahmoud Fayed
 */
 
 aTests = [
@@ -478,6 +478,7 @@ aTests = [
 	[ :name = "Tracing Library (Part 7)", :Command = "ring tracelib/test7.ring" ],
 	[ :name = "Tracing Library (Part 8)", :Command = "ring tracelib/test8.ring < tracelib/test8in.txt" ],
 	[ :name = "Tracing Library (Part 9)", :Command = "ring tracelib/calllist.ring" ],
+	[ :name = "Tracing Library (Part 10)", :Command = "ring tracelib/test9.ring" ],
 	[ :name = "Exit and Loop (Part 1)", :Command = "ring exitandloop/test1.ring" ],
 	[ :name = "Exit and Loop (Part 2)", :Command = "ring exitandloop/test2.ring" ],
 	[ :name = "Exit and Loop (Part 3)", :Command = "ring exitandloop/test3.ring" ],
