@@ -567,6 +567,7 @@ aTests = [
 	[ :name = "Standard Functions (Part 22)", :Command = "ring libs/insert.ring" ],
 	[ :name = "Standard Functions (Part 23)", :Command = "ring libs/callfunc2.ring" ],
 	[ :name = "Standard Functions (Part 24)", :Command = "ring libs/callfunc3.ring" ],
+	[ :name = "Standard Functions (Part 25)", :Command = "ring libs/passerror.ring" ],
 	[ :name = "Arabic File Name", :Command = "ring arabic/test.ring" ],
 	[ :name = "General Tests (Part 1)", :Command = "ring general/test.ring" ],
 	[ :name = "General Tests (Part 2)", :Command = "ring general/test2.ring" ],

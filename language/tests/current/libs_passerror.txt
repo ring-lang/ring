@@ -1,0 +1,7 @@
+Error Handler!
+
+Line 7 Error (R4) : Stack Overflow 
+In function myfunc() in file libs/passerror.ring
+
+Called from line 3 in file libs/passerror.ring 
+---{ Recursion Depth: 500 }---
