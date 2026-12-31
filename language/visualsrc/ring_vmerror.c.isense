@@ -18,3 +18,7 @@ ring_vm_setfilename
 ring_vm_traceevent
 Type: FuncCall *
 pFuncCall
+Type: List *
+pTry
+Type: unsigned int
+lActiveCatch

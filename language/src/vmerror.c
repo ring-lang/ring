@@ -1,4 +1,4 @@
-/* Copyright (c) 2013-2026 Mahmoud Fayed <msfclipper@yahoo.com> */
+/* Copyright (c) 2013-2027 Mahmoud Fayed <msfclipper@yahoo.com> */
 
 #include "ring.h"
 
@@ -196,6 +196,8 @@ void ring_vm_setfilename(VM *pVM) {
 
 void ring_vm_traceevent(VM *pVM, char nEvent) {
 	FuncCall *pFuncCall;
+	List *pTry;
+	unsigned int lActiveCatch;
 	if ((pVM->lTrace == 1) && (pVM->lTraceActive == 0)) {
 		pVM->lTraceActive = 1;
 		pVM->nTraceEvent = nEvent;
@@ -216,8 +218,18 @@ void ring_vm_traceevent(VM *pVM, char nEvent) {
 			/* Method or Function */
 			ring_list_adddouble_gc(pVM->pRingState, pVM->pTraceData, RING_NOVALUE);
 		}
-		/* Execute Trace Function */
+		/*
+		**  Execute Trace Function
+		**  The trace function runs in a nested loop, so the try/catch of the traced code can't catch its
+		**  errors, and its own try/catch must not change the state of the traced code
+		*/
+		pTry = pVM->pTry;
+		lActiveCatch = pVM->lActiveCatch;
+		pVM->pTry = ring_list_new_gc(pVM->pRingState, RING_ZERO);
 		ring_vm_runcode(pVM, ring_string_get(pVM->pTrace));
+		ring_list_delete_gc(pVM->pRingState, pVM->pTry);
+		pVM->pTry = pTry;
+		pVM->lActiveCatch = lActiveCatch;
 		pVM->lTraceActive = 0;
 		pVM->nTraceEvent = 0;
 	}
