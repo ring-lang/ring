@@ -86,7 +86,8 @@ typedef struct FuncCall {
 	unsigned int nType : 8;
 	unsigned int nStatus : 8;
 	unsigned int nLoadAddressScope : 8;
-	unsigned int lMethod : 7;
+	unsigned int lMethod : 6;
+	unsigned int lPrivate : 1;
 	unsigned int lLendString : 1;
 } FuncCall;
 typedef struct ObjState {

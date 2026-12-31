@@ -390,6 +390,9 @@ void ring_vm_oop_loadmethod2(VM *pVM, const char *cMethod) {
 		ring_vm_oop_movetobeforeobjstate(pVM);
 		if ((pVM->nInsideEval == 0) && (pVM->lInsideBraceFlag == 0)) {
 			pFuncCall = RING_VM_LASTFUNCCALL;
+			if (pFuncCall->lPrivate) {
+				return;
+			}
 			RING_VM_IR_OPCODE = ICO_LOADMETHODP;
 			RING_VM_IR_ITEMSETPOINTER(RING_VM_IR_ITEM(RING_VM_IR_REG2), (void *)pList);
 			RING_VM_IR_SETREG2TYPE(RING_VM_REGTYPE_POINTER);

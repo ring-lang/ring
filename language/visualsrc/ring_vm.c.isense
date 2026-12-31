@@ -126,7 +126,9 @@ nStatus: 8
 Type: unsigned int
 nLoadAddressScope: 8
 Type: unsigned int
-lMethod: 7
+lMethod : 6
+Type: unsigned int
+lPrivate : 1
 Type: unsigned int
 lLendString: 1
 END:
