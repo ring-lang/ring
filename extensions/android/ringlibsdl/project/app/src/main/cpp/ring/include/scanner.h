@@ -1,4 +1,4 @@
-/* Copyright (c) 2013-2026 Mahmoud Fayed <msfclipper@yahoo.com> */
+/* Copyright (c) 2013-2027 Mahmoud Fayed <msfclipper@yahoo.com> */
 
 #ifndef ring_scanner_h
 #define ring_scanner_h
@@ -24,6 +24,8 @@ typedef struct Scanner {
 	unsigned char lMultiCharOperators;
 	/* Enable Tokens Output */
 	unsigned char lEnableTokensOutput;
+	/* Nested LoadSyntax files */
+	unsigned char nSyntaxDepth;
 } Scanner;
 typedef enum SCANNER_KEYWORD {
 	K_IF = 1,
@@ -276,6 +278,7 @@ static const OperatorInfo OP_MULTI[] = {{"<", "<<", OP_SHL},	{">", ">>", OP_SHR}
 #define RING_SCANNER_ENABLEHASHCOMMENTS 74
 #define RING_SCANNER_DISABLEHASHCOMMENTS 75
 #define RING_SCANNER_MAXKEYOPSIZE 120
+#define RING_SCANNER_MAXSYNTAXDEPTH 32
 #define SCANNER_FLOATMARK_START 0
 #define SCANNER_FLOATMARK_NUMBER 1
 #define SCANNER_FLOATMARK_NUMBERDOT 2

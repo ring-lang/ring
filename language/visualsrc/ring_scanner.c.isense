@@ -28,6 +28,8 @@ Type: unsigned char
 lMultiCharOperators
 Type: unsigned char
 lEnableTokensOutput
+Type: unsigned char
+nSyntaxDepth
 END:
 Type: Scanner
 struct Scanner
@@ -207,6 +209,7 @@ RING_SCANNER_LOADSYNTAX
 RING_SCANNER_ENABLEHASHCOMMENTS
 RING_SCANNER_DISABLEHASHCOMMENTS
 RING_SCANNER_MAXKEYOPSIZE
+RING_SCANNER_MAXSYNTAXDEPTH
 SCANNER_FLOATMARK_START
 SCANNER_FLOATMARK_NUMBER
 SCANNER_FLOATMARK_NUMBERDOT
@@ -308,6 +311,7 @@ Type: char *
 cFileName
 Type: RING_FILE
 fp
+c
 Type: unsigned int
 x,nSize,nLine,lEnableTokensOutput,nTokensCount,nKeyword
 Type: char
@@ -318,7 +322,6 @@ Type: char
 cFileName3[RING_PATHSIZE]
 Type: List *
 pList
-c
 ring_scanner_setandgenendofline
 ring_scanner_readtwoparameters
 Type: unsigned int

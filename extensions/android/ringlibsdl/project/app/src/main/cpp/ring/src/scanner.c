@@ -1,4 +1,4 @@
-/* Copyright (c) 2013-2026 Mahmoud Fayed <msfclipper@yahoo.com> */
+/* Copyright (c) 2013-2027 Mahmoud Fayed <msfclipper@yahoo.com> */
 
 #include "ring.h"
 
@@ -14,6 +14,7 @@ Scanner *ring_scanner_new(RingState *pRingState) {
 	pScanner->nMLComment = RING_ZERO;
 	pScanner->nTokenIndex = RING_ZERO;
 	pScanner->lHashComments = RING_TRUE;
+	pScanner->nSyntaxDepth = 0;
 	pScanner->lMultiCharOperators = RING_FALSE;
 	pScanner->lEnableTokensOutput = RING_TRUE;
 	ring_scanner_keywords(pScanner);
@@ -743,6 +744,11 @@ void ring_scanner_loadsyntax(Scanner *pScanner) {
 		printf("\nFile: %s doesn't exist!\n", cFileName2);
 		return;
 	}
+	/* Avoid a syntax file that loads itself */
+	if (pScanner->nSyntaxDepth >= RING_SCANNER_MAXSYNTAXDEPTH) {
+		printf("Error (S4): Too many nested syntax files : %s\n", cFileName2);
+		return;
+	}
 	fp = RING_OPENFILE(cFileName2, "r");
 	if (fp == NULL) {
 		printf("\n%s %s \n", RING_CANTOPENFILE, cFileName);
@@ -760,12 +766,14 @@ void ring_scanner_loadsyntax(Scanner *pScanner) {
 	/* Set the Line Number (To be 1) */
 	ring_scanner_setandgenendofline(pScanner, RING_ONE);
 	RING_READCHAR(fp, c, nSize);
+	pScanner->nSyntaxDepth++;
 	while ((c != EOF) && (nSize != 0)) {
 		ring_scanner_readchar(pScanner, c);
 		RING_READCHAR(fp, c, nSize);
 	}
 	RING_CLOSEFILE(fp);
 	ring_scanner_readchar(pScanner, '\n');
+	pScanner->nSyntaxDepth--;
 	/* Restore current directory */
 	ring_general_chdir(cCurrentDir);
 	/* Restore the Line Number (After loading the file) */
