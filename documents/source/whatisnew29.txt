@@ -305,6 +305,7 @@ Better Functions
 * CloseLib() function - Clear the handle but the library stays loaded until the program ends
 * Eval() function - Avoid ring_vm_savestack() and ring_vm_restorestack()
 * Freopen() function - Return the same handle
+* Insert() function - Copy the source list before adding the new item 
 * NaturalLib - EndCommand() method - Check the index value before usage
 
 .. index::
