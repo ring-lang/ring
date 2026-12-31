@@ -11,7 +11,7 @@ RING_API void ring_vm_error(VM *pVM, const char *cStr) {
 	/* Set Error Variable */
 	RING_VAR_SETSTRING_GC(pVM->pRingState, pVM->pErrorMsg, cStr);
 	/* Check BraceError() */
-	if (pVM->lCheckBraceError && (pVM->nCurrentObjState > 0)) {
+	if (pVM->lCheckBraceError && (pVM->nCurrentObjState > 0) && (RING_VM_LASTOBJSTATE != NULL)) {
 		fflush(stdout);
 		pVM->lActiveError = RING_FALSE;
 		if (ring_vm_oop_internalcallforbracemethod(pVM, RING_CSTR_BRACEERROR)) {
