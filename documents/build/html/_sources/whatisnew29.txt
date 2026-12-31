@@ -301,6 +301,7 @@ Better Functions
 * RingVM_CallFunc() function - Better implementation and support usage from inside Eval()
 * RingVM_ErrorHandler() function - Don't pass errors inside RingVM_ErrorHandler() code
 * RingVM_SetTrace() function - Better Implementation (Save/Restore Try/Catch state)
+* RingVM_PassError() function - Don't pass stack overflow errors
 * Ring_State_FileTokens() function - Support reusing the same state multiple times
 * Ring_State_StringTokens() function - Support reusing the same state multiple times
 * LoadLib() function - Loads of the same library add no functions
