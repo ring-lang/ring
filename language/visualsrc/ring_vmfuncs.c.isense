@@ -53,6 +53,10 @@ pList
 ring_vm_removeblockflag
 Type: List *
 pList
+Type: VMState *
+pVMState
+Type: unsigned int
+nBraces
 ring_vm_movetoprevscope
 Type: Item *
 pItem

@@ -585,10 +585,14 @@ void ring_vm_blockflag2(VM *pVM, int nPC) {
 	ring_list_addint_gc(pVM->pRingState, pList, ring_list_getsize(pVM->pExitMark));
 	ring_list_addint_gc(pVM->pRingState, pList, ring_list_getsize(pVM->pLoopMark));
 	ring_list_addint_gc(pVM->pRingState, pList, ring_list_getsize(pVM->pTry));
+	ring_list_addint_gc(pVM->pRingState, pList, ring_list_getsize(pVM->pBraceObjects));
+	ring_list_addint_gc(pVM->pRingState, pList, pVM->lInsideBraceFlag);
 }
 
 void ring_vm_removeblockflag(VM *pVM) {
 	List *pList;
+	VMState *pVMState;
+	unsigned int nBraces;
 	pList = ring_list_getlist(pVM->pPCBlockFlag, ring_list_getsize(pVM->pPCBlockFlag));
 	pVM->nPC = ring_list_getint(pList, RING_PCBLOCKFLAG_PC);
 	pVM->nBlockCounter--;
@@ -596,6 +600,16 @@ void ring_vm_removeblockflag(VM *pVM) {
 	ring_vm_backstate(pVM, pVM->pExitMark, ring_list_getint(pList, RING_PCBLOCKFLAG_EXITMARK));
 	ring_vm_backstate(pVM, pVM->pLoopMark, ring_list_getint(pList, RING_PCBLOCKFLAG_LOOPMARK));
 	ring_vm_backstate(pVM, pVM->pTry, ring_list_getint(pList, RING_PCBLOCKFLAG_TRY));
+	/* Close the braces opened inside the block because '}' is not executed because of return */
+	nBraces = ring_list_getint(pList, RING_PCBLOCKFLAG_BRACES);
+	if (ring_list_getsize(pVM->pBraceObjects) > nBraces) {
+		pVMState = (VMState *)ring_list_getpointer(pVM->pBraceObjects, nBraces + 1);
+		ring_vm_restorenestedlists(pVM, pVMState->aNumbers[RING_BRACEOBJECTS_NLISTSTART],
+					   pVMState->aNumbers[RING_BRACEOBJECTS_NNESTEDLISTS]);
+		RING_VM_BACKOBJSTATE(pVM->nCurrentObjState - (ring_list_getsize(pVM->pBraceObjects) - nBraces));
+		ring_vm_backstate(pVM, pVM->pBraceObjects, nBraces);
+		pVM->lInsideBraceFlag = ring_list_getint(pList, RING_PCBLOCKFLAG_INSIDEBRACE);
+	}
 	ring_list_deleteitem_gc(pVM->pRingState, pVM->pPCBlockFlag, ring_list_getsize(pVM->pPCBlockFlag));
 }
 
