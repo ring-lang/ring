@@ -1,0 +1,6 @@
+Start
+
+Line 12 Error (R1) : Can't divide by zero 
+In function myfunc() in file objectoriented/oop214.ring
+
+Called from line 5 in file objectoriented/oop214.ring 
