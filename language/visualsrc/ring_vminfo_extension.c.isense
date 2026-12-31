@@ -89,6 +89,8 @@ Type: VM *
 pVM
 Type: String *
 pString
+Type: unsigned int
+lFound,lCallMainFunction
 ring_vm_info_ringvminfo
 Type: VM *
 pVM

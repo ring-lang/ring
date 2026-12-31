@@ -292,6 +292,7 @@ void ring_vm_info_ringvmhideerrormsg(void *pPointer) {
 void ring_vm_info_ringvmcallfunc(void *pPointer) {
 	VM *pVM;
 	String *pString;
+	unsigned int lFound, lCallMainFunction;
 	pVM = (VM *)pPointer;
 	if (RING_API_PARACOUNT != 1) {
 		RING_API_ERROR(RING_API_BADPARACOUNT);
@@ -304,13 +305,20 @@ void ring_vm_info_ringvmcallfunc(void *pPointer) {
 		ring_general_lower(ring_string_get(pString));
 		RING_VM_STACK_POP;
 		RING_VM_DELETELASTFUNCCALL;
-		ring_vm_loadfunc2(pVM, ring_string_get(pString), RING_FALSE);
+		lCallMainFunction = pVM->lCallMainFunction;
+		pVM->lCallMainFunction = RING_TRUE;
+		lFound = ring_vm_loadfunc2(pVM, ring_string_get(pString), RING_FALSE);
+		pVM->lCallMainFunction = lCallMainFunction;
 		ring_string_delete_gc(((VM *)pPointer)->pRingState, pString);
 		/* Call the function */
 		if (pVM->lActiveCatch == RING_FALSE) {
-			ring_vm_call2(pVM);
+			if (lFound) {
+				ring_vm_call2(pVM);
+				pVM->lIgnoreNULL = RING_TRUE;
+			} else {
+				RING_VM_STACK_PUSHCVALUE(RING_CSTR_EMPTY);
+			}
 			pVM->lActiveCatch = RING_TRUE;
-			pVM->lIgnoreNULL = RING_TRUE;
 		}
 	} else {
 		RING_API_ERROR(RING_API_BADPARATYPE);
