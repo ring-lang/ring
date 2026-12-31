@@ -298,7 +298,7 @@ Better Functions
 * AddMethod() function - Check the lowercase name of the method
 * List2Str() function - Better handling for empty lists and nested lists
 * Eval() function - Clean up defined functions, classes, and packages if a syntax error occurs
-* RingVM_CallFunc() function - Support usage from inside Eval()
+* RingVM_CallFunc() function - Better implementation and support usage from inside Eval()
 * Ring_State_FileTokens() function - Support reusing the same state multiple times
 * Ring_State_StringTokens() function - Support reusing the same state multiple times
 * LoadLib() function - Loads of the same library add no functions
