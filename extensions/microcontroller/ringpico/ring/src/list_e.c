@@ -471,13 +471,16 @@ void ring_vm_listfuncs_insert(void *pPointer) {
 		} else if (RING_API_ISNUMBER(3)) {
 			ring_list_insertdouble_gc(pVM->pRingState, pList, nPos, RING_API_GETNUMBER(3));
 		} else if (RING_API_ISLIST(3)) {
-			pList2 = ring_list_insertlist_gc(pVM->pRingState, pList, nPos);
-			pItem = ring_list_getitem_gc(pVM->pRingState, pList, nPos + 1);
 			if (ring_list_isref_gc(pVM->pRingState, RING_API_GETLIST(3))) {
+				ring_list_insertlist_gc(pVM->pRingState, pList, nPos);
+				pItem = ring_list_getitem_gc(pVM->pRingState, pList, nPos + 1);
 				ring_list_assignreftoitem_gc(pVM->pRingState, RING_API_GETLIST(3), pItem);
 			} else {
+				/* Copy before adding the new item, the source could be this list */
 				pList3 = ring_list_new_gc(pVM->pRingState, RING_ZERO);
 				ring_vm_listcopy(pVM, pList3, RING_API_GETLIST(3));
+				pList2 = ring_list_insertlist_gc(pVM->pRingState, pList, nPos);
+				pItem = ring_list_getitem_gc(pVM->pRingState, pList, nPos + 1);
 				ring_vm_listcopy(pVM, pList2, pList3);
 				ring_list_delete_gc(pVM->pRingState, pList3);
 				/* Update self object pointer */
