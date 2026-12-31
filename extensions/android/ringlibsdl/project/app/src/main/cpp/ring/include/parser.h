@@ -89,7 +89,7 @@ typedef struct Parser {
 #define RING_PARSER_ERROR_MISSBRACKETS "Error (C9) : Brackets ']' is missing "
 #define RING_PARSER_ERROR_PRENTCLASSNAME "Error (C10) : Error in parent class name"
 #define RING_PARSER_ERROR_EXPROPERATOR "Error (C11) : Error in expression operator"
-#define RING_PARSER_ERROR_NOCLASSDEFINED "Error (C12) :No class definition"
+#define RING_PARSER_ERROR_NOCLASSDEFINED "Error (C12) : No class definition"
 #define RING_PARSER_ERROR_VARNAME "Error (C13) : Error in variable name"
 #define RING_PARSER_ERROR_NOCATCH "Error (C14) : Try/Catch miss the Catch keyword!"
 #define RING_PARSER_ERROR_NODONE "Error (C15) : Try/Catch miss the Done keyword!"
