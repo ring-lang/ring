@@ -457,6 +457,8 @@ Compiler Errors
 
 * Error (S1) : Literal not closed!
 * Error (S2) : Unclosed comment
+* Error (S3) : Syntax file uses package/class/function/return
+* Error (S4) : Too many nested syntax files
 
 * Warning (W1) : Unrecognized option 
 * Warning (W2) : Duplication in file name
