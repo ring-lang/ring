@@ -600,6 +600,21 @@ int ring_parser_stmt(Parser *pParser) {
 					pParser->lAssignmentFlag = 1;
 					/* Generate Code */
 					nEnd = ring_parser_icg_instructionslistsize(pParser);
+					/* Prevent (for x in x) because in Ring the for-in access items by reference */
+					if ((ring_parser_icg_getoperationatpos(pParser, nStart) == ICO_LOADADDRESS) &&
+					    (strcmp(ring_list_getstring(
+							ring_parser_icg_getoperationlist(pParser, nStart), 2),
+						    ring_string_get(pString)) == 0)) {
+						/* Check the ICO_NEWLINE instruction */
+						if ((nEnd == nStart + 1) ||
+						    ((nEnd == nStart + 2) && (ring_parser_icg_getoperationatpos(
+										  pParser, nEnd) == ICO_NEWLINE))) {
+							/* Report the line of the loop, not the line after it */
+							pParser->nLineNumber -= (nEnd == nStart + 2);
+							ring_parser_error(pParser, RING_PARSER_ERROR_VARNAME);
+							pParser->nLineNumber += (nEnd == nStart + 2);
+						}
+					}
 					ring_parser_icg_newoperation(pParser, ICO_SETREFERENCE);
 					/* If we have a temp. list then copy it to dest. (i.e. assignment not set
 					 * reference) */
