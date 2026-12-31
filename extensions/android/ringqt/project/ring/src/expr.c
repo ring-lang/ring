@@ -397,7 +397,7 @@ int ring_parser_range(Parser *pParser) {
 int ring_parser_factor(Parser *pParser, int *nFlag) {
 	int x, x2, x3, nLastOperation, nCount, nNOOP, nMark, nFlag2, lThisOrSelfLoadA, lThisLoadA, lNewFrom,
 	    lAfterListEnd;
-	unsigned int nToken, nFactorCount;
+	unsigned int nToken, nFactorCount, nLast;
 	List *pList, *pMark, *pAssignmentPointerPos, *pDupPos, *pPushVPos;
 	char lSetProperty, lequal, nBeforeEqual, lNewAfterEqual, lNegative, lCallAsMethod;
 	char cFuncName[RING_MEDIUMBUF];
@@ -943,6 +943,14 @@ int ring_parser_factor(Parser *pParser, int *nFlag) {
 				if (!ring_parser_mixer(pParser)) {
 					ring_parser_error(pParser, RING_PARSER_ERROR_SYNTAXERROR);
 					return RING_PARSER_FAIL;
+				}
+				/* Support (call f().name) and (call f()[1]) */
+				nLast = ring_parser_icg_getlastoperation(pParser);
+				if (nLast == ICO_NEWLINE) {
+					nLast = ring_parser_icg_getoperationbeforelastoperation(pParser);
+				}
+				if ((nLast == ICO_LOADSUBADDRESS) || (nLast == ICO_LOADINDEXADDRESS)) {
+					ring_parser_icg_newoperation(pParser, ICO_PUSHV);
 				}
 				if (lCallAsMethod && ring_parser_isoperator(pParser, OP_BRACECLOSE)) {
 					ring_parser_nexttoken(pParser);
