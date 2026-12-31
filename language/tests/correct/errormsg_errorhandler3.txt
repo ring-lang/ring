@@ -1,0 +1,8 @@
+Start
+
+Line 19 Error (R31) : Trying to destroy the object using the self reference 
+In method clear() in file errormsg/errorhandler3.ring
+
+Called from line 10 In function ringvm_errorhandler() in file errormsg/errorhandler3.ring
+
+Called from line 3 in file errormsg/errorhandler3.ring 
